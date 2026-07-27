@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "defaultRegionId": "us-midwest",
+  "generatedAt": "2026-07-24T20:00:00.628Z",
+  "regions": [
+    {
+      "id": "all-regions",
+      "name": "All regions",
+      "shortName": "All regions",
+      "description": "Every available BirdIQ US study pack combined into one deduplicated catalog.",
+      "parentId": "us",
+      "scheme": "birdiq-composite",
+      "catalogRevision": "2026-07-24.1",
+      "catalogPath": "./all-regions.json",
+      "geographicUnits": [
+        {
+          "code": "AL",
+          "name": "Alabama",
+          "providerPlaceId": 19
+        },
+        {
+          "code": "AK",
+          "name": "Alaska",
+          "providerPlaceId": 6
+        },
+        {
+          "code": "AZ",
+          "name": "Arizona",
+          "providerPlaceId": 40
+        },
+        {
+          "code": "AR",
+          "name": "Arkansas",
+          "providerPlaceId": 36
+        },
+        {
+          "code": "CA",
+          "name": "California",
+          "providerPlaceId": 14
+        },
+        {
+          "code": "CO",
+          "name": "Colorado",
+          "providerPlaceId": 34
+        },
+        {
+          "code": "CT",
+          "name": "Connecticut",
+          "providerPlaceId": 49
+        },
+        {
+          "code": "DE",
+          "name": "Delaware",
+          "providerPlaceId": 4
+        },
+        {
+          "code": "DC",
+          "name": "District of Columbia",
+          "providerPlaceId": 5
+        },
+        {
+          "code": "FL",
+          "name": "Florida",
+          "providerPlaceId": 21
+        },
+        {
+          "code": "GA",
+          "name": "Georgia",
+          "providerPlaceId": 23
+        },
+        {
+          "code": "HI",
+          "name": "Hawaii",
+          "providerPlaceId": 11
+        },
+        {
+          "code": "ID",
+          "name": "Idaho",
+          "providerPlaceId": 22
+        },
+        {
+          "code": "IL",
+          "name": "Illinois",
+          "providerPlaceId": 35
+        },
+        {
+          "code": "IN",
+          "name": "Indiana",
+          "providerPlaceId": 20
+        },
+        {
+          "code": "IA",
+          "name": "Iowa",
+          "providerPlaceId": 24
+        },
+        {
+          "code": "KS",
+          "name": "Kansas",
+          "providerPlaceId": 25
+        },
+        {
+          "code": "KY",
+          "name": "Kentucky",
+          "providerPlaceId": 26
+        },
+        {
+          "code": "LA",
+          "name": "Louisiana",
+          "providerPlaceId": 27
+        },
+        {
+          "code": "ME",
+          "name": "Maine",
+          "providerPlaceId": 17
+        },
+        {
+          "code": "MD",
+          "name": "Maryland",
+          "providerPlaceId": 39
+        },
+        {
+          "code": "MA",
+          "name": "Massachusetts",
+          "providerPlaceId": 2
+        },
+        {
+          "code": "MI",
+          "name": "Michigan",
+          "providerPlaceId": 29
+        },
+        {
+          "code": "MN",
+          "name": "Minnesota",
+          "providerPlaceId": 38
+        },
+        {
+          "code": "MS",
+          "name": "Mississippi",
+          "providerPlaceId": 37
+        },
+        {
+          "code": "MO",
+          "name": "Missouri",
+          "providerPlaceId": 28
+        },
+        {
+          "code": "MT",
+          "name": "Montana",
+          "providerPlaceId": 16
+        },
+        {
+          "code": "NE",
+          "name": "Nebraska",
+          "providerPlaceId": 3
+        },
+        {
+          "code": "NV",
+          "name": "Nevada",
+          "providerPlaceId": 50
+        },
+        {
+          "code": "NH",
+          "name": "New Hampshire",
+          "providerPlaceId": 41
+        },
+        {
+          "code": "NJ",
+          "name": "New Jersey",
+          "providerPlaceId": 51
+        },
+        {
+          "code": "NM",
+          "name": "New Mexico",
+          "providerPlaceId": 9
+        },
+        {
+          "code": "NY",
+          "name": "New York",
+          "providerPlaceId": 48
+        },
+        {
+          "code": "NC",
+          "name": "North Carolina",
+          "providerPlaceId": 30
+        },
+        {
+          "code": "ND",
+          "name": "North Dakota",
+          "providerPlaceId": 13
+        },
+        {
+          "code": "OH",
+          "name": "Ohio",
+          "providerPlaceId": 31
+        },
+        {
+          "code": "OK",
+          "name": "Oklahoma",
+          "providerPlaceId": 12
+        },
+        {
+          "code": "OR",
+          "name": "Oregon",
+          "providerPlaceId": 10
+        },
+        {
+          "code": "PA",
+          "name": "Pennsylvania",
+          "providerPlaceId": 42
+        },
+        {
+          "code": "RI",
+          "name": "Rhode Island",
+          "providerPlaceId": 8
+        },
+        {
+          "code": "SC",
+          "name": "South Carolina",
+          "providerPlaceId": 43
+        },
+        {
+          "code": "SD",
+          "name": "South Dakota",
+          "providerPlaceId": 44
+        },
+        {
+          "code": "TN",
+          "name": "Tennessee",
+          "providerPlaceId": 45
+        },
+        {
+          "code": "TX",
+          "name": "Texas",
+          "providerPlaceId": 18
+        },
+        {
+          "code": "UT",
+          "name": "Utah",
+          "providerPlaceId": 52
+        },
+        {
+          "code": "VT",
+          "name": "Vermont",
+          "providerPlaceId": 47
+        },
+        {
+          "code": "VA",
+          "name": "Virginia",
+          "providerPlaceId": 7
+        },
+        {
+          "code": "WA",
+          "name": "Washington",
+          "providerPlaceId": 46
+        },
+        {
+          "code": "WV",
+          "name": "West Virginia",
+          "providerPlaceId": 33
+        },
+        {
+          "code": "WI",
+          "name": "Wisconsin",
+          "providerPlaceId": 32
+        },
+        {
+          "code": "WY",
+          "name": "Wyoming",
+          "providerPlaceId": 15
+        }
+      ],
+      "coreSpeciesCount": 688,
+      "expandedSpeciesCount": 844
+    },
+    {
+      "id": "us-northeast",
+      "name": "Northeast",
+      "shortName": "Northeast",
+      "description": "New England and the Mid-Atlantic, from Maine through Pennsylvania.",
+      "parentId": "us",
+      "scheme": "birdiq-us-macro",
+      "catalogRevision": "2026-07-24.1",
+      "catalogPath": "./us-northeast.json",
+      "geographicUnits": [
+        {
+          "code": "CT",
+          "name": "Connecticut",
+          "providerPlaceId": 49
+        },
+        {
+          "code": "ME",
+          "name": "Maine",
+          "providerPlaceId": 17
+        },
+        {
+          "code": "MA",
+          "name": "Massachusetts",
+          "providerPlaceId": 2
+        },
+        {
+          "code": "NH",
+          "name": "New Hampshire",
+          "providerPlaceId": 41
+        },
+        {
+          "code": "RI",
+          "name": "Rhode Island",
+          "providerPlaceId": 8
+        },
+        {
+          "code": "VT",
+          "name": "Vermont",
+          "providerPlaceId": 47
+        },
+        {
+          "code": "NJ",
+          "name": "New Jersey",
+          "providerPlaceId": 51
+        },
+        {
+          "code": "NY",
+          "name": "New York",
+          "providerPlaceId": 48
+        },
+        {
+          "code": "PA",
+          "name": "Pennsylvania",
+          "providerPlaceId": 42
+        }
+      ],
+      "coreSpeciesCount": 309,
+      "expandedSpeciesCount": 388
+    },
+    {
+      "id": "us-midwest",
+      "name": "Midwest",
+      "shortName": "Midwest",
+      "description": "The Great Lakes and central plains across twelve Midwestern states.",
+      "parentId": "us",
+      "scheme": "birdiq-us-macro",
+      "catalogRevision": "2026-07-24.1",
+      "catalogPath": "./us-midwest.json",
+      "geographicUnits": [
+        {
+          "code": "IL",
+          "name": "Illinois",
+          "providerPlaceId": 35
+        },
+        {
+          "code": "IN",
+          "name": "Indiana",
+          "providerPlaceId": 20
+        },
+        {
+          "code": "IA",
+          "name": "Iowa",
+          "providerPlaceId": 24
+        },
+        {
+          "code": "KS",
+          "name": "Kansas",
+          "providerPlaceId": 25
+        },
+        {
+          "code": "MI",
+          "name": "Michigan",
+          "providerPlaceId": 29
+        },
+        {
+          "code": "MN",
+          "name": "Minnesota",
+          "providerPlaceId": 38
+        },
+        {
+          "code": "MO",
+          "name": "Missouri",
+          "providerPlaceId": 28
+        },
+        {
+          "code": "NE",
+          "name": "Nebraska",
+          "providerPlaceId": 3
+        },
+        {
+          "code": "ND",
+          "name": "North Dakota",
+          "providerPlaceId": 13
+        },
+        {
+          "code": "OH",
+          "name": "Ohio",
+          "providerPlaceId": 31
+        },
+        {
+          "code": "SD",
+          "name": "South Dakota",
+          "providerPlaceId": 44
+        },
+        {
+          "code": "WI",
+          "name": "Wisconsin",
+          "providerPlaceId": 32
+        }
+      ],
+      "coreSpeciesCount": 318,
+      "expandedSpeciesCount": 357
+    },
+    {
+      "id": "us-south",
+      "name": "South",
+      "shortName": "South",
+      "description": "The Atlantic and Gulf coasts, Appalachia, and the south-central states.",
+      "parentId": "us",
+      "scheme": "birdiq-us-macro",
+      "catalogRevision": "2026-07-24.1",
+      "catalogPath": "./us-south.json",
+      "geographicUnits": [
+        {
+          "code": "DE",
+          "name": "Delaware",
+          "providerPlaceId": 4
+        },
+        {
+          "code": "DC",
+          "name": "District of Columbia",
+          "providerPlaceId": 5
+        },
+        {
+          "code": "FL",
+          "name": "Florida",
+          "providerPlaceId": 21
+        },
+        {
+          "code": "GA",
+          "name": "Georgia",
+          "providerPlaceId": 23
+        },
+        {
+          "code": "MD",
+          "name": "Maryland",
+          "providerPlaceId": 39
+        },
+        {
+          "code": "NC",
+          "name": "North Carolina",
+          "providerPlaceId": 30
+        },
+        {
+          "code": "SC",
+          "name": "South Carolina",
+          "providerPlaceId": 43
+        },
+        {
+          "code": "VA",
+          "name": "Virginia",
+          "providerPlaceId": 7
+        },
+        {
+          "code": "WV",
+          "name": "West Virginia",
+          "providerPlaceId": 33
+        },
+        {
+          "code": "AL",
+          "name": "Alabama",
+          "providerPlaceId": 19
+        },
+        {
+          "code": "KY",
+          "name": "Kentucky",
+          "providerPlaceId": 26
+        },
+        {
+          "code": "MS",
+          "name": "Mississippi",
+          "providerPlaceId": 37
+        },
+        {
+          "code": "TN",
+          "name": "Tennessee",
+          "providerPlaceId": 45
+        },
+        {
+          "code": "AR",
+          "name": "Arkansas",
+          "providerPlaceId": 36
+        },
+        {
+          "code": "LA",
+          "name": "Louisiana",
+          "providerPlaceId": 27
+        },
+        {
+          "code": "OK",
+          "name": "Oklahoma",
+          "providerPlaceId": 12
+        },
+        {
+          "code": "TX",
+          "name": "Texas",
+          "providerPlaceId": 18
+        }
+      ],
+      "coreSpeciesCount": 453,
+      "expandedSpeciesCount": 612
+    },
+    {
+      "id": "us-west",
+      "name": "Contiguous West",
+      "shortName": "West",
+      "description": "The Mountain West, deserts, and Pacific coast of the contiguous US.",
+      "parentId": "us",
+      "scheme": "birdiq-us-macro",
+      "catalogRevision": "2026-07-24.1",
+      "catalogPath": "./us-west.json",
+      "geographicUnits": [
+        {
+          "code": "AZ",
+          "name": "Arizona",
+          "providerPlaceId": 40
+        },
+        {
+          "code": "CO",
+          "name": "Colorado",
+          "providerPlaceId": 34
+        },
+        {
+          "code": "ID",
+          "name": "Idaho",
+          "providerPlaceId": 22
+        },
+        {
+          "code": "MT",
+          "name": "Montana",
+          "providerPlaceId": 16
+        },
+        {
+          "code": "NV",
+          "name": "Nevada",
+          "providerPlaceId": 50
+        },
+        {
+          "code": "NM",
+          "name": "New Mexico",
+          "providerPlaceId": 9
+        },
+        {
+          "code": "UT",
+          "name": "Utah",
+          "providerPlaceId": 52
+        },
+        {
+          "code": "WY",
+          "name": "Wyoming",
+          "providerPlaceId": 15
+        },
+        {
+          "code": "CA",
+          "name": "California",
+          "providerPlaceId": 14
+        },
+        {
+          "code": "OR",
+          "name": "Oregon",
+          "providerPlaceId": 10
+        },
+        {
+          "code": "WA",
+          "name": "Washington",
+          "providerPlaceId": 46
+        }
+      ],
+      "coreSpeciesCount": 493,
+      "expandedSpeciesCount": 626
+    },
+    {
+      "id": "us-alaska",
+      "name": "Alaska",
+      "shortName": "Alaska",
+      "description": "Arctic coasts, tundra, boreal forest, and North Pacific islands.",
+      "parentId": "us",
+      "scheme": "birdiq-us-macro",
+      "catalogRevision": "2026-07-24.1",
+      "catalogPath": "./us-alaska.json",
+      "geographicUnits": [
+        {
+          "code": "AK",
+          "name": "Alaska",
+          "providerPlaceId": 6
+        }
+      ],
+      "coreSpeciesCount": 112,
+      "expandedSpeciesCount": 218
+    },
+    {
+      "id": "us-hawaii",
+      "name": "Hawaii",
+      "shortName": "Hawaii",
+      "description": "The Hawaiian Islands and their distinctive native and introduced birds.",
+      "parentId": "us",
+      "scheme": "birdiq-us-macro",
+      "catalogRevision": "2026-07-24.1",
+      "catalogPath": "./us-hawaii.json",
+      "geographicUnits": [
+        {
+          "code": "HI",
+          "name": "Hawaii",
+          "providerPlaceId": 11
+        }
+      ],
+      "coreSpeciesCount": 60,
+      "expandedSpeciesCount": 95
+    }
+  ]
+}

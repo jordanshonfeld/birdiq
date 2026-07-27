@@ -1,4 +1,4 @@
-import type { BirdSpecies, MediaAsset, MediaKind } from "./types";
+import type { BirdCatalog, BirdSpecies, MediaAsset, MediaKind } from "./types";
 
 const API_ROOT = "https://api.inaturalist.org/v1";
 const ALLOWED_LICENSES = new Set([
@@ -57,7 +57,11 @@ function sourceUrl(observation: INatObservation) {
   return observation.uri ?? `https://www.inaturalist.org/observations/${observation.id}`;
 }
 
-function photoAssets(species: BirdSpecies, payload: INatResponse): MediaAsset[] {
+function photoAssets(
+  species: BirdSpecies,
+  payload: INatResponse,
+  scope: MediaAsset["scope"],
+): MediaAsset[] {
   const assets: MediaAsset[] = [];
   for (const observation of payload.results) {
     for (const { photo } of observation.observation_photos ?? []) {
@@ -71,6 +75,7 @@ function photoAssets(species: BirdSpecies, payload: INatResponse): MediaAsset[] 
           attribution: photo.attribution ?? "iNaturalist contributor",
           licenseCode: photo.license_code.toUpperCase(),
           licenseUrl: LICENSE_URLS[photo.license_code],
+          scope,
         });
       }
     }
@@ -78,7 +83,11 @@ function photoAssets(species: BirdSpecies, payload: INatResponse): MediaAsset[] 
   return assets;
 }
 
-function soundAssets(species: BirdSpecies, payload: INatResponse): MediaAsset[] {
+function soundAssets(
+  species: BirdSpecies,
+  payload: INatResponse,
+  scope: MediaAsset["scope"],
+): MediaAsset[] {
   const assets: MediaAsset[] = [];
   for (const observation of payload.results) {
     for (const sound of observation.sounds ?? []) {
@@ -93,6 +102,7 @@ function soundAssets(species: BirdSpecies, payload: INatResponse): MediaAsset[] 
           licenseCode: sound.license_code.toUpperCase(),
           licenseUrl: LICENSE_URLS[sound.license_code],
           vocalizationType: sound.subtype ?? "song or call",
+          scope,
         });
       }
     }
@@ -100,7 +110,11 @@ function soundAssets(species: BirdSpecies, payload: INatResponse): MediaAsset[] 
   return assets;
 }
 
-async function fetchFromINaturalist(species: BirdSpecies, kind: MediaKind) {
+async function fetchFromINaturalist(
+  species: BirdSpecies,
+  kind: MediaKind,
+  placeIds?: number[],
+) {
   const params = new URLSearchParams({
     taxon_id: String(species.sourceTaxonId),
     quality_grade: "research",
@@ -116,24 +130,40 @@ async function fetchFromINaturalist(species: BirdSpecies, kind: MediaKind) {
     params.set("sounds", "true");
     params.set("sound_license", [...ALLOWED_LICENSES].join(","));
   }
+  if (placeIds?.length) params.set("place_id", placeIds.join(","));
 
   const response = await fetch(`${API_ROOT}/observations?${params}`);
   if (!response.ok) {
     throw new Error(`Media provider returned ${response.status}`);
   }
   const payload = (await response.json()) as INatResponse;
-  const assets = kind === "image" ? photoAssets(species, payload) : soundAssets(species, payload);
+  const scope = placeIds?.length ? "regional" : "fallback";
+  const assets =
+    kind === "image"
+      ? photoAssets(species, payload, scope)
+      : soundAssets(species, payload, scope);
   return [...new Map(assets.map((asset) => [asset.id, asset])).values()];
 }
 
-export function getMedia(species: BirdSpecies, kind: MediaKind) {
-  const key = `${species.id}:${kind}`;
+export function getMedia(
+  species: BirdSpecies,
+  kind: MediaKind,
+  region: Pick<BirdCatalog, "id" | "geographicUnits">,
+) {
+  const key = `${region.id}:${species.id}:${kind}`;
   const existing = cache.get(key);
   if (existing) return existing;
-  const request = fetchFromINaturalist(species, kind).catch((error) => {
-    cache.delete(key);
-    throw error;
-  });
+  const placeIds = region.geographicUnits.map((unit) => unit.providerPlaceId);
+  const request = fetchFromINaturalist(species, kind, placeIds)
+    .then((regionalAssets) =>
+      regionalAssets.length
+        ? regionalAssets
+        : fetchFromINaturalist(species, kind),
+    )
+    .catch((error) => {
+      cache.delete(key);
+      throw error;
+    });
   cache.set(key, request);
   return request;
 }

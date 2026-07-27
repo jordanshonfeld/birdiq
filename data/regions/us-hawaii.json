@@ -1,0 +1,1355 @@
+{
+  "version": 2,
+  "id": "us-hawaii",
+  "name": "Hawaii",
+  "description": "The Hawaiian Islands and their distinctive native and introduced birds.",
+  "revision": "2026-07-24.1",
+  "generatedAt": "2026-07-24T20:00:00.628Z",
+  "source": "iNaturalist research-grade observation frequency snapshot",
+  "geographicUnits": [
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "providerPlaceId": 11
+    }
+  ],
+  "methodology": {
+    "minimumTotalObservations": 50,
+    "minimumSingleUnitObservations": 25,
+    "coreMinimumTotalObservations": 250,
+    "coreMinimumUnitCoverage": 1,
+    "notes": "A broad all-season regular-occurrence screen. Counts reflect observer activity rather than abundance; regional overrides exclude known accidentals where curated."
+  },
+  "species": [
+    {
+      "id": "inat-145329",
+      "commonName": "'Anianiau",
+      "scientificName": "Magumma parva",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 145329,
+      "observations": 73,
+      "maxUnitObservations": 73,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-145351",
+      "commonName": "African Silverbill",
+      "scientificName": "Euodice cantans",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 145351,
+      "observations": 589,
+      "maxUnitObservations": 589,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1578502",
+      "commonName": "American Barn Owl",
+      "scientificName": "Tyto furcata",
+      "familyId": "20413",
+      "orderId": "19350",
+      "sourceTaxonId": 1578502,
+      "observations": 84,
+      "maxUnitObservations": 84,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-485176",
+      "commonName": "American Wigeon",
+      "scientificName": "Mareca americana",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 485176,
+      "observations": 71,
+      "maxUnitObservations": 71,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-649",
+      "commonName": "Black Francolin",
+      "scientificName": "Francolinus francolinus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 649,
+      "observations": 87,
+      "maxUnitObservations": 87,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4537",
+      "commonName": "Black Noddy",
+      "scientificName": "Anous minutus",
+      "familyId": "1579777",
+      "orderId": "4342",
+      "sourceTaxonId": 4537,
+      "observations": 358,
+      "maxUnitObservations": 358,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4981",
+      "commonName": "Black-crowned Night Heron",
+      "scientificName": "Nycticorax nycticorax",
+      "familyId": "597395",
+      "orderId": "4929",
+      "sourceTaxonId": 4981,
+      "observations": 4937,
+      "maxUnitObservations": 4937,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4141",
+      "commonName": "Black-footed Albatross",
+      "scientificName": "Phoebastria nigripes",
+      "familyId": "67526",
+      "orderId": "67565",
+      "sourceTaxonId": 4141,
+      "observations": 115,
+      "maxUnitObservations": 115,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1649784",
+      "commonName": "Blue-billed White-Tern",
+      "scientificName": "Gygis candida",
+      "familyId": "1579778",
+      "orderId": "4342",
+      "sourceTaxonId": 1649784,
+      "observations": 1691,
+      "maxUnitObservations": 1691,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3909",
+      "commonName": "Bristle-thighed Curlew",
+      "scientificName": "Numenius tahitiensis",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3909,
+      "observations": 298,
+      "maxUnitObservations": 298,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3797",
+      "commonName": "Brown Booby",
+      "scientificName": "Sula leucogaster",
+      "familyId": "3784",
+      "orderId": "71268",
+      "sourceTaxonId": 3797,
+      "observations": 606,
+      "maxUnitObservations": 606,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4535",
+      "commonName": "Brown Noddy",
+      "scientificName": "Anous stolidus",
+      "familyId": "1579777",
+      "orderId": "4342",
+      "sourceTaxonId": 4535,
+      "observations": 110,
+      "maxUnitObservations": 110,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4134",
+      "commonName": "Bulwer's Petrel",
+      "scientificName": "Bulweria bulwerii",
+      "familyId": "4020",
+      "orderId": "67565",
+      "sourceTaxonId": 4134,
+      "observations": 50,
+      "maxUnitObservations": 50,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-72989",
+      "commonName": "Chestnut Munia",
+      "scientificName": "Lonchura atricapilla",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 72989,
+      "observations": 1042,
+      "maxUnitObservations": 1042,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-15156",
+      "commonName": "Chinese Hwamei",
+      "scientificName": "Garrulax canorus",
+      "familyId": "980192",
+      "orderId": "7251",
+      "sourceTaxonId": 15156,
+      "observations": 300,
+      "maxUnitObservations": 300,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-846",
+      "commonName": "Chukar",
+      "scientificName": "Alectoris chukar",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 846,
+      "observations": 875,
+      "maxUnitObservations": 875,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-204454",
+      "commonName": "Common Myna",
+      "scientificName": "Acridotheres tristis",
+      "familyId": "14841",
+      "orderId": "7251",
+      "sourceTaxonId": 204454,
+      "observations": 7955,
+      "maxUnitObservations": 7955,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-13770",
+      "commonName": "Common Waxbill",
+      "scientificName": "Estrilda astrild",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 13770,
+      "observations": 2713,
+      "maxUnitObservations": 2713,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-495939",
+      "commonName": "Erckel's Spurfowl",
+      "scientificName": "Pternistis erckelii",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 495939,
+      "observations": 646,
+      "maxUnitObservations": 646,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7347",
+      "commonName": "Eurasian Skylark",
+      "scientificName": "Alauda arvensis",
+      "familyId": "7284",
+      "orderId": "7251",
+      "sourceTaxonId": 7347,
+      "observations": 169,
+      "maxUnitObservations": 169,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4636",
+      "commonName": "Great Frigatebird",
+      "scientificName": "Fregata minor",
+      "familyId": "4628",
+      "orderId": "71268",
+      "sourceTaxonId": 4636,
+      "observations": 1425,
+      "maxUnitObservations": 1425,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1289691",
+      "commonName": "Grey Francolin",
+      "scientificName": "Ortygornis pondicerianus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 1289691,
+      "observations": 1746,
+      "maxUnitObservations": 1746,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-8645",
+      "commonName": "Hawai'i 'Elepaio",
+      "scientificName": "Chasiempis sandwichensis",
+      "familyId": "71338",
+      "orderId": "7251",
+      "sourceTaxonId": 8645,
+      "observations": 399,
+      "maxUnitObservations": 399,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-512278",
+      "commonName": "Hawaiʻi ʻAmakihi",
+      "scientificName": "Chlorodrepanis virens",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 512278,
+      "observations": 1000,
+      "maxUnitObservations": 1000,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-339894",
+      "commonName": "Hawaii Creeper",
+      "scientificName": "Loxops mana",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 339894,
+      "observations": 217,
+      "maxUnitObservations": 217,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-512256",
+      "commonName": "Hawaii ʻAkepa",
+      "scientificName": "Loxops coccineus",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 512256,
+      "observations": 166,
+      "maxUnitObservations": 166,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-478",
+      "commonName": "Hawaiian Coot",
+      "scientificName": "Fulica alai",
+      "familyId": "154",
+      "orderId": "4",
+      "sourceTaxonId": 478,
+      "observations": 1925,
+      "maxUnitObservations": 1925,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-6956",
+      "commonName": "Hawaiian Duck",
+      "scientificName": "Anas wyvilliana",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6956,
+      "observations": 462,
+      "maxUnitObservations": 462,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7104",
+      "commonName": "Hawaiian Goose",
+      "scientificName": "Branta sandvicensis",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7104,
+      "observations": 5308,
+      "maxUnitObservations": 5308,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-5185",
+      "commonName": "Hawaiian Hawk",
+      "scientificName": "Buteo solitarius",
+      "familyId": "1542783",
+      "orderId": "5067",
+      "sourceTaxonId": 5185,
+      "observations": 580,
+      "maxUnitObservations": 580,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4061",
+      "commonName": "Hawaiian Petrel",
+      "scientificName": "Pterodroma sandwichensis",
+      "familyId": "4020",
+      "orderId": "67565",
+      "sourceTaxonId": 4061,
+      "observations": 76,
+      "maxUnitObservations": 76,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-199840",
+      "commonName": "House Finch",
+      "scientificName": "Haemorhous mexicanus",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 199840,
+      "observations": 1814,
+      "maxUnitObservations": 1814,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-13858",
+      "commonName": "House Sparrow",
+      "scientificName": "Passer domesticus",
+      "familyId": "13685",
+      "orderId": "7251",
+      "sourceTaxonId": 13858,
+      "observations": 3904,
+      "maxUnitObservations": 3904,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-512283",
+      "commonName": "ʻAkiapolaʻau",
+      "scientificName": "Hemignathus wilsoni",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 512283,
+      "observations": 247,
+      "maxUnitObservations": 247,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-10684",
+      "commonName": "ʻApapane",
+      "scientificName": "Himatione sanguinea",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 10684,
+      "observations": 2381,
+      "maxUnitObservations": 2381,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-512251",
+      "commonName": "ʻIʻiwi",
+      "scientificName": "Drepanis coccinea",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 512251,
+      "observations": 1496,
+      "maxUnitObservations": 1496,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-12961",
+      "commonName": "ʻOmaʻo",
+      "scientificName": "Myadestes obscurus",
+      "familyId": "15977",
+      "orderId": "7251",
+      "sourceTaxonId": 12961,
+      "observations": 468,
+      "maxUnitObservations": 468,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1204",
+      "commonName": "Indian Peafowl",
+      "scientificName": "Pavo cristatus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 1204,
+      "observations": 627,
+      "maxUnitObservations": 627,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-980065",
+      "commonName": "Japanese Bush Warbler",
+      "scientificName": "Horornis diphone",
+      "familyId": "144308",
+      "orderId": "7251",
+      "sourceTaxonId": 980065,
+      "observations": 168,
+      "maxUnitObservations": 168,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-72992",
+      "commonName": "Java Sparrow",
+      "scientificName": "Padda oryzivora",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 72992,
+      "observations": 3077,
+      "maxUnitObservations": 3077,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1081",
+      "commonName": "Kalij Pheasant",
+      "scientificName": "Lophura leucomelanos",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 1081,
+      "observations": 1606,
+      "maxUnitObservations": 1606,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-72657",
+      "commonName": "Kaua'i 'Elepaio",
+      "scientificName": "Chasiempis sclateri",
+      "familyId": "71338",
+      "orderId": "7251",
+      "sourceTaxonId": 72657,
+      "observations": 277,
+      "maxUnitObservations": 277,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-512280",
+      "commonName": "Kauaʻi ʻAmakihi",
+      "scientificName": "Chlorodrepanis stejnegeri",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 512280,
+      "observations": 69,
+      "maxUnitObservations": 69,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-144514",
+      "commonName": "Laughing Gull",
+      "scientificName": "Leucophaeus atricilla",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 144514,
+      "observations": 116,
+      "maxUnitObservations": 116,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1289375",
+      "commonName": "Lavender Waxbill",
+      "scientificName": "Glaucestrilda caerulescens",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 1289375,
+      "observations": 66,
+      "maxUnitObservations": 66,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4144",
+      "commonName": "Laysan Albatross",
+      "scientificName": "Phoebastria immutabilis",
+      "familyId": "67526",
+      "orderId": "67565",
+      "sourceTaxonId": 4144,
+      "observations": 2006,
+      "maxUnitObservations": 2006,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7054",
+      "commonName": "Lesser Scaup",
+      "scientificName": "Aythya affinis",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7054,
+      "observations": 136,
+      "maxUnitObservations": 136,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3873",
+      "commonName": "Long-billed Dowitcher",
+      "scientificName": "Limnodromus scolopaceus",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3873,
+      "observations": 53,
+      "maxUnitObservations": 53,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6930",
+      "commonName": "Mallard",
+      "scientificName": "Anas platyrhynchos",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6930,
+      "observations": 256,
+      "maxUnitObservations": 256,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3788",
+      "commonName": "Masked Booby",
+      "scientificName": "Sula dactylatra",
+      "familyId": "3784",
+      "orderId": "71268",
+      "sourceTaxonId": 3788,
+      "observations": 148,
+      "maxUnitObservations": 148,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-10604",
+      "commonName": "Maui ʻAlauahio",
+      "scientificName": "Paroreomyza montana",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 10604,
+      "observations": 142,
+      "maxUnitObservations": 142,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3454",
+      "commonName": "Mourning Dove",
+      "scientificName": "Zenaida macroura",
+      "familyId": "2715",
+      "orderId": "2708",
+      "sourceTaxonId": 3454,
+      "observations": 72,
+      "maxUnitObservations": 72,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-9083",
+      "commonName": "Northern Cardinal",
+      "scientificName": "Cardinalis cardinalis",
+      "familyId": "71305",
+      "orderId": "7251",
+      "sourceTaxonId": 9083,
+      "observations": 2271,
+      "maxUnitObservations": 2271,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-14886",
+      "commonName": "Northern Mockingbird",
+      "scientificName": "Mimus polyglottos",
+      "familyId": "59911",
+      "orderId": "7251",
+      "sourceTaxonId": 14886,
+      "observations": 279,
+      "maxUnitObservations": 279,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-6933",
+      "commonName": "Northern Pintail",
+      "scientificName": "Anas acuta",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6933,
+      "observations": 229,
+      "maxUnitObservations": 229,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-558438",
+      "commonName": "Northern Shoveler",
+      "scientificName": "Spatula clypeata",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558438,
+      "observations": 118,
+      "maxUnitObservations": 118,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-72656",
+      "commonName": "O'ahu 'Elepaio",
+      "scientificName": "Chasiempis ibidis",
+      "familyId": "71338",
+      "orderId": "7251",
+      "sourceTaxonId": 72656,
+      "observations": 137,
+      "maxUnitObservations": 137,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-512279",
+      "commonName": "Oʻahu ʻAmakihi",
+      "scientificName": "Chlorodrepanis flava",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 512279,
+      "observations": 409,
+      "maxUnitObservations": 409,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-13780",
+      "commonName": "Orange-cheeked Waxbill",
+      "scientificName": "Estrilda melpoda",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 13780,
+      "observations": 52,
+      "maxUnitObservations": 52,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4896",
+      "commonName": "Pacific Golden-Plover",
+      "scientificName": "Pluvialis fulva",
+      "familyId": "4783",
+      "orderId": "67561",
+      "sourceTaxonId": 4896,
+      "observations": 7245,
+      "maxUnitObservations": 7245,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-10284",
+      "commonName": "Palila",
+      "scientificName": "Loxioides bailleui",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 10284,
+      "observations": 116,
+      "maxUnitObservations": 116,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-13959",
+      "commonName": "Red Avadavat",
+      "scientificName": "Amandava amandava",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 13959,
+      "observations": 108,
+      "maxUnitObservations": 108,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-882",
+      "commonName": "Red Junglefowl",
+      "scientificName": "Gallus gallus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 882,
+      "observations": 1238,
+      "maxUnitObservations": 1238,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-15560",
+      "commonName": "Red-billed Leiothrix",
+      "scientificName": "Leiothrix lutea",
+      "familyId": "980192",
+      "orderId": "7251",
+      "sourceTaxonId": 15560,
+      "observations": 1032,
+      "maxUnitObservations": 1032,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-10254",
+      "commonName": "Red-crested Cardinal",
+      "scientificName": "Paroaria coronata",
+      "familyId": "71369",
+      "orderId": "7251",
+      "sourceTaxonId": 10254,
+      "observations": 9488,
+      "maxUnitObservations": 9488,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-18976",
+      "commonName": "Red-crowned Amazon",
+      "scientificName": "Amazona viridigenalis",
+      "familyId": "18875",
+      "orderId": "18874",
+      "sourceTaxonId": 18976,
+      "observations": 86,
+      "maxUnitObservations": 86,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3793",
+      "commonName": "Red-footed Booby",
+      "scientificName": "Sula sula",
+      "familyId": "3784",
+      "orderId": "71268",
+      "sourceTaxonId": 3793,
+      "observations": 1842,
+      "maxUnitObservations": 1842,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-367572",
+      "commonName": "Red-masked Parakeet",
+      "scientificName": "Psittacara erythrogenys",
+      "familyId": "18875",
+      "orderId": "18874",
+      "sourceTaxonId": 367572,
+      "observations": 164,
+      "maxUnitObservations": 164,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4320",
+      "commonName": "Red-tailed Tropicbird",
+      "scientificName": "Phaethon rubricauda",
+      "familyId": "4312",
+      "orderId": "67567",
+      "sourceTaxonId": 4320,
+      "observations": 876,
+      "maxUnitObservations": 876,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-14593",
+      "commonName": "Red-vented Bulbul",
+      "scientificName": "Pycnonotus cafer",
+      "familyId": "14556",
+      "orderId": "7251",
+      "sourceTaxonId": 14593,
+      "observations": 2557,
+      "maxUnitObservations": 2557,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-14591",
+      "commonName": "Red-whiskered Bulbul",
+      "scientificName": "Pycnonotus jocosus",
+      "familyId": "14556",
+      "orderId": "7251",
+      "sourceTaxonId": 14591,
+      "observations": 708,
+      "maxUnitObservations": 708,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-981",
+      "commonName": "Ring-necked Pheasant",
+      "scientificName": "Phasianus colchicus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 981,
+      "observations": 216,
+      "maxUnitObservations": 216,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-18911",
+      "commonName": "Rose-ringed Parakeet",
+      "scientificName": "Psittacula krameri",
+      "familyId": "1539291",
+      "orderId": "367704",
+      "sourceTaxonId": 18911,
+      "observations": 1325,
+      "maxUnitObservations": 1325,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-19079",
+      "commonName": "Rosy-faced Lovebird",
+      "scientificName": "Agapornis roseicollis",
+      "familyId": "1539294",
+      "orderId": "367704",
+      "sourceTaxonId": 19079,
+      "observations": 505,
+      "maxUnitObservations": 505,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3938",
+      "commonName": "Ruddy Turnstone",
+      "scientificName": "Arenaria interpres",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3938,
+      "observations": 1452,
+      "maxUnitObservations": 1452,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-9864",
+      "commonName": "Saffron Finch",
+      "scientificName": "Sicalis flaveola",
+      "familyId": "71369",
+      "orderId": "7251",
+      "sourceTaxonId": 9864,
+      "observations": 4521,
+      "maxUnitObservations": 4521,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-117192",
+      "commonName": "Salmon-crested Cockatoo",
+      "scientificName": "Cacatua moluccensis",
+      "familyId": "119157",
+      "orderId": "18874",
+      "sourceTaxonId": 117192,
+      "observations": 70,
+      "maxUnitObservations": 70,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3849",
+      "commonName": "Sanderling",
+      "scientificName": "Calidris alba",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3849,
+      "observations": 386,
+      "maxUnitObservations": 386,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-13893",
+      "commonName": "Scaly-breasted Munia",
+      "scientificName": "Lonchura punctulata",
+      "familyId": "71322",
+      "orderId": "7251",
+      "sourceTaxonId": 13893,
+      "observations": 904,
+      "maxUnitObservations": 904,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3844",
+      "commonName": "Sharp-tailed Sandpiper",
+      "scientificName": "Calidris acuminata",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3844,
+      "observations": 61,
+      "maxUnitObservations": 61,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-558426",
+      "commonName": "Snow Goose",
+      "scientificName": "Anser caerulescens",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558426,
+      "observations": 145,
+      "maxUnitObservations": 145,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-144525",
+      "commonName": "Sooty Tern",
+      "scientificName": "Onychoprion fuscatus",
+      "familyId": "373567",
+      "orderId": "4342",
+      "sourceTaxonId": 144525,
+      "observations": 261,
+      "maxUnitObservations": 261,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1455918",
+      "commonName": "Spotted Dove",
+      "scientificName": "Spilopelia chinensis",
+      "familyId": "2715",
+      "orderId": "2708",
+      "sourceTaxonId": 1455918,
+      "observations": 3530,
+      "maxUnitObservations": 3530,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144490",
+      "commonName": "Wandering Tattler",
+      "scientificName": "Tringa incana",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 144490,
+      "observations": 1901,
+      "maxUnitObservations": 1901,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-980262",
+      "commonName": "Warbling White-eye",
+      "scientificName": "Zosterops japonicus",
+      "familyId": "17438",
+      "orderId": "7251",
+      "sourceTaxonId": 980262,
+      "observations": 3134,
+      "maxUnitObservations": 3134,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-475125",
+      "commonName": "Wedge-tailed Shearwater",
+      "scientificName": "Ardenna pacifica",
+      "familyId": "4020",
+      "orderId": "67565",
+      "sourceTaxonId": 475125,
+      "observations": 1633,
+      "maxUnitObservations": 1633,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-411086",
+      "commonName": "Western Cattle-Egret",
+      "scientificName": "Ardea ibis",
+      "familyId": "597395",
+      "orderId": "4929",
+      "sourceTaxonId": 411086,
+      "observations": 6467,
+      "maxUnitObservations": 6467,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-9535",
+      "commonName": "Western Meadowlark",
+      "scientificName": "Sturnella neglecta",
+      "familyId": "11989",
+      "orderId": "7251",
+      "sourceTaxonId": 9535,
+      "observations": 84,
+      "maxUnitObservations": 84,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3759",
+      "commonName": "White-faced Ibis",
+      "scientificName": "Plegadis chihi",
+      "familyId": "3727",
+      "orderId": "67566",
+      "sourceTaxonId": 3759,
+      "observations": 137,
+      "maxUnitObservations": 137,
+      "units": [
+        "HI"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-204490",
+      "commonName": "White-rumped Shama",
+      "scientificName": "Copsychus malabaricus",
+      "familyId": "12704",
+      "orderId": "7251",
+      "sourceTaxonId": 204490,
+      "observations": 3255,
+      "maxUnitObservations": 3255,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4314",
+      "commonName": "White-tailed Tropicbird",
+      "scientificName": "Phaethon lepturus",
+      "familyId": "4312",
+      "orderId": "67567",
+      "sourceTaxonId": 4314,
+      "observations": 893,
+      "maxUnitObservations": 893,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-906",
+      "commonName": "Wild Turkey",
+      "scientificName": "Meleagris gallopavo",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 906,
+      "observations": 372,
+      "maxUnitObservations": 372,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-10257",
+      "commonName": "Yellow-billed Cardinal",
+      "scientificName": "Paroaria capitata",
+      "familyId": "71369",
+      "orderId": "7251",
+      "sourceTaxonId": 10257,
+      "observations": 2599,
+      "maxUnitObservations": 2599,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-558601",
+      "commonName": "Yellow-fronted Canary",
+      "scientificName": "Crithagra mozambica",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 558601,
+      "observations": 1416,
+      "maxUnitObservations": 1416,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3607",
+      "commonName": "Zebra Dove",
+      "scientificName": "Geopelia striata",
+      "familyId": "2715",
+      "orderId": "2708",
+      "sourceTaxonId": 3607,
+      "observations": 9037,
+      "maxUnitObservations": 9037,
+      "units": [
+        "HI"
+      ],
+      "tier": "core"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # BirdIQ
 
-BirdIQ is a local-first Midwest bird identification trainer for practicing photographs, songs, and calls. It supports multiple-choice, typed recall, and species-to-media matching with adaptive review.
+BirdIQ is a local-first regional bird identification trainer for practicing photographs, songs, and calls. It supports multiple-choice, typed recall, and species-to-media matching with adaptive review across six broad US regions or one deduplicated All Regions study pack.
 
 Questions with unclear media can be skipped. Skips advance the session but are never saved as attempts and do not affect review counts or accuracy.
 
@@ -25,7 +25,9 @@ npm run build
 npm run catalog:generate
 ```
 
-`catalog:generate` rebuilds `data/midwest-birds.json` from public, research-grade iNaturalist species counts for the twelve US Census Midwest states. The committed catalog adds a curated exclusion list for obvious accidentals. It should be reviewed against eBird/Clements before a public hosted release.
+`catalog:generate` rebuilds the catalogs in `data/regions/` from public, research-grade iNaturalist species counts. The region manifest includes Northeast, Midwest, South, Contiguous West, Alaska, Hawaii, and a generated All Regions pack that deduplicates species across every available region. Catalog generation is cached, paginated, and rate-limited; pass `-- --refresh` to ignore cached provider responses.
+
+Each catalog has a default core pool and a broader expanded pool. They represent birds regularly observed at some point in the year, not a live seasonal forecast. Generated changes should be reviewed against eBird/Clements before a public hosted release.
 
 ## Data and media
 
@@ -36,7 +38,7 @@ npm run catalog:generate
 
 ## Local progress
 
-Attempts and sessions are device-local. The Settings screen supports JSON export, import, and complete reset. The storage layer is isolated so a future hosted database can be added without changing quiz logic.
+Attempts and sessions are device-local and retain their study region and catalog revision. Existing version-one progress is migrated to the Midwest automatically. The Statistics and Settings screens support region-scoped clearing, complete clearing, and versioned JSON export/import.
 
 ## License
 

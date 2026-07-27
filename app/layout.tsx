@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     default: "BirdIQ — Midwest Bird Study",
     template: "%s · BirdIQ",
   },
-  description: "Adaptive bird identification practice by sight and sound.",
+  description: "Adaptive regional bird identification practice by sight and sound.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

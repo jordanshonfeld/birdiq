@@ -1,0 +1,3077 @@
+{
+  "version": 2,
+  "id": "us-alaska",
+  "name": "Alaska",
+  "description": "Arctic coasts, tundra, boreal forest, and North Pacific islands.",
+  "revision": "2026-07-24.1",
+  "generatedAt": "2026-07-24T20:00:00.628Z",
+  "source": "iNaturalist research-grade observation frequency snapshot",
+  "geographicUnits": [
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "providerPlaceId": 6
+    }
+  ],
+  "methodology": {
+    "minimumTotalObservations": 50,
+    "minimumSingleUnitObservations": 25,
+    "coreMinimumTotalObservations": 250,
+    "coreMinimumUnitCoverage": 1,
+    "notes": "A broad all-season regular-occurrence screen. Counts reflect observer activity rather than abundance; regional overrides exclude known accidentals where curated."
+  },
+  "species": [
+    {
+      "id": "inat-16620",
+      "commonName": "Alder Flycatcher",
+      "scientificName": "Empidonax alnorum",
+      "familyId": "980017",
+      "orderId": "7251",
+      "sourceTaxonId": 16620,
+      "observations": 158,
+      "maxUnitObservations": 158,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-144528",
+      "commonName": "Aleutian Tern",
+      "scientificName": "Onychoprion aleuticus",
+      "familyId": "373567",
+      "orderId": "4342",
+      "sourceTaxonId": 144528,
+      "observations": 117,
+      "maxUnitObservations": 117,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-473",
+      "commonName": "American Coot",
+      "scientificName": "Fulica americana",
+      "familyId": "154",
+      "orderId": "4",
+      "sourceTaxonId": 473,
+      "observations": 169,
+      "maxUnitObservations": 169,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-8021",
+      "commonName": "American Crow",
+      "scientificName": "Corvus brachyrhynchos",
+      "familyId": "7823",
+      "orderId": "7251",
+      "sourceTaxonId": 8021,
+      "observations": 585,
+      "maxUnitObservations": 585,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7643",
+      "commonName": "American Dipper",
+      "scientificName": "Cinclus mexicanus",
+      "familyId": "7640",
+      "orderId": "7251",
+      "sourceTaxonId": 7643,
+      "observations": 759,
+      "maxUnitObservations": 759,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4893",
+      "commonName": "American Golden-Plover",
+      "scientificName": "Pluvialis dominica",
+      "familyId": "4783",
+      "orderId": "67561",
+      "sourceTaxonId": 4893,
+      "observations": 221,
+      "maxUnitObservations": 221,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1579016",
+      "commonName": "American Goshawk",
+      "scientificName": "Astur atricapillus",
+      "familyId": "1541538",
+      "orderId": "5067",
+      "sourceTaxonId": 1579016,
+      "observations": 166,
+      "maxUnitObservations": 166,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1578489",
+      "commonName": "American Herring Gull",
+      "scientificName": "Larus smithsonianus",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 1578489,
+      "observations": 410,
+      "maxUnitObservations": 410,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-13732",
+      "commonName": "American Pipit",
+      "scientificName": "Anthus rubescens",
+      "familyId": "71339",
+      "orderId": "7251",
+      "sourceTaxonId": 13732,
+      "observations": 240,
+      "maxUnitObservations": 240,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-12727",
+      "commonName": "American Robin",
+      "scientificName": "Turdus migratorius",
+      "familyId": "15977",
+      "orderId": "7251",
+      "sourceTaxonId": 12727,
+      "observations": 1521,
+      "maxUnitObservations": 1521,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-17638",
+      "commonName": "American Three-toed Woodpecker",
+      "scientificName": "Picoides dorsalis",
+      "familyId": "1653311",
+      "orderId": "1653299",
+      "sourceTaxonId": 17638,
+      "observations": 247,
+      "maxUnitObservations": 247,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-474210",
+      "commonName": "American Tree Sparrow",
+      "scientificName": "Spizelloides arborea",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 474210,
+      "observations": 394,
+      "maxUnitObservations": 394,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-485176",
+      "commonName": "American Wigeon",
+      "scientificName": "Mareca americana",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 485176,
+      "observations": 1205,
+      "maxUnitObservations": 1205,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4561",
+      "commonName": "Ancient Murrelet",
+      "scientificName": "Synthliboramphus antiquus",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4561,
+      "observations": 178,
+      "maxUnitObservations": 178,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6317",
+      "commonName": "Anna's Hummingbird",
+      "scientificName": "Calypte anna",
+      "familyId": "1542294",
+      "orderId": "1542290",
+      "sourceTaxonId": 6317,
+      "observations": 127,
+      "maxUnitObservations": 127,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4449",
+      "commonName": "Arctic Tern",
+      "scientificName": "Sterna paradisaea",
+      "familyId": "373567",
+      "orderId": "4342",
+      "sourceTaxonId": 4449,
+      "observations": 1360,
+      "maxUnitObservations": 1360,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-117008",
+      "commonName": "Arctic Warbler",
+      "scientificName": "Phylloscopus borealis",
+      "familyId": "71737",
+      "orderId": "200982",
+      "sourceTaxonId": 117008,
+      "observations": 139,
+      "maxUnitObservations": 139,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3851",
+      "commonName": "Baird's Sandpiper",
+      "scientificName": "Calidris bairdii",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3851,
+      "observations": 63,
+      "maxUnitObservations": 63,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-5305",
+      "commonName": "Bald Eagle",
+      "scientificName": "Haliaeetus leucocephalus",
+      "familyId": "1542783",
+      "orderId": "5067",
+      "sourceTaxonId": 5305,
+      "observations": 6730,
+      "maxUnitObservations": 6730,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-11941",
+      "commonName": "Bank Swallow",
+      "scientificName": "Riparia riparia",
+      "familyId": "11853",
+      "orderId": "7251",
+      "sourceTaxonId": 11941,
+      "observations": 69,
+      "maxUnitObservations": 69,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3951",
+      "commonName": "Bar-tailed Godwit",
+      "scientificName": "Limosa lapponica",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3951,
+      "observations": 111,
+      "maxUnitObservations": 111,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-11901",
+      "commonName": "Barn Swallow",
+      "scientificName": "Hirundo rustica",
+      "familyId": "11853",
+      "orderId": "7251",
+      "sourceTaxonId": 11901,
+      "observations": 177,
+      "maxUnitObservations": 177,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6994",
+      "commonName": "Barrow's Goldeneye",
+      "scientificName": "Bucephala islandica",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6994,
+      "observations": 685,
+      "maxUnitObservations": 685,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-2548",
+      "commonName": "Belted Kingfisher",
+      "scientificName": "Megaceryle alcyon",
+      "familyId": "1542374",
+      "orderId": "2314",
+      "sourceTaxonId": 2548,
+      "observations": 582,
+      "maxUnitObservations": 582,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4838",
+      "commonName": "Black Oystercatcher",
+      "scientificName": "Haematopus bachmani",
+      "familyId": "71325",
+      "orderId": "67561",
+      "sourceTaxonId": 4838,
+      "observations": 679,
+      "maxUnitObservations": 679,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144220",
+      "commonName": "Black Scoter",
+      "scientificName": "Melanitta americana",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 144220,
+      "observations": 139,
+      "maxUnitObservations": 139,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3941",
+      "commonName": "Black Turnstone",
+      "scientificName": "Arenaria melanocephala",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3941,
+      "observations": 402,
+      "maxUnitObservations": 402,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-17694",
+      "commonName": "Black-backed Woodpecker",
+      "scientificName": "Picoides arcticus",
+      "familyId": "1653311",
+      "orderId": "1653299",
+      "sourceTaxonId": 17694,
+      "observations": 51,
+      "maxUnitObservations": 51,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4892",
+      "commonName": "Black-bellied Plover",
+      "scientificName": "Pluvialis squatarola",
+      "familyId": "4783",
+      "orderId": "67561",
+      "sourceTaxonId": 4892,
+      "observations": 167,
+      "maxUnitObservations": 167,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-143853",
+      "commonName": "Black-billed Magpie",
+      "scientificName": "Pica hudsonia",
+      "familyId": "7823",
+      "orderId": "7251",
+      "sourceTaxonId": 143853,
+      "observations": 2202,
+      "maxUnitObservations": 2202,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144815",
+      "commonName": "Black-capped Chickadee",
+      "scientificName": "Poecile atricapillus",
+      "familyId": "13547",
+      "orderId": "7251",
+      "sourceTaxonId": 144815,
+      "observations": 1024,
+      "maxUnitObservations": 1024,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4494",
+      "commonName": "Black-legged Kittiwake",
+      "scientificName": "Rissa tridactyla",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4494,
+      "observations": 1966,
+      "maxUnitObservations": 1966,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-145240",
+      "commonName": "Blackpoll Warbler",
+      "scientificName": "Setophaga striata",
+      "familyId": "71349",
+      "orderId": "7251",
+      "sourceTaxonId": 145240,
+      "observations": 129,
+      "maxUnitObservations": 129,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-558433",
+      "commonName": "Blue-winged Teal",
+      "scientificName": "Spatula discors",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558433,
+      "observations": 84,
+      "maxUnitObservations": 84,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-13071",
+      "commonName": "Bluethroat",
+      "scientificName": "Luscinia svecica",
+      "familyId": "12704",
+      "orderId": "7251",
+      "sourceTaxonId": 13071,
+      "observations": 106,
+      "maxUnitObservations": 106,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7429",
+      "commonName": "Bohemian Waxwing",
+      "scientificName": "Bombycilla garrulus",
+      "familyId": "7423",
+      "orderId": "7251",
+      "sourceTaxonId": 7429,
+      "observations": 352,
+      "maxUnitObservations": 352,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144502",
+      "commonName": "Bonaparte's Gull",
+      "scientificName": "Chroicocephalus philadelphia",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 144502,
+      "observations": 677,
+      "maxUnitObservations": 677,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144821",
+      "commonName": "Boreal Chickadee",
+      "scientificName": "Poecile hudsonicus",
+      "familyId": "13547",
+      "orderId": "7251",
+      "sourceTaxonId": 144821,
+      "observations": 392,
+      "maxUnitObservations": 392,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-20359",
+      "commonName": "Boreal Owl",
+      "scientificName": "Aegolius funereus",
+      "familyId": "19728",
+      "orderId": "19350",
+      "sourceTaxonId": 20359,
+      "observations": 51,
+      "maxUnitObservations": 51,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-10069",
+      "commonName": "Brambling",
+      "scientificName": "Fringilla montifringilla",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 10069,
+      "observations": 93,
+      "maxUnitObservations": 93,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7087",
+      "commonName": "Brant",
+      "scientificName": "Branta bernicla",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7087,
+      "observations": 159,
+      "maxUnitObservations": 159,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7458",
+      "commonName": "Brown Creeper",
+      "scientificName": "Certhia americana",
+      "familyId": "7448",
+      "orderId": "7251",
+      "sourceTaxonId": 7458,
+      "observations": 191,
+      "maxUnitObservations": 191,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6993",
+      "commonName": "Bufflehead",
+      "scientificName": "Bucephala albeola",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6993,
+      "observations": 496,
+      "maxUnitObservations": 496,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-59220",
+      "commonName": "Cackling Goose",
+      "scientificName": "Branta hutchinsii",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 59220,
+      "observations": 334,
+      "maxUnitObservations": 334,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4385",
+      "commonName": "California Gull",
+      "scientificName": "Larus californicus",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4385,
+      "observations": 224,
+      "maxUnitObservations": 224,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7089",
+      "commonName": "Canada Goose",
+      "scientificName": "Branta canadensis",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7089,
+      "observations": 954,
+      "maxUnitObservations": 954,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-8335",
+      "commonName": "Canada Jay",
+      "scientificName": "Perisoreus canadensis",
+      "familyId": "7823",
+      "orderId": "7251",
+      "sourceTaxonId": 8335,
+      "observations": 842,
+      "maxUnitObservations": 842,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7057",
+      "commonName": "Canvasback",
+      "scientificName": "Aythya valisineria",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7057,
+      "observations": 108,
+      "maxUnitObservations": 108,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-144537",
+      "commonName": "Caspian Tern",
+      "scientificName": "Hydroprogne caspia",
+      "familyId": "373567",
+      "orderId": "4342",
+      "sourceTaxonId": 144537,
+      "observations": 65,
+      "maxUnitObservations": 65,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4547",
+      "commonName": "Cassin's Auklet",
+      "scientificName": "Ptychoramphus aleuticus",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4547,
+      "observations": 56,
+      "maxUnitObservations": 56,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7428",
+      "commonName": "Cedar Waxwing",
+      "scientificName": "Bombycilla cedrorum",
+      "familyId": "7423",
+      "orderId": "7251",
+      "sourceTaxonId": 7428,
+      "observations": 109,
+      "maxUnitObservations": 109,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-144820",
+      "commonName": "Chestnut-backed Chickadee",
+      "scientificName": "Poecile rufescens",
+      "familyId": "13547",
+      "orderId": "7251",
+      "sourceTaxonId": 144820,
+      "observations": 242,
+      "maxUnitObservations": 242,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-11858",
+      "commonName": "Cliff Swallow",
+      "scientificName": "Petrochelidon pyrrhonota",
+      "familyId": "11853",
+      "orderId": "7251",
+      "sourceTaxonId": 11858,
+      "observations": 144,
+      "maxUnitObservations": 144,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7024",
+      "commonName": "Common Eider",
+      "scientificName": "Somateria mollissima",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7024,
+      "observations": 167,
+      "maxUnitObservations": 167,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6990",
+      "commonName": "Common Goldeneye",
+      "scientificName": "Bucephala clangula",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6990,
+      "observations": 429,
+      "maxUnitObservations": 429,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4626",
+      "commonName": "Common Loon",
+      "scientificName": "Gavia immer",
+      "familyId": "4619",
+      "orderId": "67562",
+      "sourceTaxonId": 4626,
+      "observations": 894,
+      "maxUnitObservations": 894,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7004",
+      "commonName": "Common Merganser",
+      "scientificName": "Mergus merganser",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7004,
+      "observations": 1335,
+      "maxUnitObservations": 1335,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4519",
+      "commonName": "Common Murre",
+      "scientificName": "Uria aalge",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4519,
+      "observations": 1275,
+      "maxUnitObservations": 1275,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-8010",
+      "commonName": "Common Raven",
+      "scientificName": "Corvus corax",
+      "familyId": "7823",
+      "orderId": "7251",
+      "sourceTaxonId": 8010,
+      "observations": 2556,
+      "maxUnitObservations": 2556,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4542",
+      "commonName": "Crested Auklet",
+      "scientificName": "Aethia cristatella",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4542,
+      "observations": 179,
+      "maxUnitObservations": 179,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-10094",
+      "commonName": "Dark-eyed Junco",
+      "scientificName": "Junco hyemalis",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 10094,
+      "observations": 1330,
+      "maxUnitObservations": 1330,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1454382",
+      "commonName": "Double-crested Cormorant",
+      "scientificName": "Nannopterum auritum",
+      "familyId": "4262",
+      "orderId": "71268",
+      "sourceTaxonId": 1454382,
+      "observations": 354,
+      "maxUnitObservations": 354,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-792988",
+      "commonName": "Downy Woodpecker",
+      "scientificName": "Dryobates pubescens",
+      "familyId": "1653311",
+      "orderId": "1653299",
+      "sourceTaxonId": 792988,
+      "observations": 265,
+      "maxUnitObservations": 265,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3857",
+      "commonName": "Dunlin",
+      "scientificName": "Calidris alpina",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3857,
+      "observations": 299,
+      "maxUnitObservations": 299,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-145207",
+      "commonName": "Eastern Yellow Wagtail",
+      "scientificName": "Motacilla tschutschensis",
+      "familyId": "71339",
+      "orderId": "7251",
+      "sourceTaxonId": 145207,
+      "observations": 90,
+      "maxUnitObservations": 90,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-558425",
+      "commonName": "Emperor Goose",
+      "scientificName": "Anser canagicus",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558425,
+      "observations": 104,
+      "maxUnitObservations": 104,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-2969",
+      "commonName": "Eurasian Collared-Dove",
+      "scientificName": "Streptopelia decaocto",
+      "familyId": "2715",
+      "orderId": "2708",
+      "sourceTaxonId": 2969,
+      "observations": 67,
+      "maxUnitObservations": 67,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-558441",
+      "commonName": "Eurasian Wigeon",
+      "scientificName": "Mareca penelope",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558441,
+      "observations": 145,
+      "maxUnitObservations": 145,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-14850",
+      "commonName": "European Starling",
+      "scientificName": "Sturnus vulgaris",
+      "familyId": "14841",
+      "orderId": "7251",
+      "sourceTaxonId": 14850,
+      "observations": 206,
+      "maxUnitObservations": 206,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1289624",
+      "commonName": "Fork-tailed Storm-Petrel",
+      "scientificName": "Hydrobates furcatus",
+      "familyId": "71326",
+      "orderId": "67565",
+      "sourceTaxonId": 1289624,
+      "observations": 107,
+      "maxUnitObservations": 107,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-9156",
+      "commonName": "Fox Sparrow",
+      "scientificName": "Passerella iliaca",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 9156,
+      "observations": 582,
+      "maxUnitObservations": 582,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-558439",
+      "commonName": "Gadwall",
+      "scientificName": "Mareca strepera",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558439,
+      "observations": 363,
+      "maxUnitObservations": 363,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4349",
+      "commonName": "Glaucous Gull",
+      "scientificName": "Larus hyperboreus",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4349,
+      "observations": 727,
+      "maxUnitObservations": 727,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4399",
+      "commonName": "Glaucous-winged Gull",
+      "scientificName": "Larus glaucescens",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4399,
+      "observations": 1960,
+      "maxUnitObservations": 1960,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-5074",
+      "commonName": "Golden Eagle",
+      "scientificName": "Aquila chrysaetos",
+      "familyId": "1541534",
+      "orderId": "5067",
+      "sourceTaxonId": 5074,
+      "observations": 205,
+      "maxUnitObservations": 205,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-117100",
+      "commonName": "Golden-crowned Kinglet",
+      "scientificName": "Regulus satrapa",
+      "familyId": "180354",
+      "orderId": "7251",
+      "sourceTaxonId": 117100,
+      "observations": 214,
+      "maxUnitObservations": 214,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-9185",
+      "commonName": "Golden-crowned Sparrow",
+      "scientificName": "Zonotrichia atricapilla",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 9185,
+      "observations": 664,
+      "maxUnitObservations": 664,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-12883",
+      "commonName": "Gray-cheeked Thrush",
+      "scientificName": "Catharus minimus",
+      "familyId": "15977",
+      "orderId": "7251",
+      "sourceTaxonId": 12883,
+      "observations": 147,
+      "maxUnitObservations": 147,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-9617",
+      "commonName": "Gray-crowned Rosy-Finch",
+      "scientificName": "Leucosticte tephrocotis",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 9617,
+      "observations": 107,
+      "maxUnitObservations": 107,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4956",
+      "commonName": "Great Blue Heron",
+      "scientificName": "Ardea herodias",
+      "familyId": "597395",
+      "orderId": "4929",
+      "sourceTaxonId": 4956,
+      "observations": 532,
+      "maxUnitObservations": 532,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-19890",
+      "commonName": "Great Gray Owl",
+      "scientificName": "Strix nebulosa",
+      "familyId": "19728",
+      "orderId": "19350",
+      "sourceTaxonId": 19890,
+      "observations": 52,
+      "maxUnitObservations": 52,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-20044",
+      "commonName": "Great Horned Owl",
+      "scientificName": "Bubo virginianus",
+      "familyId": "19728",
+      "orderId": "19350",
+      "sourceTaxonId": 20044,
+      "observations": 195,
+      "maxUnitObservations": 195,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7047",
+      "commonName": "Greater Scaup",
+      "scientificName": "Aythya marila",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7047,
+      "observations": 697,
+      "maxUnitObservations": 697,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7019",
+      "commonName": "Greater White-fronted Goose",
+      "scientificName": "Anser albifrons",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7019,
+      "observations": 582,
+      "maxUnitObservations": 582,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3892",
+      "commonName": "Greater Yellowlegs",
+      "scientificName": "Tringa melanoleuca",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3892,
+      "observations": 749,
+      "maxUnitObservations": 749,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-6937",
+      "commonName": "Green-winged Teal",
+      "scientificName": "Anas crecca",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6937,
+      "observations": 757,
+      "maxUnitObservations": 757,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4657",
+      "commonName": "Gyrfalcon",
+      "scientificName": "Falco rusticolus",
+      "familyId": "4637",
+      "orderId": "67570",
+      "sourceTaxonId": 4657,
+      "observations": 117,
+      "maxUnitObservations": 117,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1651487",
+      "commonName": "Hairy Woodpecker",
+      "scientificName": "Leuconotopicus villosus",
+      "familyId": "1653311",
+      "orderId": "1653299",
+      "sourceTaxonId": 1651487,
+      "observations": 429,
+      "maxUnitObservations": 429,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7111",
+      "commonName": "Harlequin Duck",
+      "scientificName": "Histrionicus histrionicus",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7111,
+      "observations": 1098,
+      "maxUnitObservations": 1098,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-12890",
+      "commonName": "Hermit Thrush",
+      "scientificName": "Catharus guttatus",
+      "familyId": "15977",
+      "orderId": "7251",
+      "sourceTaxonId": 12890,
+      "observations": 430,
+      "maxUnitObservations": 430,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7109",
+      "commonName": "Hooded Merganser",
+      "scientificName": "Lophodytes cucullatus",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7109,
+      "observations": 133,
+      "maxUnitObservations": 133,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4209",
+      "commonName": "Horned Grebe",
+      "scientificName": "Podiceps auritus",
+      "familyId": "4203",
+      "orderId": "67563",
+      "sourceTaxonId": 4209,
+      "observations": 347,
+      "maxUnitObservations": 347,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7294",
+      "commonName": "Horned Lark",
+      "scientificName": "Eremophila alpestris",
+      "familyId": "7284",
+      "orderId": "7251",
+      "sourceTaxonId": 7294,
+      "observations": 56,
+      "maxUnitObservations": 56,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4508",
+      "commonName": "Horned Puffin",
+      "scientificName": "Fratercula corniculata",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4508,
+      "observations": 1111,
+      "maxUnitObservations": 1111,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3950",
+      "commonName": "Hudsonian Godwit",
+      "scientificName": "Limosa haemastica",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3950,
+      "observations": 173,
+      "maxUnitObservations": 173,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1188213",
+      "commonName": "Hudsonian Whimbrel",
+      "scientificName": "Numenius hudsonicus",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 1188213,
+      "observations": 214,
+      "maxUnitObservations": 214,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4793",
+      "commonName": "Killdeer",
+      "scientificName": "Charadrius vociferus",
+      "familyId": "4783",
+      "orderId": "67561",
+      "sourceTaxonId": 4793,
+      "observations": 54,
+      "maxUnitObservations": 54,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7030",
+      "commonName": "King Eider",
+      "scientificName": "Somateria spectabilis",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7030,
+      "observations": 298,
+      "maxUnitObservations": 298,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4533",
+      "commonName": "Kittlitz's Murrelet",
+      "scientificName": "Brachyramphus brevirostris",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4533,
+      "observations": 167,
+      "maxUnitObservations": 167,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-116840",
+      "commonName": "Lapland Longspur",
+      "scientificName": "Calcarius lapponicus",
+      "familyId": "200991",
+      "orderId": "7251",
+      "sourceTaxonId": 116840,
+      "observations": 696,
+      "maxUnitObservations": 696,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4544",
+      "commonName": "Least Auklet",
+      "scientificName": "Aethia pusilla",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4544,
+      "observations": 189,
+      "maxUnitObservations": 189,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3864",
+      "commonName": "Least Sandpiper",
+      "scientificName": "Calidris minutilla",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3864,
+      "observations": 500,
+      "maxUnitObservations": 500,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7054",
+      "commonName": "Lesser Scaup",
+      "scientificName": "Aythya affinis",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7054,
+      "observations": 332,
+      "maxUnitObservations": 332,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3893",
+      "commonName": "Lesser Yellowlegs",
+      "scientificName": "Tringa flavipes",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3893,
+      "observations": 467,
+      "maxUnitObservations": 467,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-9092",
+      "commonName": "Lincoln's Sparrow",
+      "scientificName": "Melospiza lincolnii",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 9092,
+      "observations": 387,
+      "maxUnitObservations": 387,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3873",
+      "commonName": "Long-billed Dowitcher",
+      "scientificName": "Limnodromus scolopaceus",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3873,
+      "observations": 167,
+      "maxUnitObservations": 167,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7170",
+      "commonName": "Long-tailed Duck",
+      "scientificName": "Clangula hyemalis",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7170,
+      "observations": 650,
+      "maxUnitObservations": 650,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4481",
+      "commonName": "Long-tailed Jaeger",
+      "scientificName": "Stercorarius longicaudus",
+      "familyId": "71367",
+      "orderId": "67561",
+      "sourceTaxonId": 4481,
+      "observations": 340,
+      "maxUnitObservations": 340,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-6930",
+      "commonName": "Mallard",
+      "scientificName": "Anas platyrhynchos",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6930,
+      "observations": 1768,
+      "maxUnitObservations": 1768,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3954",
+      "commonName": "Marbled Godwit",
+      "scientificName": "Limosa fedoa",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3954,
+      "observations": 102,
+      "maxUnitObservations": 102,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4531",
+      "commonName": "Marbled Murrelet",
+      "scientificName": "Brachyramphus marmoratus",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4531,
+      "observations": 903,
+      "maxUnitObservations": 903,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-117176",
+      "commonName": "McKay's Bunting",
+      "scientificName": "Plectrophenax hyperboreus",
+      "familyId": "200991",
+      "orderId": "7251",
+      "sourceTaxonId": 117176,
+      "observations": 52,
+      "maxUnitObservations": 52,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4672",
+      "commonName": "Merlin",
+      "scientificName": "Falco columbarius",
+      "familyId": "4637",
+      "orderId": "67570",
+      "sourceTaxonId": 4672,
+      "observations": 265,
+      "maxUnitObservations": 265,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-18236",
+      "commonName": "Northern Flicker",
+      "scientificName": "Colaptes auratus",
+      "familyId": "1653312",
+      "orderId": "1653299",
+      "sourceTaxonId": 18236,
+      "observations": 221,
+      "maxUnitObservations": 221,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4180",
+      "commonName": "Northern Fulmar",
+      "scientificName": "Fulmarus glacialis",
+      "familyId": "4020",
+      "orderId": "67565",
+      "sourceTaxonId": 4180,
+      "observations": 224,
+      "maxUnitObservations": 224,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-558446",
+      "commonName": "Northern Harrier",
+      "scientificName": "Circus hudsonius",
+      "familyId": "1541538",
+      "orderId": "5067",
+      "sourceTaxonId": 558446,
+      "observations": 190,
+      "maxUnitObservations": 190,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-20372",
+      "commonName": "Northern Hawk Owl",
+      "scientificName": "Surnia ulula",
+      "familyId": "19728",
+      "orderId": "19350",
+      "sourceTaxonId": 20372,
+      "observations": 178,
+      "maxUnitObservations": 178,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6933",
+      "commonName": "Northern Pintail",
+      "scientificName": "Anas acuta",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6933,
+      "observations": 722,
+      "maxUnitObservations": 722,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-558438",
+      "commonName": "Northern Shoveler",
+      "scientificName": "Spatula clypeata",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558438,
+      "observations": 598,
+      "maxUnitObservations": 598,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-558512",
+      "commonName": "Northern Shrike",
+      "scientificName": "Lanius borealis",
+      "familyId": "12015",
+      "orderId": "7251",
+      "sourceTaxonId": 558512,
+      "observations": 201,
+      "maxUnitObservations": 201,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-73149",
+      "commonName": "Northern Waterthrush",
+      "scientificName": "Parkesia noveboracensis",
+      "familyId": "71349",
+      "orderId": "7251",
+      "sourceTaxonId": 73149,
+      "observations": 156,
+      "maxUnitObservations": 156,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-12822",
+      "commonName": "Northern Wheatear",
+      "scientificName": "Oenanthe oenanthe",
+      "familyId": "12704",
+      "orderId": "7251",
+      "sourceTaxonId": 12822,
+      "observations": 156,
+      "maxUnitObservations": 156,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1188207",
+      "commonName": "Northern Yellow Warbler",
+      "scientificName": "Setophaga aestiva",
+      "familyId": "71349",
+      "orderId": "7251",
+      "sourceTaxonId": 1188207,
+      "observations": 412,
+      "maxUnitObservations": 412,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-979757",
+      "commonName": "Orange-crowned Warbler",
+      "scientificName": "Leiothlypis celata",
+      "familyId": "71349",
+      "orderId": "7251",
+      "sourceTaxonId": 979757,
+      "observations": 686,
+      "maxUnitObservations": 686,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-116999",
+      "commonName": "Osprey",
+      "scientificName": "Pandion haliaetus",
+      "familyId": "200958",
+      "orderId": "71261",
+      "sourceTaxonId": 116999,
+      "observations": 130,
+      "maxUnitObservations": 130,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4896",
+      "commonName": "Pacific Golden-Plover",
+      "scientificName": "Pluvialis fulva",
+      "familyId": "4783",
+      "orderId": "67561",
+      "sourceTaxonId": 4896,
+      "observations": 270,
+      "maxUnitObservations": 270,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4621",
+      "commonName": "Pacific Loon",
+      "scientificName": "Gavia pacifica",
+      "familyId": "4619",
+      "orderId": "67562",
+      "sourceTaxonId": 4621,
+      "observations": 694,
+      "maxUnitObservations": 694,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144882",
+      "commonName": "Pacific Wren",
+      "scientificName": "Troglodytes pacificus",
+      "familyId": "15964",
+      "orderId": "7251",
+      "sourceTaxonId": 144882,
+      "observations": 353,
+      "maxUnitObservations": 353,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4543",
+      "commonName": "Parakeet Auklet",
+      "scientificName": "Aethia psittacula",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4543,
+      "observations": 342,
+      "maxUnitObservations": 342,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4489",
+      "commonName": "Parasitic Jaeger",
+      "scientificName": "Stercorarius parasiticus",
+      "familyId": "71367",
+      "orderId": "67561",
+      "sourceTaxonId": 4489,
+      "observations": 241,
+      "maxUnitObservations": 241,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3865",
+      "commonName": "Pectoral Sandpiper",
+      "scientificName": "Calidris melanotos",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3865,
+      "observations": 270,
+      "maxUnitObservations": 270,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1289605",
+      "commonName": "Pelagic Cormorant",
+      "scientificName": "Urile pelagicus",
+      "familyId": "4262",
+      "orderId": "71268",
+      "sourceTaxonId": 1289605,
+      "observations": 826,
+      "maxUnitObservations": 826,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4647",
+      "commonName": "Peregrine Falcon",
+      "scientificName": "Falco peregrinus",
+      "familyId": "4637",
+      "orderId": "67570",
+      "sourceTaxonId": 4647,
+      "observations": 138,
+      "maxUnitObservations": 138,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4415",
+      "commonName": "Pigeon Guillemot",
+      "scientificName": "Cepphus columba",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4415,
+      "observations": 1135,
+      "maxUnitObservations": 1135,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-9771",
+      "commonName": "Pine Grosbeak",
+      "scientificName": "Pinicola enucleator",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 9771,
+      "observations": 621,
+      "maxUnitObservations": 621,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-145304",
+      "commonName": "Pine Siskin",
+      "scientificName": "Spinus pinus",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 145304,
+      "observations": 344,
+      "maxUnitObservations": 344,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4491",
+      "commonName": "Pomarine Jaeger",
+      "scientificName": "Stercorarius pomarinus",
+      "familyId": "71367",
+      "orderId": "67561",
+      "sourceTaxonId": 4491,
+      "observations": 174,
+      "maxUnitObservations": 174,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-199841",
+      "commonName": "Purple Finch",
+      "scientificName": "Haemorhous purpureus",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 199841,
+      "observations": 54,
+      "maxUnitObservations": 54,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-10411",
+      "commonName": "Red Crossbill",
+      "scientificName": "Loxia curvirostra",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 10411,
+      "observations": 171,
+      "maxUnitObservations": 171,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3845",
+      "commonName": "Red Knot",
+      "scientificName": "Calidris canutus",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3845,
+      "observations": 79,
+      "maxUnitObservations": 79,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-73203",
+      "commonName": "Red Phalarope",
+      "scientificName": "Phalaropus fulicarius",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 73203,
+      "observations": 245,
+      "maxUnitObservations": 245,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6996",
+      "commonName": "Red-breasted Merganser",
+      "scientificName": "Mergus serrator",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6996,
+      "observations": 406,
+      "maxUnitObservations": 406,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-14823",
+      "commonName": "Red-breasted Nuthatch",
+      "scientificName": "Sitta canadensis",
+      "familyId": "14799",
+      "orderId": "7251",
+      "sourceTaxonId": 14823,
+      "observations": 404,
+      "maxUnitObservations": 404,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-18464",
+      "commonName": "Red-breasted Sapsucker",
+      "scientificName": "Sphyrapicus ruber",
+      "familyId": "1653311",
+      "orderId": "1653299",
+      "sourceTaxonId": 18464,
+      "observations": 345,
+      "maxUnitObservations": 345,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1289606",
+      "commonName": "Red-faced Cormorant",
+      "scientificName": "Urile urile",
+      "familyId": "4262",
+      "orderId": "71268",
+      "sourceTaxonId": 1289606,
+      "observations": 257,
+      "maxUnitObservations": 257,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4493",
+      "commonName": "Red-legged Kittiwake",
+      "scientificName": "Rissa brevirostris",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4493,
+      "observations": 124,
+      "maxUnitObservations": 124,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4224",
+      "commonName": "Red-necked Grebe",
+      "scientificName": "Podiceps grisegena",
+      "familyId": "4203",
+      "orderId": "67563",
+      "sourceTaxonId": 4224,
+      "observations": 1074,
+      "maxUnitObservations": 1074,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3959",
+      "commonName": "Red-necked Phalarope",
+      "scientificName": "Phalaropus lobatus",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3959,
+      "observations": 748,
+      "maxUnitObservations": 748,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3854",
+      "commonName": "Red-necked Stint",
+      "scientificName": "Calidris ruficollis",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3854,
+      "observations": 79,
+      "maxUnitObservations": 79,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-5212",
+      "commonName": "Red-tailed Hawk",
+      "scientificName": "Buteo jamaicensis",
+      "familyId": "1542783",
+      "orderId": "5067",
+      "sourceTaxonId": 5212,
+      "observations": 158,
+      "maxUnitObservations": 158,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4627",
+      "commonName": "Red-throated Loon",
+      "scientificName": "Gavia stellata",
+      "familyId": "4619",
+      "orderId": "67562",
+      "sourceTaxonId": 4627,
+      "observations": 429,
+      "maxUnitObservations": 429,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-9744",
+      "commonName": "Red-winged Blackbird",
+      "scientificName": "Agelaius phoeniceus",
+      "familyId": "11989",
+      "orderId": "7251",
+      "sourceTaxonId": 9744,
+      "observations": 86,
+      "maxUnitObservations": 86,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7056",
+      "commonName": "Redhead",
+      "scientificName": "Aythya americana",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7056,
+      "observations": 81,
+      "maxUnitObservations": 81,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-145300",
+      "commonName": "Redpoll",
+      "scientificName": "Acanthis flammea",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 145300,
+      "observations": 1145,
+      "maxUnitObservations": 1145,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4553",
+      "commonName": "Rhinoceros Auklet",
+      "scientificName": "Cerorhinca monocerata",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4553,
+      "observations": 317,
+      "maxUnitObservations": 317,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4364",
+      "commonName": "Ring-billed Gull",
+      "scientificName": "Larus delawarensis",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4364,
+      "observations": 50,
+      "maxUnitObservations": 50,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7044",
+      "commonName": "Ring-necked Duck",
+      "scientificName": "Aythya collaris",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7044,
+      "observations": 325,
+      "maxUnitObservations": 325,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-949",
+      "commonName": "Rock Ptarmigan",
+      "scientificName": "Lagopus muta",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 949,
+      "observations": 324,
+      "maxUnitObservations": 324,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3839",
+      "commonName": "Rock Sandpiper",
+      "scientificName": "Calidris ptilocnemis",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3839,
+      "observations": 390,
+      "maxUnitObservations": 390,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-5200",
+      "commonName": "Rough-legged Hawk",
+      "scientificName": "Buteo lagopus",
+      "familyId": "1542783",
+      "orderId": "5067",
+      "sourceTaxonId": 5200,
+      "observations": 101,
+      "maxUnitObservations": 101,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1289388",
+      "commonName": "Ruby-crowned Kinglet",
+      "scientificName": "Corthylio calendula",
+      "familyId": "180354",
+      "orderId": "7251",
+      "sourceTaxonId": 1289388,
+      "observations": 297,
+      "maxUnitObservations": 297,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3938",
+      "commonName": "Ruddy Turnstone",
+      "scientificName": "Arenaria interpres",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3938,
+      "observations": 146,
+      "maxUnitObservations": 146,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-890",
+      "commonName": "Ruffed Grouse",
+      "scientificName": "Bonasa umbellus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 890,
+      "observations": 131,
+      "maxUnitObservations": 131,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-6363",
+      "commonName": "Rufous Hummingbird",
+      "scientificName": "Selasphorus rufus",
+      "familyId": "1542294",
+      "orderId": "1542290",
+      "sourceTaxonId": 6363,
+      "observations": 255,
+      "maxUnitObservations": 255,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-10322",
+      "commonName": "Rusty Blackbird",
+      "scientificName": "Euphagus carolinus",
+      "familyId": "11989",
+      "orderId": "7251",
+      "sourceTaxonId": 10322,
+      "observations": 183,
+      "maxUnitObservations": 183,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4571",
+      "commonName": "Sabine's Gull",
+      "scientificName": "Xema sabini",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4571,
+      "observations": 161,
+      "maxUnitObservations": 161,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3849",
+      "commonName": "Sanderling",
+      "scientificName": "Calidris alba",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3849,
+      "observations": 104,
+      "maxUnitObservations": 104,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-508048",
+      "commonName": "Sandhill Crane",
+      "scientificName": "Antigone canadensis",
+      "familyId": "23",
+      "orderId": "4",
+      "sourceTaxonId": 508048,
+      "observations": 1371,
+      "maxUnitObservations": 1371,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-9981",
+      "commonName": "Savannah Sparrow",
+      "scientificName": "Passerculus sandwichensis",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 9981,
+      "observations": 860,
+      "maxUnitObservations": 860,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4817",
+      "commonName": "Semipalmated Plover",
+      "scientificName": "Charadrius semipalmatus",
+      "familyId": "4783",
+      "orderId": "67561",
+      "sourceTaxonId": 4817,
+      "observations": 597,
+      "maxUnitObservations": 597,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-3862",
+      "commonName": "Semipalmated Sandpiper",
+      "scientificName": "Calidris pusilla",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3862,
+      "observations": 257,
+      "maxUnitObservations": 257,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-5097",
+      "commonName": "Sharp-shinned Hawk",
+      "scientificName": "Accipiter striatus",
+      "familyId": "1541538",
+      "orderId": "5067",
+      "sourceTaxonId": 5097,
+      "observations": 196,
+      "maxUnitObservations": 196,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3869",
+      "commonName": "Short-billed Dowitcher",
+      "scientificName": "Limnodromus griseus",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3869,
+      "observations": 240,
+      "maxUnitObservations": 240,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-1286964",
+      "commonName": "Short-billed Gull",
+      "scientificName": "Larus brachyrhynchus",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 1286964,
+      "observations": 2514,
+      "maxUnitObservations": 2514,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-20315",
+      "commonName": "Short-eared Owl",
+      "scientificName": "Asio flammeus",
+      "familyId": "19728",
+      "orderId": "19350",
+      "sourceTaxonId": 20315,
+      "observations": 179,
+      "maxUnitObservations": 179,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-475116",
+      "commonName": "Short-tailed Shearwater",
+      "scientificName": "Ardenna tenuirostris",
+      "familyId": "4020",
+      "orderId": "67565",
+      "sourceTaxonId": 475116,
+      "observations": 146,
+      "maxUnitObservations": 146,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4366",
+      "commonName": "Slaty-backed Gull",
+      "scientificName": "Larus schistisagus",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 4366,
+      "observations": 131,
+      "maxUnitObservations": 131,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-117059",
+      "commonName": "Snow Bunting",
+      "scientificName": "Plectrophenax nivalis",
+      "familyId": "200991",
+      "orderId": "7251",
+      "sourceTaxonId": 117059,
+      "observations": 433,
+      "maxUnitObservations": 433,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-558426",
+      "commonName": "Snow Goose",
+      "scientificName": "Anser caerulescens",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 558426,
+      "observations": 197,
+      "maxUnitObservations": 197,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-144594",
+      "commonName": "Snowy Owl",
+      "scientificName": "Bubo scandiacus",
+      "familyId": "19728",
+      "orderId": "19350",
+      "sourceTaxonId": 144594,
+      "observations": 132,
+      "maxUnitObservations": 132,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3875",
+      "commonName": "Solitary Sandpiper",
+      "scientificName": "Tringa solitaria",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3875,
+      "observations": 139,
+      "maxUnitObservations": 139,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-9100",
+      "commonName": "Song Sparrow",
+      "scientificName": "Melospiza melodia",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 9100,
+      "observations": 781,
+      "maxUnitObservations": 781,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-72797",
+      "commonName": "Sooty Grouse",
+      "scientificName": "Dendragapus fuliginosus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 72797,
+      "observations": 117,
+      "maxUnitObservations": 117,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-502899",
+      "commonName": "Sooty Shearwater",
+      "scientificName": "Ardenna grisea",
+      "familyId": "4020",
+      "orderId": "67565",
+      "sourceTaxonId": 502899,
+      "observations": 65,
+      "maxUnitObservations": 65,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-7029",
+      "commonName": "Spectacled Eider",
+      "scientificName": "Somateria fischeri",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7029,
+      "observations": 123,
+      "maxUnitObservations": 123,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-72458",
+      "commonName": "Spotted Sandpiper",
+      "scientificName": "Actitis macularius",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 72458,
+      "observations": 364,
+      "maxUnitObservations": 364,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-1289698",
+      "commonName": "Spruce Grouse",
+      "scientificName": "Canachites canadensis",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 1289698,
+      "observations": 982,
+      "maxUnitObservations": 982,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7164",
+      "commonName": "Steller's Eider",
+      "scientificName": "Polysticta stelleri",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7164,
+      "observations": 138,
+      "maxUnitObservations": 138,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-8234",
+      "commonName": "Steller's Jay",
+      "scientificName": "Cyanocitta stelleri",
+      "familyId": "7823",
+      "orderId": "7251",
+      "sourceTaxonId": 8234,
+      "observations": 995,
+      "maxUnitObservations": 995,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7036",
+      "commonName": "Surf Scoter",
+      "scientificName": "Melanitta perspicillata",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7036,
+      "observations": 598,
+      "maxUnitObservations": 598,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-339592",
+      "commonName": "Surfbird",
+      "scientificName": "Calidris virgata",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 339592,
+      "observations": 294,
+      "maxUnitObservations": 294,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-12878",
+      "commonName": "Swainson's Thrush",
+      "scientificName": "Catharus ustulatus",
+      "familyId": "15977",
+      "orderId": "7251",
+      "sourceTaxonId": 12878,
+      "observations": 257,
+      "maxUnitObservations": 257,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4516",
+      "commonName": "Thick-billed Murre",
+      "scientificName": "Uria lomvia",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4516,
+      "observations": 333,
+      "maxUnitObservations": 333,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-12951",
+      "commonName": "Townsend's Solitaire",
+      "scientificName": "Myadestes townsendi",
+      "familyId": "15977",
+      "orderId": "7251",
+      "sourceTaxonId": 12951,
+      "observations": 65,
+      "maxUnitObservations": 65,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-145255",
+      "commonName": "Townsend's Warbler",
+      "scientificName": "Setophaga townsendi",
+      "familyId": "71349",
+      "orderId": "7251",
+      "sourceTaxonId": 145255,
+      "observations": 286,
+      "maxUnitObservations": 286,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-11935",
+      "commonName": "Tree Swallow",
+      "scientificName": "Tachycineta bicolor",
+      "familyId": "11853",
+      "orderId": "7251",
+      "sourceTaxonId": 11935,
+      "observations": 709,
+      "maxUnitObservations": 709,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-6915",
+      "commonName": "Trumpeter Swan",
+      "scientificName": "Cygnus buccinator",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6915,
+      "observations": 1190,
+      "maxUnitObservations": 1190,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-4509",
+      "commonName": "Tufted Puffin",
+      "scientificName": "Fratercula cirrhata",
+      "familyId": "71295",
+      "orderId": "67561",
+      "sourceTaxonId": 4509,
+      "observations": 1172,
+      "maxUnitObservations": 1172,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-6917",
+      "commonName": "Tundra Swan",
+      "scientificName": "Cygnus columbianus",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 6917,
+      "observations": 306,
+      "maxUnitObservations": 306,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-145088",
+      "commonName": "Varied Thrush",
+      "scientificName": "Ixoreus naevius",
+      "familyId": "15977",
+      "orderId": "7251",
+      "sourceTaxonId": 145088,
+      "observations": 683,
+      "maxUnitObservations": 683,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-324718",
+      "commonName": "Vega Gull",
+      "scientificName": "Larus vegae",
+      "familyId": "447155",
+      "orderId": "4342",
+      "sourceTaxonId": 324718,
+      "observations": 94,
+      "maxUnitObservations": 94,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-11931",
+      "commonName": "Violet-green Swallow",
+      "scientificName": "Tachycineta thalassina",
+      "familyId": "11853",
+      "orderId": "7251",
+      "sourceTaxonId": 11931,
+      "observations": 238,
+      "maxUnitObservations": 238,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-144490",
+      "commonName": "Wandering Tattler",
+      "scientificName": "Tringa incana",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 144490,
+      "observations": 246,
+      "maxUnitObservations": 246,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-16598",
+      "commonName": "Western Flycatcher",
+      "scientificName": "Empidonax difficilis",
+      "familyId": "980017",
+      "orderId": "7251",
+      "sourceTaxonId": 16598,
+      "observations": 65,
+      "maxUnitObservations": 65,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-3855",
+      "commonName": "Western Sandpiper",
+      "scientificName": "Calidris mauri",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 3855,
+      "observations": 535,
+      "maxUnitObservations": 535,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-19743",
+      "commonName": "Western Screech-Owl",
+      "scientificName": "Megascops kennicottii",
+      "familyId": "19728",
+      "orderId": "19350",
+      "sourceTaxonId": 19743,
+      "observations": 63,
+      "maxUnitObservations": 63,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-13695",
+      "commonName": "White Wagtail",
+      "scientificName": "Motacilla alba",
+      "familyId": "71339",
+      "orderId": "7251",
+      "sourceTaxonId": 13695,
+      "observations": 76,
+      "maxUnitObservations": 76,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-9176",
+      "commonName": "White-crowned Sparrow",
+      "scientificName": "Zonotrichia leucophrys",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 9176,
+      "observations": 1092,
+      "maxUnitObservations": 1092,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-974",
+      "commonName": "White-tailed Ptarmigan",
+      "scientificName": "Lagopus leucura",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 974,
+      "observations": 89,
+      "maxUnitObservations": 89,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-9184",
+      "commonName": "White-throated Sparrow",
+      "scientificName": "Zonotrichia albicollis",
+      "familyId": "559248",
+      "orderId": "7251",
+      "sourceTaxonId": 9184,
+      "observations": 127,
+      "maxUnitObservations": 127,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-10423",
+      "commonName": "White-winged Crossbill",
+      "scientificName": "Loxia leucoptera",
+      "familyId": "9079",
+      "orderId": "7251",
+      "sourceTaxonId": 10423,
+      "observations": 297,
+      "maxUnitObservations": 297,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144222",
+      "commonName": "White-winged Scoter",
+      "scientificName": "Melanitta deglandi",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 144222,
+      "observations": 354,
+      "maxUnitObservations": 354,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-931",
+      "commonName": "Willow Ptarmigan",
+      "scientificName": "Lagopus lagopus",
+      "familyId": "574",
+      "orderId": "573",
+      "sourceTaxonId": 931,
+      "observations": 1409,
+      "maxUnitObservations": 1409,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-144496",
+      "commonName": "Wilson's Snipe",
+      "scientificName": "Gallinago delicata",
+      "familyId": "3835",
+      "orderId": "67561",
+      "sourceTaxonId": 144496,
+      "observations": 326,
+      "maxUnitObservations": 326,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-145276",
+      "commonName": "Wilson's Warbler",
+      "scientificName": "Cardellina pusilla",
+      "familyId": "71349",
+      "orderId": "7251",
+      "sourceTaxonId": 145276,
+      "observations": 463,
+      "maxUnitObservations": 463,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    },
+    {
+      "id": "inat-7107",
+      "commonName": "Wood Duck",
+      "scientificName": "Aix sponsa",
+      "familyId": "6912",
+      "orderId": "6888",
+      "sourceTaxonId": 7107,
+      "observations": 164,
+      "maxUnitObservations": 164,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-4622",
+      "commonName": "Yellow-billed Loon",
+      "scientificName": "Gavia adamsii",
+      "familyId": "4619",
+      "orderId": "67562",
+      "sourceTaxonId": 4622,
+      "observations": 183,
+      "maxUnitObservations": 183,
+      "units": [
+        "AK"
+      ],
+      "tier": "expanded"
+    },
+    {
+      "id": "inat-145245",
+      "commonName": "Yellow-rumped Warbler",
+      "scientificName": "Setophaga coronata",
+      "familyId": "71349",
+      "orderId": "7251",
+      "sourceTaxonId": 145245,
+      "observations": 576,
+      "maxUnitObservations": 576,
+      "units": [
+        "AK"
+      ],
+      "tier": "core"
+    }
+  ]
+}

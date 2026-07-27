@@ -11,7 +11,7 @@
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "vitest run",
     "test:watch": "vitest",
-    "catalog:generate": "node scripts/generate-midwest-catalog.mjs",
+    "catalog:generate": "node scripts/generate-region-catalogs.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit"
   },

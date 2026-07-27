@@ -78,18 +78,25 @@ export function chooseSpecies(
   catalog: BirdSpecies[],
   attempts: Attempt[],
   recentSpeciesIds: string[],
+  regionId?: string,
   random: () => number = Math.random,
 ) {
-  const stats = buildStats(attempts);
+  const globalStats = buildStats(attempts);
+  const regionalStats = buildStats(
+    regionId ? attempts.filter((attempt) => attempt.regionId === regionId) : attempts,
+  );
   const recent = new Set(recentSpeciesIds.slice(-4));
   const candidates = catalog.filter((bird) => !recent.has(bird.id));
   const pool = candidates.length ? candidates : catalog;
   return weightedPick(
     pool.map((bird) => {
-      const record = stats.get(bird.id);
-      const weight = record
-        ? 1 + (1 - record.accuracy) * 4 + 1 / Math.sqrt(record.reviews + 1)
-        : 6;
+      const globalRecord = globalStats.get(bird.id);
+      const regionalRecord = regionalStats.get(bird.id);
+      const weight =
+        1 +
+        (regionalRecord ? (1 - regionalRecord.accuracy) * 2 : 4) +
+        (globalRecord ? (1 - globalRecord.accuracy) * 3 : 2) +
+        1 / Math.sqrt((regionalRecord?.reviews ?? 0) + 1);
       return { item: bird, weight };
     }),
     random,
