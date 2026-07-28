@@ -15,6 +15,35 @@ export type QuizModeSelection =
 
 export type SessionKind = "daily" | "custom";
 export type MediaKind = "image" | "audio";
+export type StudyTier = "core" | "expanded";
+export type RegionScheme = "birdiq-us-macro" | "birdiq-composite";
+
+export interface GeographicUnit {
+  code: string;
+  name: string;
+  providerPlaceId: number;
+}
+
+export interface RegionDefinition {
+  id: string;
+  name: string;
+  shortName: string;
+  description: string;
+  parentId: string;
+  scheme: RegionScheme;
+  catalogRevision: string;
+  catalogPath: string;
+  geographicUnits: GeographicUnit[];
+  coreSpeciesCount: number;
+  expandedSpeciesCount: number;
+}
+
+export interface RegionManifest {
+  version: 1;
+  defaultRegionId: string;
+  generatedAt: string;
+  regions: RegionDefinition[];
+}
 
 export interface BirdSpecies {
   id: string;
@@ -24,20 +53,25 @@ export interface BirdSpecies {
   orderId: string;
   sourceTaxonId: number;
   observations: number;
-  maxStateObservations: number;
-  states: string[];
+  maxUnitObservations: number;
+  units: string[];
+  tier: StudyTier;
 }
 
 export interface BirdCatalog {
-  version: number;
+  version: 2;
   id: string;
   name: string;
+  description: string;
+  revision: string;
   generatedAt: string;
   source: string;
+  geographicUnits: GeographicUnit[];
   methodology: {
-    states: string[];
     minimumTotalObservations: number;
-    minimumSingleStateObservations: number;
+    minimumSingleUnitObservations: number;
+    coreMinimumTotalObservations: number;
+    coreMinimumUnitCoverage: number;
     notes: string;
   };
   species: BirdSpecies[];
@@ -53,6 +87,7 @@ export interface MediaAsset {
   licenseCode: string;
   licenseUrl: string;
   vocalizationType?: string;
+  scope: "regional" | "fallback";
 }
 
 export interface QuestionOption {
@@ -74,6 +109,8 @@ export interface QuizQuestion {
 export interface Attempt {
   id: string;
   sessionId: string;
+  regionId: string;
+  catalogRevision: string;
   speciesId: string;
   mode: QuizMode;
   correct: boolean;
@@ -84,6 +121,9 @@ export interface Attempt {
 
 export interface SessionRecord {
   id: string;
+  regionId: string;
+  catalogRevision: string;
+  studyTier: StudyTier;
   kind: SessionKind;
   selection: QuizModeSelection;
   requestedLength: number;
@@ -98,9 +138,16 @@ export interface SpeciesStats {
   accuracy: number;
 }
 
+export interface SpeciesSnapshot {
+  id: string;
+  commonName: string;
+  scientificName: string;
+}
+
 export interface ExportBundle {
-  version: 1;
+  version: 2;
   exportedAt: string;
   attempts: Attempt[];
   sessions: SessionRecord[];
+  speciesSnapshots: SpeciesSnapshot[];
 }

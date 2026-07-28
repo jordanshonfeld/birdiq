@@ -8,16 +8,18 @@ import {
 import type { Attempt, BirdSpecies } from "../app/domain/types";
 
 const birds: BirdSpecies[] = [
-  { id: "inat-1", commonName: "American Robin", scientificName: "Turdus migratorius", familyId: "thrush", orderId: "passerine", sourceTaxonId: 1, observations: 100, maxStateObservations: 50, states: ["Illinois"] },
-  { id: "inat-2", commonName: "Wood Thrush", scientificName: "Hylocichla mustelina", familyId: "thrush", orderId: "passerine", sourceTaxonId: 2, observations: 100, maxStateObservations: 50, states: ["Illinois"] },
-  { id: "inat-3", commonName: "Blue Jay", scientificName: "Cyanocitta cristata", familyId: "crow", orderId: "passerine", sourceTaxonId: 3, observations: 100, maxStateObservations: 50, states: ["Illinois"] },
-  { id: "inat-4", commonName: "Mallard", scientificName: "Anas platyrhynchos", familyId: "duck", orderId: "waterfowl", sourceTaxonId: 4, observations: 100, maxStateObservations: 50, states: ["Illinois"] },
+  { id: "inat-1", commonName: "American Robin", scientificName: "Turdus migratorius", familyId: "thrush", orderId: "passerine", sourceTaxonId: 1, observations: 100, maxUnitObservations: 50, units: ["IL"], tier: "core" },
+  { id: "inat-2", commonName: "Wood Thrush", scientificName: "Hylocichla mustelina", familyId: "thrush", orderId: "passerine", sourceTaxonId: 2, observations: 100, maxUnitObservations: 50, units: ["IL"], tier: "core" },
+  { id: "inat-3", commonName: "Blue Jay", scientificName: "Cyanocitta cristata", familyId: "crow", orderId: "passerine", sourceTaxonId: 3, observations: 100, maxUnitObservations: 50, units: ["IL"], tier: "core" },
+  { id: "inat-4", commonName: "Mallard", scientificName: "Anas platyrhynchos", familyId: "duck", orderId: "waterfowl", sourceTaxonId: 4, observations: 100, maxUnitObservations: 50, units: ["IL"], tier: "core" },
 ];
 
 function attempt(overrides: Partial<Attempt> = {}): Attempt {
   return {
     id: crypto.randomUUID(),
     sessionId: "session",
+    regionId: "us-midwest",
+    catalogRevision: "test.1",
     speciesId: "inat-1",
     mode: "image-choice",
     correct: true,

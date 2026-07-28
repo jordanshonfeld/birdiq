@@ -2,15 +2,17 @@
 
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../app/domain/storage", () => ({
-  loadStudyData: vi.fn().mockResolvedValue({ attempts: [], sessions: [] }),
+  loadStudyData: vi.fn().mockResolvedValue({ attempts: [], sessions: [], speciesSnapshots: [] }),
   saveAttempt: vi.fn().mockResolvedValue(undefined),
+  saveSpeciesSnapshots: vi.fn().mockResolvedValue(undefined),
   saveSession: vi.fn().mockResolvedValue(undefined),
   completeSession: vi.fn().mockResolvedValue(undefined),
-  exportStudyData: vi.fn().mockResolvedValue({ version: 1, attempts: [], sessions: [] }),
+  exportStudyData: vi.fn().mockResolvedValue({ version: 2, exportedAt: "2026-07-24T00:00:00.000Z", attempts: [], sessions: [], speciesSnapshots: [] }),
   importStudyData: vi.fn(),
+  clearRegionStudyData: vi.fn().mockResolvedValue(undefined),
   resetStudyData: vi.fn().mockResolvedValue(undefined),
 }));
 
@@ -29,12 +31,17 @@ vi.mock("../app/domain/questions", () => ({
 }));
 
 import { BirdTrainer } from "../app/BirdTrainer";
-import { resetStudyData, saveAttempt } from "../app/domain/storage";
+import { clearRegionStudyData, saveAttempt } from "../app/domain/storage";
+
+beforeEach(() => {
+  Object.defineProperty(window, "scrollTo", { configurable: true, value: vi.fn() });
+});
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   vi.clearAllMocks();
+  window.localStorage.clear();
 });
 
 describe("BirdTrainer", () => {
@@ -43,7 +50,24 @@ describe("BirdTrainer", () => {
     expect(await screen.findByText(/Know the bird/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /BirdIQ home/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Start daily practice/i })).toBeEnabled();
-    expect(screen.getByText(/357 regularly observed Midwest species/i)).toBeInTheDocument();
+    expect(screen.getByText(/318 Midwest species/i)).toBeInTheDocument();
+  });
+
+  it("switches broad regions without clearing existing progress", async () => {
+    render(<BirdTrainer />);
+    fireEvent.click(await screen.findByRole("button", { name: /Change study region/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Select Northeast study pack/i }));
+    expect(await screen.findByText(/309 Northeast species/i)).toBeInTheDocument();
+    expect(window.localStorage.getItem("birdiq-region")).toBe("us-northeast");
+    expect(clearRegionStudyData).not.toHaveBeenCalled();
+  });
+
+  it("offers a deduplicated all-regions quiz pool", async () => {
+    render(<BirdTrainer />);
+    fireEvent.click(await screen.findByRole("button", { name: /Change study region/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Select All regions study pack/i }));
+    expect(await screen.findByText(/688 species from every available region/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Start daily practice/i })).toBeEnabled();
   });
 
   it("offers every directly selectable quiz mode", async () => {
@@ -71,8 +95,8 @@ describe("BirdTrainer", () => {
     vi.spyOn(window, "confirm").mockReturnValue(true);
     render(<BirdTrainer />);
     fireEvent.click(await screen.findByRole("button", { name: /Statistics/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Clear history/i }));
-    expect(window.confirm).toHaveBeenCalledWith(expect.stringMatching(/Clear all statistics history/i));
-    await waitFor(() => expect(resetStudyData).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole("button", { name: /Clear Midwest pack/i }));
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringMatching(/Clear statistics history for Midwest study pack/i));
+    await waitFor(() => expect(clearRegionStudyData).toHaveBeenCalledWith("us-midwest"));
   });
 });

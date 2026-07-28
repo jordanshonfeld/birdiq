@@ -12,6 +12,7 @@ import {
   Feather,
   Image as ImageIcon,
   Keyboard,
+  MapPin,
   Moon,
   Play,
   RefreshCw,
@@ -24,7 +25,14 @@ import {
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { birds, catalog, getBird } from "./domain/catalog";
+import {
+  birdsForTier,
+  DEFAULT_REGION_ID,
+  getBird,
+  getRegion,
+  loadRegionCatalog,
+  regions,
+} from "./domain/catalog";
 import { clearMediaCache } from "./domain/media";
 import { createQuestion } from "./domain/questions";
 import {
@@ -36,24 +44,31 @@ import {
 } from "./domain/quiz-engine";
 import {
   completeSession,
+  clearRegionStudyData,
   exportStudyData,
   importStudyData,
   loadStudyData,
   resetStudyData,
   saveAttempt,
+  saveSpeciesSnapshots,
   saveSession,
 } from "./domain/storage";
 import type {
   Attempt,
+  BirdCatalog,
+  BirdSpecies,
   MediaAsset,
   QuestionOption,
   QuizMode,
   QuizModeSelection,
   QuizQuestion,
+  RegionDefinition,
   SessionRecord,
+  SpeciesSnapshot,
+  StudyTier,
 } from "./domain/types";
 
-type View = "home" | "configure" | "quiz" | "results" | "stats" | "settings";
+type View = "home" | "regions" | "configure" | "quiz" | "results" | "stats" | "settings";
 type Theme = "system" | "light" | "dark";
 type Feedback = { correct: boolean; response: string };
 type SessionOutcome = {
@@ -109,11 +124,13 @@ function percent(correct: number, total: number) {
 function BirdIQHeader({
   view,
   onNavigate,
+  region,
   theme,
   onThemeToggle,
 }: {
   view: View;
   onNavigate: (view: View) => void;
+  region: RegionDefinition;
   theme: Theme;
   onThemeToggle: () => void;
 }) {
@@ -125,6 +142,7 @@ function BirdIQHeader({
       </button>
       {view !== "quiz" && (
         <nav className="main-nav" aria-label="Primary navigation">
+          <button className={`region-nav ${view === "regions" ? "active" : ""}`} onClick={() => onNavigate("regions")} aria-label={`Change study region. Current region: ${region.name}`}><MapPin size={16} /><span>{region.shortName}</span></button>
           <button className={view === "home" || view === "configure" ? "active" : ""} onClick={() => onNavigate("home")}>Practice</button>
           <button className={view === "stats" ? "active" : ""} onClick={() => onNavigate("stats")}>Statistics</button>
           <button className={view === "settings" ? "active" : ""} onClick={() => onNavigate("settings")} aria-label="Settings"><Settings size={18} /></button>
@@ -143,6 +161,7 @@ function MediaCredit({ asset }: { asset: MediaAsset }) {
       <a href={asset.sourceUrl} target="_blank" rel="noreferrer">{asset.attribution}</a>
       <span aria-hidden="true"> · </span>
       <a href={asset.licenseUrl} target="_blank" rel="noreferrer">{asset.licenseCode}</a>
+      {asset.scope === "fallback" && <span className="media-scope"> · recorded outside this study region</span>}
     </p>
   );
 }
@@ -195,6 +214,7 @@ function ChoiceState({ option, selected, feedback, answerId }: { option: Questio
 
 function QuizQuestionView({
   question,
+  catalog,
   response,
   feedback,
   onResponse,
@@ -205,6 +225,7 @@ function QuizQuestionView({
   isLast,
 }: {
   question: QuizQuestion;
+  catalog: BirdCatalog;
   response: string;
   feedback?: Feedback;
   onResponse: (value: string) => void;
@@ -214,7 +235,7 @@ function QuizQuestionView({
   onExpand: (asset: MediaAsset) => void;
   isLast: boolean;
 }) {
-  const answer = getBird(question.speciesId);
+  const answer = getBird(catalog, question.speciesId);
   const typed = question.mode === "image-text" || question.mode === "audio-text";
   const mediaChoice = question.mode === "name-to-image" || question.mode === "name-to-audio";
   const revealedName = feedback ? answer?.commonName : undefined;
@@ -266,7 +287,7 @@ function QuizQuestionView({
                   {option.media?.kind === "image" && (
                     <ImageMedia
                       asset={option.media}
-                      revealedName={feedback ? getBird(option.speciesId)?.commonName : undefined}
+                      revealedName={feedback ? getBird(catalog, option.speciesId)?.commonName : undefined}
                       onExpand={onExpand}
                       compact
                     />
@@ -328,17 +349,28 @@ function QuizQuestionView({
 
 export function BirdTrainer() {
   const [view, setView] = useState<View>("home");
+  const [activeRegionId, setActiveRegionId] = useState(() => {
+    if (typeof window === "undefined") return DEFAULT_REGION_ID;
+    const saved = window.localStorage.getItem("birdiq-region");
+    return regions.some((region) => region.id === saved) ? saved! : DEFAULT_REGION_ID;
+  });
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === "undefined") return "system";
     return (window.localStorage.getItem("birdiq-theme") as Theme | null) ?? "system";
   });
-  const [ready, setReady] = useState(false);
+  const [dataReady, setDataReady] = useState(false);
+  const [catalog, setCatalog] = useState<BirdCatalog>();
+  const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [catalogReload, setCatalogReload] = useState(0);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
+  const [speciesSnapshots, setSpeciesSnapshots] = useState<SpeciesSnapshot[]>([]);
+  const [studyTier, setStudyTier] = useState<StudyTier>("core");
   const [selection, setSelection] = useState<QuizModeSelection>("mixed");
   const [questionCount, setQuestionCount] = useState(20);
   const [customCount, setCustomCount] = useState(40);
   const [session, setSession] = useState<SessionRecord>();
+  const [sessionCatalog, setSessionCatalog] = useState<BirdCatalog>();
   const [modes, setModes] = useState<QuizMode[]>([]);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [question, setQuestion] = useState<QuizQuestion>();
@@ -350,8 +382,11 @@ export function BirdTrainer() {
   const [expandedImage, setExpandedImage] = useState<MediaAsset>();
   const [settingsMessage, setSettingsMessage] = useState("");
   const [statsSearch, setStatsSearch] = useState("");
+  const [statsScope, setStatsScope] = useState<"current" | "all">("current");
 
   const attemptsRef = useRef<Attempt[]>([]);
+  const sessionCatalogRef = useRef<BirdCatalog | undefined>(undefined);
+  const sessionBirdsRef = useRef<BirdSpecies[]>([]);
   const recentSpeciesRef = useRef<string[]>([]);
   const usedMediaRef = useRef(new Set<string>());
 
@@ -361,9 +396,26 @@ export function BirdTrainer() {
         setAttempts(data.attempts);
         attemptsRef.current = data.attempts;
         setSessions(data.sessions);
+        setSpeciesSnapshots(data.speciesSnapshots);
       })
-      .finally(() => setReady(true));
+      .finally(() => setDataReady(true));
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    loadRegionCatalog(activeRegionId)
+      .then((nextCatalog) => {
+        if (!active) return;
+        setCatalog(nextCatalog);
+        setCatalogStatus("ready");
+      })
+      .catch(() => {
+        if (active) setCatalogStatus("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeRegionId, catalogReload]);
 
   useEffect(() => {
     if (theme === "system") document.documentElement.removeAttribute("data-theme");
@@ -371,9 +423,69 @@ export function BirdTrainer() {
     window.localStorage.setItem("birdiq-theme", theme);
   }, [theme]);
 
-  const stats = useMemo(() => buildStats(attempts), [attempts]);
-  const totalCorrect = attempts.reduce((sum, attempt) => sum + Number(attempt.correct), 0);
+  useEffect(() => {
+    window.localStorage.setItem("birdiq-region", activeRegionId);
+  }, [activeRegionId]);
+
+  useEffect(() => {
+    if (!catalog || !dataReady) return;
+    const known = new Set(speciesSnapshots.map((snapshot) => snapshot.id));
+    const attemptedInCatalog = new Set(
+      attempts
+        .filter((attempt) => attempt.regionId === catalog.id)
+        .map((attempt) => attempt.speciesId),
+    );
+    const missing = catalog.species
+      .filter((bird) => attemptedInCatalog.has(bird.id) && !known.has(bird.id))
+      .map((bird) => ({
+        id: bird.id,
+        commonName: bird.commonName,
+        scientificName: bird.scientificName,
+      }));
+    if (!missing.length) return;
+    let active = true;
+    void saveSpeciesSnapshots(missing).then(() => {
+      if (active) setSpeciesSnapshots((current) => [...current, ...missing]);
+    });
+    return () => {
+      active = false;
+    };
+  }, [attempts, catalog, dataReady, speciesSnapshots]);
+
+  const activeRegion = getRegion(activeRegionId) ?? regions[0];
+  const birds = useMemo(
+    () => (catalog ? birdsForTier(catalog, studyTier) : []),
+    [catalog, studyTier],
+  );
+  const regionalAttempts = useMemo(
+    () => attempts.filter((attempt) => attempt.regionId === activeRegionId),
+    [activeRegionId, attempts],
+  );
+  const regionalSessions = useMemo(
+    () => sessions.filter((item) => item.regionId === activeRegionId),
+    [activeRegionId, sessions],
+  );
+  const displayedAttempts = statsScope === "current" ? regionalAttempts : attempts;
+  const stats = useMemo(() => buildStats(displayedAttempts), [displayedAttempts]);
+  const currentStats = useMemo(() => buildStats(regionalAttempts), [regionalAttempts]);
+  const totalCorrect = displayedAttempts.reduce(
+    (sum, attempt) => sum + Number(attempt.correct),
+    0,
+  );
+  const regionalCorrect = regionalAttempts.reduce(
+    (sum, attempt) => sum + Number(attempt.correct),
+    0,
+  );
   const reviewedSpecies = stats.size;
+  const regionalReviewedSpecies = currentStats.size;
+  const activeSpeciesDescription =
+    activeRegion.id === "all-regions"
+      ? "species from every available region"
+      : `${activeRegion.name} species`;
+  const snapshotById = useMemo(
+    () => new Map(speciesSnapshots.map((snapshot) => [snapshot.id, snapshot])),
+    [speciesSnapshots],
+  );
 
   const loadQuestion = useCallback(async (mode: QuizMode) => {
     setQuestionStatus("loading");
@@ -384,15 +496,25 @@ export function BirdTrainer() {
     const excluded = new Set<string>();
 
     for (let tryNumber = 0; tryNumber < 22; tryNumber += 1) {
-      const available = birds.filter((bird) => !excluded.has(bird.id));
-      const answer = chooseSpecies(available, attemptsRef.current, recentSpeciesRef.current);
+      const available = sessionBirdsRef.current.filter((bird) => !excluded.has(bird.id));
+      const activeSessionCatalog = sessionCatalogRef.current;
+      if (!activeSessionCatalog) break;
+      const answer = chooseSpecies(
+        available,
+        attemptsRef.current,
+        recentSpeciesRef.current,
+        activeSessionCatalog.id,
+      );
       if (!answer) break;
       try {
         const next = await createQuestion({
           mode,
           answer,
-          catalog: birds,
-          attempts: attemptsRef.current,
+          catalog: sessionBirdsRef.current,
+          region: activeSessionCatalog,
+          attempts: attemptsRef.current.filter(
+            (attempt) => attempt.regionId === activeSessionCatalog.id,
+          ),
           usedMediaIds: usedMediaRef.current,
         });
         recentSpeciesRef.current = [...recentSpeciesRef.current, answer.id].slice(-8);
@@ -411,14 +533,21 @@ export function BirdTrainer() {
   }, []);
 
   const startPractice = async (kind: "daily" | "custom", nextSelection: QuizModeSelection, length: number) => {
+    if (!catalog || !birds.length) return;
     const nextSession: SessionRecord = {
       id: crypto.randomUUID(),
+      regionId: catalog.id,
+      catalogRevision: catalog.revision,
+      studyTier,
       kind,
       selection: nextSelection,
       requestedLength: length,
       startedAt: new Date().toISOString(),
     };
     const nextModes = planModes(nextSelection, length);
+    sessionCatalogRef.current = catalog;
+    setSessionCatalog(catalog);
+    sessionBirdsRef.current = birds;
     await saveSession(nextSession);
     setSessions((current) => [...current, nextSession]);
     setSession(nextSession);
@@ -435,13 +564,15 @@ export function BirdTrainer() {
 
   const submitAnswer = async () => {
     if (!question || !session || feedback || !response.trim()) return;
-    const answer = getBird(question.speciesId);
+    const answer = getBird(sessionCatalogRef.current, question.speciesId);
     if (!answer) return;
     const typed = question.mode === "image-text" || question.mode === "audio-text";
     const correct = typed ? typedAnswerIsCorrect(response, answer.commonName) : response === answer.id;
     const attempt: Attempt = {
       id: crypto.randomUUID(),
       sessionId: session.id,
+      regionId: session.regionId,
+      catalogRevision: session.catalogRevision,
       speciesId: answer.id,
       mode: question.mode,
       correct,
@@ -449,10 +580,20 @@ export function BirdTrainer() {
       mediaIds: mediaIds(question),
       timestamp: new Date().toISOString(),
     };
-    await saveAttempt(attempt);
+    const speciesSnapshot = {
+      id: answer.id,
+      commonName: answer.commonName,
+      scientificName: answer.scientificName,
+    };
+    await saveAttempt(attempt, speciesSnapshot);
     const nextAttempts = [...attemptsRef.current, attempt];
     attemptsRef.current = nextAttempts;
     setAttempts(nextAttempts);
+    setSpeciesSnapshots((current) =>
+      current.some((snapshot) => snapshot.id === speciesSnapshot.id)
+        ? current
+        : [...current, speciesSnapshot],
+    );
     setRunAttempts((current) => [...current, attempt]);
     setRunOutcomes((current) => [
       ...current,
@@ -523,45 +664,79 @@ export function BirdTrainer() {
       setAttempts(bundle.attempts);
       attemptsRef.current = bundle.attempts;
       setSessions(bundle.sessions);
+      setSpeciesSnapshots(bundle.speciesSnapshots);
       setSettingsMessage("Progress imported successfully.");
     } catch {
       setSettingsMessage("That file is not a valid BirdIQ export.");
     }
   };
 
-  const handleClearHistory = async () => {
-    if (!window.confirm("Clear all statistics history on this device? Every saved session and answer will be deleted. This cannot be undone.")) return;
-    await resetStudyData();
-    setAttempts([]);
-    attemptsRef.current = [];
-    setSessions([]);
+  const handleClearHistory = async (scope: "current" | "all") => {
+    const targetAttempts = scope === "current" ? regionalAttempts : attempts;
+    const targetSessions = scope === "current" ? regionalSessions : sessions;
+    const label =
+      scope === "current"
+        ? `${activeRegion.name} study pack`
+        : "complete history across every region";
+    if (!window.confirm(`Clear statistics history for ${label}? ${targetSessions.length} saved sessions and ${targetAttempts.length} answers will be deleted. This cannot be undone.`)) return;
+    if (scope === "current") {
+      await clearRegionStudyData(activeRegionId);
+      const nextAttempts = attempts.filter((attempt) => attempt.regionId !== activeRegionId);
+      const retainedSpecies = new Set(nextAttempts.map((attempt) => attempt.speciesId));
+      setAttempts(nextAttempts);
+      attemptsRef.current = nextAttempts;
+      setSessions(sessions.filter((item) => item.regionId !== activeRegionId));
+      setSpeciesSnapshots((current) => current.filter((snapshot) => retainedSpecies.has(snapshot.id)));
+    } else {
+      await resetStudyData();
+      setAttempts([]);
+      attemptsRef.current = [];
+      setSessions([]);
+      setSpeciesSnapshots([]);
+    }
     setStatsSearch("");
-    setSettingsMessage("Statistics history cleared.");
+    setSettingsMessage(`Statistics history cleared for ${label}.`);
   };
 
   const statsRows = useMemo(() => {
     const query = statsSearch.trim().toLocaleLowerCase("en-US");
     return [...stats.values()]
-      .map((record) => ({ ...record, bird: getBird(record.speciesId) }))
+      .map((record) => ({
+        ...record,
+        bird: getBird(catalog, record.speciesId) ?? snapshotById.get(record.speciesId),
+      }))
       .filter((record) => record.bird?.commonName.toLocaleLowerCase("en-US").includes(query))
       .sort((a, b) => a.accuracy - b.accuracy || b.reviews - a.reviews);
-  }, [stats, statsSearch]);
+  }, [catalog, snapshotById, stats, statsSearch]);
 
-  if (!ready) {
+  const selectRegion = (regionId: string) => {
+    if (regionId !== activeRegionId) setCatalogStatus("loading");
+    setActiveRegionId(regionId);
+    setStudyTier("core");
+    setStatsScope("current");
+    setView("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  if (!dataReady || catalogStatus === "loading") {
     return <main className="app-loading"><span className="brand-mark"><Feather /></span><p>Opening your field notebook…</p></main>;
+  }
+
+  if (catalogStatus === "error" || !catalog) {
+    return <main className="app-loading"><span className="brand-mark"><Feather /></span><h1>We couldn’t open this regional catalog.</h1><button className="primary-button" onClick={() => { setCatalogStatus("loading"); setCatalogReload((value) => value + 1); }}>Try again</button></main>;
   }
 
   return (
     <div className="app-shell">
-      <BirdIQHeader view={view} onNavigate={navigate} theme={theme} onThemeToggle={toggleTheme} />
+      <BirdIQHeader view={view} onNavigate={navigate} region={activeRegion} theme={theme} onThemeToggle={toggleTheme} />
 
       {view === "home" && (
         <main>
           <section className="hero page-width">
             <div className="hero-copy">
-              <span className="eyebrow">Midwest · sight & sound</span>
+              <span className="eyebrow">{activeRegion.name} · sight & sound</span>
               <h1>Know the bird<br /><em>before</em> the reveal.</h1>
-              <p>Adaptive identification practice drawn from {birds.length} regularly observed Midwest species—built to strengthen recall, not recognition shortcuts.</p>
+              <p>Adaptive identification practice drawn from {birds.length} {activeSpeciesDescription}—built to strengthen recall, not recognition shortcuts.</p>
               <div className="hero-actions">
                 <button className="primary-button large" onClick={() => startPractice("daily", "mixed", 20)}><Play size={18} fill="currentColor" />Start daily practice</button>
                 <button className="secondary-button large" onClick={() => setView("configure")}>Build a custom quiz</button>
@@ -571,15 +746,15 @@ export function BirdTrainer() {
             <aside className="field-card" aria-label="Your practice snapshot">
               <div className="field-card-top">
                 <span className="eyebrow">Field notes</span>
-                <span className="edition">MIDWEST / 01</span>
+                <span className="edition">{activeRegion.shortName.toUpperCase()} / 01</span>
               </div>
               <div className="field-card-mark"><Feather size={48} strokeWidth={1.25} /></div>
               <dl className="snapshot-grid">
-                <div><dt>Reviewed</dt><dd>{reviewedSpecies}<small> / {birds.length} species</small></dd></div>
-                <div><dt>Accuracy</dt><dd>{percent(totalCorrect, attempts.length)}<small>%</small></dd></div>
-                <div><dt>Observations</dt><dd>{attempts.length}<small> questions</small></dd></div>
+                <div><dt>Reviewed</dt><dd>{regionalReviewedSpecies}<small> / {birds.length} species</small></dd></div>
+                <div><dt>Accuracy</dt><dd>{percent(regionalCorrect, regionalAttempts.length)}<small>%</small></dd></div>
+                <div><dt>Observations</dt><dd>{regionalAttempts.length}<small> questions</small></dd></div>
               </dl>
-              <div className="field-card-footer"><span>Local study record</span><span>{sessions.filter((item) => item.completedAt).length} sessions</span></div>
+              <div className="field-card-footer"><span>Local study record</span><span>{regionalSessions.filter((item) => item.completedAt).length} sessions</span></div>
             </aside>
           </section>
 
@@ -594,10 +769,38 @@ export function BirdTrainer() {
         </main>
       )}
 
+      {view === "regions" && (
+        <main className="page-width regions-page">
+          <div className="section-heading"><span className="eyebrow">Study geography</span><h1>Choose your region.</h1><p>Each broad study pack has its own species pool. Switching regions never removes progress from another region.</p></div>
+          <div className="region-grid">
+            {regions.map((region) => (
+              <button key={region.id} className={`region-card ${region.scheme === "birdiq-composite" ? "composite" : ""} ${region.id === activeRegionId ? "selected" : ""}`} onClick={() => selectRegion(region.id)} aria-pressed={region.id === activeRegionId} aria-label={`Select ${region.name} study pack: ${region.expandedSpeciesCount} species`}>
+                <span className="region-card-top"><MapPin size={19} /><em>{region.id === activeRegionId ? "Current region" : region.scheme === "birdiq-composite" ? "Combined study pack" : "US study pack"}</em></span>
+                <strong>{region.name}</strong>
+                <p>{region.description}</p>
+                <span className="region-counts"><b>{region.coreSpeciesCount}<small> core</small></b><b>{region.expandedSpeciesCount}<small> expanded</small></b></span>
+              </button>
+            ))}
+          </div>
+          <p className="region-note">Catalogs describe birds regularly observed at some point in the year; they are not a live “near me now” forecast.</p>
+        </main>
+      )}
+
       {view === "configure" && (
         <main className="page-width narrow-page">
           <button className="back-button" onClick={() => setView("home")}><ArrowLeft size={17} />Back to practice</button>
-          <div className="section-heading configure-heading"><span className="eyebrow">Custom quiz</span><h1>Set your practice.</h1><p>All questions draw from the full Midwest pool. Regional controls can be added later without changing your saved history.</p></div>
+          <div className="section-heading configure-heading"><span className="eyebrow">Custom quiz · {activeRegion.name}</span><h1>Set your practice.</h1><p>Questions draw from the selected {activeRegion.name} study pack. Region changes never erase saved history.</p></div>
+          <section className="config-section region-config">
+            <div><span className="eyebrow">Study region</span><h2>{activeRegion.name}</h2><p>{activeRegion.description}</p></div>
+            <button className="secondary-button" onClick={() => setView("regions")}><MapPin size={17} />Change region</button>
+          </section>
+          <section className="config-section">
+            <h2>Species pool</h2>
+            <div className="tier-options">
+              <button className={studyTier === "core" ? "selected" : ""} onClick={() => setStudyTier("core")}><strong>Core species</strong><span>{catalog.species.filter((bird) => bird.tier === "core").length} regularly encountered birds</span></button>
+              <button className={studyTier === "expanded" ? "selected" : ""} onClick={() => setStudyTier("expanded")}><strong>Expanded catalog</strong><span>{catalog.species.length} regular and less-common birds</span></button>
+            </div>
+          </section>
           <section className="config-section">
             <h2>Quiz style</h2>
             <div className="mode-grid">
@@ -625,31 +828,32 @@ export function BirdTrainer() {
           <div className="quiz-topbar">
             <button className="back-button" onClick={() => navigate("home")}><X size={18} />End session</button>
             <div className="quiz-progress"><span>{questionIndex + 1} of {modes.length}</span><div><i style={{ width: `${((questionIndex + Number(Boolean(feedback))) / modes.length) * 100}%` }} /></div></div>
-            <span className="quiz-score">{runAttempts.filter((item) => item.correct).length} correct · {runOutcomes.filter((item) => item.status === "skipped").length} skipped</span>
+            <span className="quiz-score">{activeRegion.shortName} · {runAttempts.filter((item) => item.correct).length} correct · {runOutcomes.filter((item) => item.status === "skipped").length} skipped</span>
           </div>
           {questionStatus === "loading" && <div className="question-loading"><span className="pulse-ring"><Feather /></span><h1>Finding a licensed field example…</h1><p>Photographs and recordings are selected fresh for each question.</p></div>}
           {questionStatus === "error" && <div className="question-loading"><Volume2 /><h1>We couldn’t load enough media.</h1><p>Check your connection, then try another licensed example.</p><button className="primary-button" onClick={() => loadQuestion(modes[questionIndex])}>Try again</button></div>}
-          {question && questionStatus === "idle" && <QuizQuestionView question={question} response={response} feedback={feedback} onResponse={setResponse} onSubmit={submitAnswer} onSkip={skipQuestion} onNext={nextQuestion} onExpand={setExpandedImage} isLast={questionIndex === modes.length - 1} />}
+          {question && questionStatus === "idle" && <QuizQuestionView question={question} catalog={sessionCatalog ?? catalog} response={response} feedback={feedback} onResponse={setResponse} onSubmit={submitAnswer} onSkip={skipQuestion} onNext={nextQuestion} onExpand={setExpandedImage} isLast={questionIndex === modes.length - 1} />}
         </main>
       )}
 
       {view === "results" && (
         <main className="page-width results-page">
-          <span className="eyebrow">Session complete</span>
+          <span className="eyebrow">Session complete · {activeRegion.name}</span>
           <h1>{runAttempts.length ? `${percent(runAttempts.filter((item) => item.correct).length, runAttempts.length)}%` : "—"}</h1>
           <p className="results-lead">{runAttempts.filter((item) => item.correct).length} of {runAttempts.length} answered correctly. {runOutcomes.filter((item) => item.status === "skipped").length} skipped {runOutcomes.filter((item) => item.status === "skipped").length === 1 ? "question was" : "questions were"} excluded from your statistics.</p>
           <div className="result-actions"><button className="primary-button large" onClick={() => startPractice("daily", "mixed", 20)}>Practice another 20</button><button className="secondary-button large" onClick={() => setView("stats")}>Review statistics</button></div>
           <section className="session-list">
             <h2>Birds from this session</h2>
-            {runOutcomes.map((outcome, index) => <div key={outcome.id}><span>{String(index + 1).padStart(2, "0")}</span><strong>{getBird(outcome.speciesId)?.commonName}</strong><em>{quizModeLabel(outcome.mode)}</em><b className={outcome.status}>{outcome.status === "correct" ? "Correct" : outcome.status === "incorrect" ? "Review" : "Skipped"}</b></div>)}
+            {runOutcomes.map((outcome, index) => <div key={outcome.id}><span>{String(index + 1).padStart(2, "0")}</span><strong>{getBird(sessionCatalog, outcome.speciesId)?.commonName}</strong><em>{quizModeLabel(outcome.mode)}</em><b className={outcome.status}>{outcome.status === "correct" ? "Correct" : outcome.status === "incorrect" ? "Review" : "Skipped"}</b></div>)}
           </section>
         </main>
       )}
 
       {view === "stats" && (
         <main className="page-width stats-page">
-          <div className="section-heading stats-heading"><div><span className="eyebrow">Study record</span><h1>Species statistics.</h1><p>Lowest accuracy appears first so problem birds stay visible.</p></div><div className="stats-summary"><span>{attempts.length}<small>reviews</small></span><span>{percent(totalCorrect, attempts.length)}%<small>accuracy</small></span><span>{reviewedSpecies}<small>species</small></span></div></div>
-          <div className="stats-toolbar"><button className="danger-button" onClick={handleClearHistory}><Trash2 size={17} />Clear history</button><label>Find a species<input value={statsSearch} onChange={(event) => setStatsSearch(event.target.value)} placeholder="Search common names" /></label></div>
+          <div className="section-heading stats-heading"><div><span className="eyebrow">Study record · {statsScope === "current" ? activeRegion.name : "Complete history"}</span><h1>Species statistics.</h1><p>Lowest accuracy appears first so problem birds stay visible.</p></div><div className="stats-summary"><span>{displayedAttempts.length}<small>reviews</small></span><span>{percent(totalCorrect, displayedAttempts.length)}%<small>accuracy</small></span><span>{reviewedSpecies}<small>species</small></span></div></div>
+          <div className="stats-scope" role="group" aria-label="Statistics scope"><button className={statsScope === "current" ? "active" : ""} onClick={() => setStatsScope("current")}>{activeRegion.name} pack</button><button className={statsScope === "all" ? "active" : ""} onClick={() => setStatsScope("all")}>Complete history</button></div>
+          <div className="stats-toolbar"><button className="danger-button" onClick={() => handleClearHistory(statsScope)}><Trash2 size={17} />Clear {statsScope === "current" ? `${activeRegion.shortName} pack` : "complete history"}</button><label>Find a species<input value={statsSearch} onChange={(event) => setStatsSearch(event.target.value)} placeholder="Search common names" /></label></div>
           {statsRows.length ? <div className="stats-table" role="table" aria-label="Species statistics"><div className="stats-row header" role="row"><span>Species</span><span>Reviews</span><span>Accuracy</span></div>{statsRows.map((record) => <div className="stats-row" role="row" key={record.speciesId}><span><strong>{record.bird?.commonName}</strong><em>{record.bird?.scientificName}</em></span><span>{record.reviews}</span><span><i style={{ width: `${record.accuracy * 100}%` }} /><b>{record.correct}/{record.reviews} · {Math.round(record.accuracy * 100)}%</b></span></div>)}</div> : <div className="empty-state"><BarChart3 /><h2>No reviews yet.</h2><p>Complete a practice question and its species statistics will appear here.</p><button className="primary-button" onClick={() => setView("home")}>Start practicing</button></div>}
         </main>
       )}
@@ -659,8 +863,8 @@ export function BirdTrainer() {
           <div className="section-heading"><span className="eyebrow">Preferences & data</span><h1>Your field notebook.</h1><p>Everything is stored only in this browser. No account or local database service is required.</p></div>
           <div className="settings-grid">
             <section><h2>Appearance</h2><p>Choose a theme or follow this device.</p><div className="theme-options">{(["system", "light", "dark"] as Theme[]).map((option) => <button key={option} className={theme === option ? "selected" : ""} onClick={() => setTheme(option)}>{option === "light" ? <Sun /> : option === "dark" ? <Moon /> : <RefreshCw />}<span>{option}</span></button>)}</div></section>
-            <section><h2>Progress data</h2><p>Export a portable backup, restore one later, or clear your statistics history.</p><div className="settings-actions"><button className="secondary-button" onClick={handleExport}><Download size={17} />Export JSON</button><label className="secondary-button file-button"><Upload size={17} />Import JSON<input type="file" accept="application/json" onChange={(event) => handleImport(event.target.files?.[0])} /></label><button className="danger-button" onClick={handleClearHistory}><Trash2 size={17} />Clear statistics history</button></div>{settingsMessage && <p className="settings-message" role="status">{settingsMessage}</p>}</section>
-            <section className="catalog-info"><h2>Midwest catalog</h2><p><strong>{birds.length} species</strong> across Illinois, Indiana, Iowa, Kansas, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio, South Dakota, and Wisconsin.</p><dl><div><dt>Catalog generated</dt><dd>{new Date(catalog.generatedAt).toLocaleDateString()}</dd></div><div><dt>Occurrence source</dt><dd>iNaturalist research-grade observations</dd></div><div><dt>Media source</dt><dd>Licensed iNaturalist photographs and sounds</dd></div></dl></section>
+            <section><h2>Progress data</h2><p>Export every region, restore a backup, or clear statistics by scope.</p><div className="settings-actions"><button className="secondary-button" onClick={handleExport}><Download size={17} />Export JSON</button><label className="secondary-button file-button"><Upload size={17} />Import JSON<input type="file" accept="application/json" onChange={(event) => handleImport(event.target.files?.[0])} /></label><button className="danger-button" onClick={() => handleClearHistory("current")}><Trash2 size={17} />Clear {activeRegion.shortName} pack</button><button className="danger-button" onClick={() => handleClearHistory("all")}><Trash2 size={17} />Clear complete history</button></div>{settingsMessage && <p className="settings-message" role="status">{settingsMessage}</p>}</section>
+            <section className="catalog-info"><h2>{activeRegion.name} catalog</h2><p><strong>{catalog.species.length} species</strong> across {catalog.geographicUnits.length} geographic {catalog.geographicUnits.length === 1 ? "unit" : "units"}. The default core pool contains {catalog.species.filter((bird) => bird.tier === "core").length} species.</p><dl><div><dt>Catalog generated</dt><dd>{new Date(catalog.generatedAt).toLocaleDateString()}</dd></div><div><dt>Occurrence source</dt><dd>iNaturalist research-grade observations</dd></div><div><dt>Media source</dt><dd>Regional licensed media, then fallback</dd></div></dl></section>
             <section className="credits-info"><h2>Media & licensing</h2><p>Each asset keeps its creator credit, source link, and Creative Commons license. Noncommercial assets are flagged by their displayed license and should be audited before any commercial release.</p><a href="https://www.inaturalist.org" target="_blank" rel="noreferrer">Visit iNaturalist <ChevronRight size={16} /></a></section>
           </div>
         </main>

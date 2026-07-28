@@ -1,0 +1,124 @@
+name: Deploy production
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: Full commit SHA already verified at preview.bird-iq.com
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify production revision
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      deploy_sha: ${{ steps.revision.outputs.deploy_sha }}
+
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate requested revision
+        id: revision
+        shell: bash
+        env:
+          REQUESTED_SHA: ${{ inputs.commit_sha }}
+        run: |
+          if [[ ! "$REQUESTED_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "commit_sha must be a full 40-character Git commit SHA." >&2
+            exit 1
+          fi
+
+          git fetch --no-tags origin main
+          git cat-file -e "${REQUESTED_SHA}^{commit}"
+
+          if ! git merge-base --is-ancestor "$REQUESTED_SHA" origin/main; then
+            echo "$REQUESTED_SHA is not contained in origin/main." >&2
+            exit 1
+          fi
+
+          echo "deploy_sha=$(git rev-parse "$REQUESTED_SHA")" >> "$GITHUB_OUTPUT"
+
+      - name: Check out requested revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ steps.revision.outputs.deploy_sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install exact dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Verify generated Cloudflare types
+        run: npm run cloudflare:types:check
+
+      - name: Build production
+        run: npm run build:production
+
+      - name: Validate production deployment bundle
+        run: npx --no-install wrangler deploy --dry-run
+
+  deploy:
+    name: Deploy public site
+    needs:
+      - verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://bird-iq.com
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DEPLOY_SHA: ${{ needs.verify.outputs.deploy_sha }}
+
+    steps:
+      - name: Check out approved revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install exact dependencies
+        run: npm ci
+
+      - name: Build production
+        run: npm run build:production
+
+      - name: Apply production database migrations
+        run: npm run d1:migrate:production
+
+      - name: Deploy production Worker
+        run: npx --no-install wrangler deploy --message "GitHub ${DEPLOY_SHA}"
+
+      - name: Smoke-test production and redirect
+        run: npm run smoke:production

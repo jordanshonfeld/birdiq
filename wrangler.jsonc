@@ -1,0 +1,75 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "birdiq-local",
+	"main": "./worker/index.ts",
+	"compatibility_date": "2026-07-27",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./dist/client",
+		"not_found_handling": "none",
+		"binding": "ASSETS"
+	},
+	"images": {
+		"binding": "IMAGES"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "birdiq-daily-local",
+			"migrations_dir": "./drizzle"
+		}
+	],
+	"observability": {
+		"enabled": true
+	},
+	"env": {
+		"preview": {
+			"name": "birdiq-preview",
+			"workers_dev": false,
+			"routes": [
+				{
+					"pattern": "preview.bird-iq.com",
+					"custom_domain": true
+				}
+			],
+			"images": {
+				"binding": "IMAGES"
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "birdiq-daily-preview",
+					"database_id": "8b3a0d02-eef6-4ab1-9ec4-c34c3dec55ab",
+					"migrations_dir": "./drizzle"
+				}
+			]
+		},
+		"production": {
+			"name": "birdiq",
+			"workers_dev": false,
+			"routes": [
+				{
+					"pattern": "bird-iq.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "www.bird-iq.com",
+					"custom_domain": true
+				}
+			],
+			"images": {
+				"binding": "IMAGES"
+			},
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "birdiq-daily-production",
+					"database_id": "c815aef8-a104-4b33-bfc0-2482eeb4cf27",
+					"migrations_dir": "./drizzle"
+				}
+			]
+		}
+	}
+}
