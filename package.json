@@ -26,6 +26,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "catalog:generate": "node scripts/generate-region-catalogs.mjs",
+    "catalog:challenge": "node scripts/generate-challenge-catalog.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern worker-configuration.d.ts",
     "typecheck": "tsc --noEmit"
   },

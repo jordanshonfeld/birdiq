@@ -87,7 +87,7 @@ export interface MediaAsset {
   licenseCode: string;
   licenseUrl: string;
   vocalizationType?: string;
-  scope: "regional" | "fallback";
+  scope: "regional" | "fallback" | "challenge";
 }
 
 export interface QuestionOption {
@@ -145,9 +145,10 @@ export interface SpeciesSnapshot {
 }
 
 export interface ExportBundle {
-  version: 2;
+  version: 3;
   exportedAt: string;
   attempts: Attempt[];
   sessions: SessionRecord[];
   speciesSnapshots: SpeciesSnapshot[];
+  challengeRuns: import("./challenge-types").ChallengeRun[];
 }
