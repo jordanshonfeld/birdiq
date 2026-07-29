@@ -127,7 +127,7 @@ beforeEach(() => {
         manifest,
         serverNow: "2026-07-28T12:00:00.000Z",
         timeZone: "America/Chicago",
-        resetAt: "2026-07-29T05:00:00.000Z",
+        resetAt: "2099-07-29T05:00:00.000Z",
       }),
     }),
   );
