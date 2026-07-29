@@ -1,3 +1,5 @@
+import { rendersBirdIQApplication } from "./smoke-hosted-assertions.mjs";
+
 const [canonicalUrlInput, redirectUrlInput] = process.argv.slice(2);
 
 if (!canonicalUrlInput) {
@@ -56,7 +58,7 @@ async function verifyApplication() {
   }
 
   const html = await response.text();
-  if (!html.includes("<title>BirdIQ") || !html.includes("BirdIQ")) {
+  if (!rendersBirdIQApplication(html)) {
     throw new Error(`${canonicalUrl} did not render the BirdIQ application`);
   }
 
