@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for BirdIQ. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { handleDailyChallengeRequest } from "./daily-challenge";
 
 const CANONICAL_HOSTNAME = "bird-iq.com";
 const WWW_HOSTNAME = `www.${CANONICAL_HOSTNAME}`;
@@ -39,6 +40,10 @@ const worker = {
     if (url.hostname === WWW_HOSTNAME) {
       url.hostname = CANONICAL_HOSTNAME;
       return Response.redirect(url.toString(), 308);
+    }
+
+    if (url.pathname === "/api/daily") {
+      return handleDailyChallengeRequest(request, env);
     }
 
     if (url.pathname === "/_vinext/image") {

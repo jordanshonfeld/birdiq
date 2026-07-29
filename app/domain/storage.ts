@@ -6,6 +6,7 @@ import type {
   SessionRecord,
   SpeciesSnapshot,
 } from "./types";
+import type { ChallengeRun } from "./challenge-types";
 
 const LEGACY_REGION_ID = "us-midwest";
 const LEGACY_CATALOG_REVISION = "legacy-midwest-v1";
@@ -14,6 +15,7 @@ const database = new Dexie("birdiq-bird-study") as Dexie & {
   attempts: EntityTable<Attempt, "id">;
   sessions: EntityTable<SessionRecord, "id">;
   speciesSnapshots: EntityTable<SpeciesSnapshot, "id">;
+  challengeRuns: EntityTable<ChallengeRun, "challengeId">;
 };
 
 database.version(1).stores({
@@ -46,6 +48,14 @@ database
         attempt.catalogRevision = LEGACY_CATALOG_REVISION;
       });
   });
+
+database.version(3).stores({
+  attempts:
+    "id, sessionId, regionId, speciesId, [regionId+speciesId], mode, correct, timestamp",
+  sessions: "id, regionId, kind, selection, startedAt, completedAt",
+  speciesSnapshots: "id",
+  challengeRuns: "challengeId, challengeDate, completedAt, status",
+});
 
 const modeSchema = z.enum([
   "image-choice",
@@ -101,6 +111,75 @@ const speciesSnapshotSchema = z.object({
   scientificName: z.string(),
 });
 
+const mediaAssetSchema = z.object({
+  id: z.string(),
+  speciesId: z.string(),
+  kind: z.enum(["image", "audio"]),
+  url: z.string().url(),
+  sourceUrl: z.string().url(),
+  attribution: z.string(),
+  licenseCode: z.string(),
+  licenseUrl: z.string().url(),
+  vocalizationType: z.string().optional(),
+  scope: z.enum(["regional", "fallback", "challenge"]),
+});
+
+const challengeMediaSetSchema = z.object({
+  primary: mediaAssetSchema,
+  backups: z.array(mediaAssetSchema),
+});
+
+const challengeQuestionSchema = z.object({
+  id: z.string(),
+  speciesId: z.string(),
+  commonName: z.string(),
+  scientificName: z.string(),
+  acceptedAnswers: z.array(z.string()),
+  continent: z.enum([
+    "North America",
+    "South America",
+    "Europe",
+    "Africa",
+    "Asia",
+    "Oceania",
+  ]),
+  image: challengeMediaSetSchema,
+  audio: challengeMediaSetSchema,
+  clipStartSeconds: z.number().nonnegative(),
+  clipDurationSeconds: z.number().positive(),
+});
+
+const challengeManifestSchema = z.object({
+  version: z.literal(1),
+  id: z.string(),
+  challengeDate: z.string(),
+  challengeNumber: z.number().int().positive(),
+  generatorVersion: z.number().int().positive(),
+  gradingVersion: z.number().int().positive(),
+  catalogRevision: z.string(),
+  questions: z.array(challengeQuestionSchema).length(10),
+});
+
+const challengeRunSchema = z.object({
+  challengeId: z.string(),
+  challengeDate: z.string(),
+  challengeNumber: z.number().int().positive(),
+  timeZone: z.string(),
+  manifest: challengeManifestSchema,
+  responses: z.array(
+    z.object({
+      questionId: z.string(),
+      response: z.string(),
+      normalizedResponse: z.string(),
+      correct: z.boolean(),
+      answeredAt: z.string(),
+    }),
+  ),
+  status: z.enum(["in-progress", "completed", "expired"]),
+  startedAt: z.string(),
+  completedAt: z.string().optional(),
+});
+
 const exportSchemaV1 = z.object({
   version: z.literal(1),
   exportedAt: z.string(),
@@ -116,13 +195,23 @@ const exportSchemaV2 = z.object({
   speciesSnapshots: z.array(speciesSnapshotSchema),
 });
 
+const exportSchemaV3 = z.object({
+  version: z.literal(3),
+  exportedAt: z.string(),
+  attempts: z.array(attemptSchema),
+  sessions: z.array(sessionSchema),
+  speciesSnapshots: z.array(speciesSnapshotSchema),
+  challengeRuns: z.array(challengeRunSchema),
+});
+
 export async function loadStudyData() {
-  const [attempts, sessions, speciesSnapshots] = await Promise.all([
+  const [attempts, sessions, speciesSnapshots, challengeRuns] = await Promise.all([
     database.attempts.orderBy("timestamp").toArray(),
     database.sessions.orderBy("startedAt").toArray(),
     database.speciesSnapshots.toArray(),
+    database.challengeRuns.orderBy("challengeDate").toArray(),
   ]);
-  return { attempts, sessions, speciesSnapshots };
+  return { attempts, sessions, speciesSnapshots, challengeRuns };
 }
 
 export async function saveAttempt(attempt: Attempt, speciesSnapshot: SpeciesSnapshot) {
@@ -145,24 +234,30 @@ export function saveSession(session: SessionRecord) {
   return database.sessions.put(session);
 }
 
+export function saveChallengeRun(run: ChallengeRun) {
+  return database.challengeRuns.put(run);
+}
+
 export async function completeSession(sessionId: string, completedAt: string) {
   await database.sessions.update(sessionId, { completedAt });
 }
 
 export async function exportStudyData(): Promise<ExportBundle> {
-  const { attempts, sessions, speciesSnapshots } = await loadStudyData();
+  const { attempts, sessions, speciesSnapshots, challengeRuns } =
+    await loadStudyData();
   return {
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     attempts,
     sessions,
     speciesSnapshots,
+    challengeRuns,
   };
 }
 
 function migrateV1(bundle: z.infer<typeof exportSchemaV1>): ExportBundle {
   return {
-    version: 2,
+    version: 3,
     exportedAt: bundle.exportedAt,
     attempts: bundle.attempts.map((attempt) => ({
       ...attempt,
@@ -176,12 +271,28 @@ function migrateV1(bundle: z.infer<typeof exportSchemaV1>): ExportBundle {
       studyTier: "expanded",
     })),
     speciesSnapshots: [],
+    challengeRuns: [],
+  };
+}
+
+function migrateV2(bundle: z.infer<typeof exportSchemaV2>): ExportBundle {
+  return {
+    ...bundle,
+    version: 3,
+    challengeRuns: [],
   };
 }
 
 export function normalizeImportedStudyData(value: unknown): ExportBundle {
-  const parsed = z.union([exportSchemaV2, exportSchemaV1]).parse(value);
-  const bundle = parsed.version === 1 ? migrateV1(parsed) : (parsed as ExportBundle);
+  const parsed = z
+    .union([exportSchemaV3, exportSchemaV2, exportSchemaV1])
+    .parse(value);
+  const bundle =
+    parsed.version === 1
+      ? migrateV1(parsed)
+      : parsed.version === 2
+        ? migrateV2(parsed)
+        : (parsed as ExportBundle);
   const sessionsById = new Map(bundle.sessions.map((session) => [session.id, session]));
   for (const attempt of bundle.attempts) {
     const session = sessionsById.get(attempt.sessionId);
@@ -199,13 +310,16 @@ export async function importStudyData(value: unknown) {
     database.attempts,
     database.sessions,
     database.speciesSnapshots,
+    database.challengeRuns,
     async () => {
       await database.attempts.clear();
       await database.sessions.clear();
       await database.speciesSnapshots.clear();
+      await database.challengeRuns.clear();
       await database.attempts.bulkPut(bundle.attempts);
       await database.sessions.bulkPut(bundle.sessions);
       await database.speciesSnapshots.bulkPut(bundle.speciesSnapshots);
+      await database.challengeRuns.bulkPut(bundle.challengeRuns);
     },
   );
   return bundle;
@@ -247,4 +361,8 @@ export async function resetStudyData() {
       await database.speciesSnapshots.clear();
     },
   );
+}
+
+export function clearChallengeHistory() {
+  return database.challengeRuns.clear();
 }

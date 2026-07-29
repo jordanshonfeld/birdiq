@@ -31,12 +31,25 @@ describe("study data import migration", () => {
       ],
     });
 
-    expect(bundle.version).toBe(2);
+    expect(bundle.version).toBe(3);
     expect(bundle.sessions[0]).toMatchObject({
       regionId: "us-midwest",
       studyTier: "expanded",
     });
     expect(bundle.attempts[0].regionId).toBe("us-midwest");
+    expect(bundle.challengeRuns).toEqual([]);
+  });
+
+  it("adds empty challenge history to version-two exports", () => {
+    const bundle = normalizeImportedStudyData({
+      version: 2,
+      exportedAt,
+      sessions: [],
+      attempts: [],
+      speciesSnapshots: [],
+    });
+
+    expect(bundle).toMatchObject({ version: 3, challengeRuns: [] });
   });
 
   it("rejects an attempt whose region conflicts with its session", () => {

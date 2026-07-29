@@ -1,6 +1,20 @@
 # BirdIQ
 
-BirdIQ is a local-first regional bird identification trainer for practicing photographs, songs, and calls. It supports multiple-choice, typed recall, and species-to-media matching with adaptive review across six broad US regions or one deduplicated All Regions study pack.
+BirdIQ combines a shared Daily BirdIQ Challenge with local-first regional bird
+identification practice.
+
+The daily challenge gives every player the same persisted set of ten birds for
+their browser-local calendar day: seven from North America and three from other
+continents. Every question pairs a frozen licensed photograph with a ten-second
+soundbite, requires a written common-name answer, and allows unlimited audio
+replay but no skips. One run is stored per challenge and browser profile.
+Completed results produce a spoiler-free two-row sharing grid and lightweight
+challenge-only statistics.
+
+Custom practice remains adaptive and region-specific. It supports
+multiple-choice, typed recall, and species-to-media matching across six broad US
+regions or one deduplicated All Regions study pack. Daily answers never enter
+practice attempt or species statistics.
 
 Questions with unclear media can be skipped. Skips advance the session but are never saved as attempts and do not affect review counts or accuracy.
 
@@ -24,11 +38,18 @@ npm run typecheck
 npm run build
 npm run d1:migrate:local
 npm run catalog:generate
+npm run catalog:challenge
 ```
 
 `catalog:generate` rebuilds the catalogs in `data/regions/` from public, research-grade iNaturalist species counts. The region manifest includes Northeast, Midwest, South, Contiguous West, Alaska, Hawaii, and a generated All Regions pack that deduplicates species across every available region. Catalog generation is cached, paginated, and rate-limited; pass `-- --refresh` to ignore cached provider responses.
 
 Each catalog has a default core pool and a broader expanded pool. They represent birds regularly observed at some point in the year, not a live seasonal forecast. Generated changes should be reviewed against eBird/Clements before a public hosted release.
+
+`catalog:challenge` rebuilds `data/challenge/catalog.json` from
+research-grade iNaturalist continental species counts. Its North America scope
+uses Canada, the United States, Mexico, Central America, and the Caribbean. The
+generated file supplies a broad, versioned candidate pool; it does not decide a
+player-specific challenge.
 
 ## Data and media
 
@@ -39,7 +60,13 @@ Each catalog has a default core pool and a broader expanded pool. They represent
 
 ## Local progress
 
-Attempts and sessions are device-local and retain their study region and catalog revision. Existing version-one progress is migrated to the Midwest automatically. The Statistics and Settings screens support region-scoped clearing, complete clearing, and versioned JSON export/import.
+Practice attempts, practice sessions, and challenge runs are device-local.
+Practice data retains its study region and catalog revision; challenge data
+retains the exact manifest needed to resume or review a run. Existing
+version-one progress is migrated to the Midwest automatically, and version-one
+and version-two exports import into the current version-three format. The
+Statistics and Settings screens keep challenge history and practice history
+separate and support versioned JSON export/import.
 
 ## Direct Cloudflare hosting
 
@@ -50,7 +77,16 @@ BirdIQ deploys directly to Cloudflare Workers. Static assets and the Vinext/Next
 | Study attempts, statistics, settings | Browser IndexedDB | One browser profile |
 | Daily challenge progress and completion | Browser IndexedDB | One browser profile |
 | Frozen daily challenge manifest | Cloudflare D1 | Shared by every player |
-| App and future `/api/daily` endpoint | Cloudflare Worker | Global |
+| App and `/api/daily` endpoint | Cloudflare Worker | Global |
+
+`GET /api/daily?timeZone=<IANA zone>` resolves the calendar date and next local
+midnight without asking for a location. Invalid or unavailable browser timezone
+data falls back to UTC. The first request for a date generates a complete
+manifest from licensed iNaturalist media, hashes it, and inserts it with
+`INSERT OR IGNORE`; every request then reads the authoritative D1 row. Concurrent
+first requests therefore converge on one immutable challenge. Incomplete
+generation is never saved, and the client offers retry plus uninterrupted custom
+practice when generation or the provider is unavailable.
 
 `wrangler.jsonc` is the source of truth. It defines isolated local, preview, and production databases. The first checked-in migration creates `daily_challenges`; future schema changes should be added as new numbered SQL files in `drizzle/`, never by editing an already-applied migration.
 

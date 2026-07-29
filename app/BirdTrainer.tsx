@@ -5,7 +5,6 @@
 import {
   ArrowLeft,
   BarChart3,
-  BookOpen,
   ChevronRight,
   Download,
   Expand,
@@ -14,17 +13,16 @@ import {
   Keyboard,
   MapPin,
   Moon,
-  Play,
   RefreshCw,
   Settings,
   Sun,
-  Target,
   Trash2,
   Upload,
   Volume2,
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { DailyChallenge } from "./challenge/DailyChallenge";
 import {
   birdsForTier,
   DEFAULT_REGION_ID,
@@ -36,6 +34,11 @@ import {
 import { clearMediaCache } from "./domain/media";
 import { createQuestion } from "./domain/questions";
 import {
+  buildChallengeStats,
+  browserTimeZone,
+  dateKeyInTimeZone,
+} from "./domain/daily-challenge";
+import {
   buildStats,
   chooseSpecies,
   planModes,
@@ -43,6 +46,7 @@ import {
   typedAnswerIsCorrect,
 } from "./domain/quiz-engine";
 import {
+  clearChallengeHistory,
   completeSession,
   clearRegionStudyData,
   exportStudyData,
@@ -54,6 +58,9 @@ import {
   saveSession,
 } from "./domain/storage";
 import type {
+  ChallengeRun,
+} from "./domain/challenge-types";
+import type {
   Attempt,
   BirdCatalog,
   BirdSpecies,
@@ -62,7 +69,6 @@ import type {
   QuizMode,
   QuizModeSelection,
   QuizQuestion,
-  RegionDefinition,
   SessionRecord,
   SpeciesSnapshot,
   StudyTier,
@@ -124,13 +130,11 @@ function percent(correct: number, total: number) {
 function BirdIQHeader({
   view,
   onNavigate,
-  region,
   theme,
   onThemeToggle,
 }: {
   view: View;
   onNavigate: (view: View) => void;
-  region: RegionDefinition;
   theme: Theme;
   onThemeToggle: () => void;
 }) {
@@ -142,8 +146,8 @@ function BirdIQHeader({
       </button>
       {view !== "quiz" && (
         <nav className="main-nav" aria-label="Primary navigation">
-          <button className={`region-nav ${view === "regions" ? "active" : ""}`} onClick={() => onNavigate("regions")} aria-label={`Change study region. Current region: ${region.name}`}><MapPin size={16} /><span>{region.shortName}</span></button>
-          <button className={view === "home" || view === "configure" ? "active" : ""} onClick={() => onNavigate("home")}>Practice</button>
+          <button className={view === "home" ? "active" : ""} onClick={() => onNavigate("home")}>Daily challenge</button>
+          <button className={view === "configure" || view === "regions" ? "active" : ""} onClick={() => onNavigate("configure")}>Custom practice</button>
           <button className={view === "stats" ? "active" : ""} onClick={() => onNavigate("stats")}>Statistics</button>
           <button className={view === "settings" ? "active" : ""} onClick={() => onNavigate("settings")} aria-label="Settings"><Settings size={18} /></button>
           <button className="theme-toggle" onClick={onThemeToggle} aria-label="Toggle light and dark mode">
@@ -365,6 +369,7 @@ export function BirdTrainer() {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
   const [speciesSnapshots, setSpeciesSnapshots] = useState<SpeciesSnapshot[]>([]);
+  const [challengeRuns, setChallengeRuns] = useState<ChallengeRun[]>([]);
   const [studyTier, setStudyTier] = useState<StudyTier>("core");
   const [selection, setSelection] = useState<QuizModeSelection>("mixed");
   const [questionCount, setQuestionCount] = useState(20);
@@ -383,6 +388,9 @@ export function BirdTrainer() {
   const [settingsMessage, setSettingsMessage] = useState("");
   const [statsSearch, setStatsSearch] = useState("");
   const [statsScope, setStatsScope] = useState<"current" | "all">("current");
+  const [statsCategory, setStatsCategory] = useState<"challenge" | "practice">(
+    "challenge",
+  );
 
   const attemptsRef = useRef<Attempt[]>([]);
   const sessionCatalogRef = useRef<BirdCatalog | undefined>(undefined);
@@ -397,6 +405,7 @@ export function BirdTrainer() {
         attemptsRef.current = data.attempts;
         setSessions(data.sessions);
         setSpeciesSnapshots(data.speciesSnapshots);
+        setChallengeRuns(data.challengeRuns);
       })
       .finally(() => setDataReady(true));
   }, []);
@@ -467,24 +476,22 @@ export function BirdTrainer() {
   );
   const displayedAttempts = statsScope === "current" ? regionalAttempts : attempts;
   const stats = useMemo(() => buildStats(displayedAttempts), [displayedAttempts]);
-  const currentStats = useMemo(() => buildStats(regionalAttempts), [regionalAttempts]);
   const totalCorrect = displayedAttempts.reduce(
     (sum, attempt) => sum + Number(attempt.correct),
     0,
   );
-  const regionalCorrect = regionalAttempts.reduce(
-    (sum, attempt) => sum + Number(attempt.correct),
-    0,
-  );
   const reviewedSpecies = stats.size;
-  const regionalReviewedSpecies = currentStats.size;
-  const activeSpeciesDescription =
-    activeRegion.id === "all-regions"
-      ? "species from every available region"
-      : `${activeRegion.name} species`;
   const snapshotById = useMemo(
     () => new Map(speciesSnapshots.map((snapshot) => [snapshot.id, snapshot])),
     [speciesSnapshots],
+  );
+  const challengeStats = useMemo(
+    () =>
+      buildChallengeStats(
+        challengeRuns,
+        dateKeyInTimeZone(new Date(), browserTimeZone()),
+      ),
+    [challengeRuns],
   );
 
   const loadQuestion = useCallback(async (mode: QuizMode) => {
@@ -532,14 +539,17 @@ export function BirdTrainer() {
     setQuestionStatus("error");
   }, []);
 
-  const startPractice = async (kind: "daily" | "custom", nextSelection: QuizModeSelection, length: number) => {
+  const startPractice = async (
+    nextSelection: QuizModeSelection,
+    length: number,
+  ) => {
     if (!catalog || !birds.length) return;
     const nextSession: SessionRecord = {
       id: crypto.randomUUID(),
       regionId: catalog.id,
       catalogRevision: catalog.revision,
       studyTier,
-      kind,
+      kind: "custom",
       selection: nextSelection,
       requestedLength: length,
       startedAt: new Date().toISOString(),
@@ -665,6 +675,7 @@ export function BirdTrainer() {
       attemptsRef.current = bundle.attempts;
       setSessions(bundle.sessions);
       setSpeciesSnapshots(bundle.speciesSnapshots);
+      setChallengeRuns(bundle.challengeRuns);
       setSettingsMessage("Progress imported successfully.");
     } catch {
       setSettingsMessage("That file is not a valid BirdIQ export.");
@@ -698,6 +709,19 @@ export function BirdTrainer() {
     setSettingsMessage(`Statistics history cleared for ${label}.`);
   };
 
+  const handleClearChallengeHistory = async () => {
+    if (
+      !window.confirm(
+        `Clear ${challengeRuns.length} saved Daily BirdIQ Challenge ${challengeRuns.length === 1 ? "run" : "runs"}? Practice history will not be changed.`,
+      )
+    ) {
+      return;
+    }
+    await clearChallengeHistory();
+    setChallengeRuns([]);
+    setSettingsMessage("Daily challenge history cleared.");
+  };
+
   const statsRows = useMemo(() => {
     const query = statsSearch.trim().toLocaleLowerCase("en-US");
     return [...stats.values()]
@@ -714,12 +738,45 @@ export function BirdTrainer() {
     setActiveRegionId(regionId);
     setStudyTier("core");
     setStatsScope("current");
-    setView("home");
+    setView("configure");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (!dataReady || catalogStatus === "loading") {
+  if (!dataReady) {
     return <main className="app-loading"><span className="brand-mark"><Feather /></span><p>Opening your field notebook…</p></main>;
+  }
+
+  if (view === "home") {
+    return (
+      <div className="app-shell">
+        <BirdIQHeader
+          view={view}
+          onNavigate={navigate}
+          theme={theme}
+          onThemeToggle={toggleTheme}
+        />
+        <DailyChallenge
+          runs={challengeRuns}
+          onRunSaved={(nextRun) =>
+            setChallengeRuns((current) => [
+              ...current.filter(
+                (item) => item.challengeId !== nextRun.challengeId,
+              ),
+              nextRun,
+            ])
+          }
+          onOpenPractice={() => setView("configure")}
+          onOpenStats={() => {
+            setStatsCategory("challenge");
+            setView("stats");
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (catalogStatus === "loading") {
+    return <main className="app-loading"><span className="brand-mark"><Feather /></span><p>Opening your regional catalog…</p></main>;
   }
 
   if (catalogStatus === "error" || !catalog) {
@@ -728,46 +785,7 @@ export function BirdTrainer() {
 
   return (
     <div className="app-shell">
-      <BirdIQHeader view={view} onNavigate={navigate} region={activeRegion} theme={theme} onThemeToggle={toggleTheme} />
-
-      {view === "home" && (
-        <main>
-          <section className="hero page-width">
-            <div className="hero-copy">
-              <span className="eyebrow">{activeRegion.name} · sight & sound</span>
-              <h1>Know the bird<br /><em>before</em> the reveal.</h1>
-              <p>Adaptive identification practice drawn from {birds.length} {activeSpeciesDescription}—built to strengthen recall, not recognition shortcuts.</p>
-              <div className="hero-actions">
-                <button className="primary-button large" onClick={() => startPractice("daily", "mixed", 20)}><Play size={18} fill="currentColor" />Start daily practice</button>
-                <button className="secondary-button large" onClick={() => setView("configure")}>Build a custom quiz</button>
-              </div>
-              <p className="quiet-note">20 questions · balanced modes · no streak pressure</p>
-            </div>
-            <aside className="field-card" aria-label="Your practice snapshot">
-              <div className="field-card-top">
-                <span className="eyebrow">Field notes</span>
-                <span className="edition">{activeRegion.shortName.toUpperCase()} / 01</span>
-              </div>
-              <div className="field-card-mark"><Feather size={48} strokeWidth={1.25} /></div>
-              <dl className="snapshot-grid">
-                <div><dt>Reviewed</dt><dd>{regionalReviewedSpecies}<small> / {birds.length} species</small></dd></div>
-                <div><dt>Accuracy</dt><dd>{percent(regionalCorrect, regionalAttempts.length)}<small>%</small></dd></div>
-                <div><dt>Observations</dt><dd>{regionalAttempts.length}<small> questions</small></dd></div>
-              </dl>
-              <div className="field-card-footer"><span>Local study record</span><span>{regionalSessions.filter((item) => item.completedAt).length} sessions</span></div>
-            </aside>
-          </section>
-
-          <section className="practice-principles page-width">
-            <div className="section-heading"><span className="eyebrow">Built for durable learning</span><h2>Practice that changes with you.</h2></div>
-            <div className="principle-grid">
-              <article><span>01</span><Target /><h3>Adaptive selection</h3><p>Unseen and troublesome species receive more attention without pushing familiar birds out of rotation.</p></article>
-              <article><span>02</span><RefreshCw /><h3>Varied examples</h3><p>Fresh photographs and recordings keep you learning field marks and voices—not memorizing one asset.</p></article>
-              <article><span>03</span><BookOpen /><h3>Useful difficulty</h3><p>Related birds become distractors, so each choice asks you to discriminate between plausible answers.</p></article>
-            </div>
-          </section>
-        </main>
-      )}
+      <BirdIQHeader view={view} onNavigate={navigate} theme={theme} onThemeToggle={toggleTheme} />
 
       {view === "regions" && (
         <main className="page-width regions-page">
@@ -819,7 +837,7 @@ export function BirdTrainer() {
             </div>
             {questionCount === -1 && <label className="custom-length">Questions<input type="number" min={1} max={100} value={customCount} onChange={(event) => setCustomCount(Math.max(1, Math.min(100, Number(event.target.value))))} /></label>}
           </section>
-          <button className="primary-button large start-custom" onClick={() => startPractice("custom", selection, questionCount === -1 ? customCount : questionCount)}>Start {questionCount === -1 ? customCount : questionCount}-question quiz<ChevronRight size={19} /></button>
+          <button className="primary-button large start-custom" onClick={() => startPractice(selection, questionCount === -1 ? customCount : questionCount)}>Start {questionCount === -1 ? customCount : questionCount}-question quiz<ChevronRight size={19} /></button>
         </main>
       )}
 
@@ -841,7 +859,7 @@ export function BirdTrainer() {
           <span className="eyebrow">Session complete · {activeRegion.name}</span>
           <h1>{runAttempts.length ? `${percent(runAttempts.filter((item) => item.correct).length, runAttempts.length)}%` : "—"}</h1>
           <p className="results-lead">{runAttempts.filter((item) => item.correct).length} of {runAttempts.length} answered correctly. {runOutcomes.filter((item) => item.status === "skipped").length} skipped {runOutcomes.filter((item) => item.status === "skipped").length === 1 ? "question was" : "questions were"} excluded from your statistics.</p>
-          <div className="result-actions"><button className="primary-button large" onClick={() => startPractice("daily", "mixed", 20)}>Practice another 20</button><button className="secondary-button large" onClick={() => setView("stats")}>Review statistics</button></div>
+          <div className="result-actions"><button className="primary-button large" onClick={() => setView("configure")}>Build another practice quiz</button><button className="secondary-button large" onClick={() => { setStatsCategory("practice"); setView("stats"); }}>Review practice statistics</button></div>
           <section className="session-list">
             <h2>Birds from this session</h2>
             {runOutcomes.map((outcome, index) => <div key={outcome.id}><span>{String(index + 1).padStart(2, "0")}</span><strong>{getBird(sessionCatalog, outcome.speciesId)?.commonName}</strong><em>{quizModeLabel(outcome.mode)}</em><b className={outcome.status}>{outcome.status === "correct" ? "Correct" : outcome.status === "incorrect" ? "Review" : "Skipped"}</b></div>)}
@@ -851,19 +869,66 @@ export function BirdTrainer() {
 
       {view === "stats" && (
         <main className="page-width stats-page">
-          <div className="section-heading stats-heading"><div><span className="eyebrow">Study record · {statsScope === "current" ? activeRegion.name : "Complete history"}</span><h1>Species statistics.</h1><p>Lowest accuracy appears first so problem birds stay visible.</p></div><div className="stats-summary"><span>{displayedAttempts.length}<small>reviews</small></span><span>{percent(totalCorrect, displayedAttempts.length)}%<small>accuracy</small></span><span>{reviewedSpecies}<small>species</small></span></div></div>
-          <div className="stats-scope" role="group" aria-label="Statistics scope"><button className={statsScope === "current" ? "active" : ""} onClick={() => setStatsScope("current")}>{activeRegion.name} pack</button><button className={statsScope === "all" ? "active" : ""} onClick={() => setStatsScope("all")}>Complete history</button></div>
-          <div className="stats-toolbar"><button className="danger-button" onClick={() => handleClearHistory(statsScope)}><Trash2 size={17} />Clear {statsScope === "current" ? `${activeRegion.shortName} pack` : "complete history"}</button><label>Find a species<input value={statsSearch} onChange={(event) => setStatsSearch(event.target.value)} placeholder="Search common names" /></label></div>
-          {statsRows.length ? <div className="stats-table" role="table" aria-label="Species statistics"><div className="stats-row header" role="row"><span>Species</span><span>Reviews</span><span>Accuracy</span></div>{statsRows.map((record) => <div className="stats-row" role="row" key={record.speciesId}><span><strong>{record.bird?.commonName}</strong><em>{record.bird?.scientificName}</em></span><span>{record.reviews}</span><span><i style={{ width: `${record.accuracy * 100}%` }} /><b>{record.correct}/{record.reviews} · {Math.round(record.accuracy * 100)}%</b></span></div>)}</div> : <div className="empty-state"><BarChart3 /><h2>No reviews yet.</h2><p>Complete a practice question and its species statistics will appear here.</p><button className="primary-button" onClick={() => setView("home")}>Start practicing</button></div>}
+          <div className="stats-category" role="group" aria-label="Statistics category">
+            <button className={statsCategory === "challenge" ? "active" : ""} onClick={() => setStatsCategory("challenge")}>Daily challenge</button>
+            <button className={statsCategory === "practice" ? "active" : ""} onClick={() => setStatsCategory("practice")}>Custom practice</button>
+          </div>
+
+          {statsCategory === "challenge" ? (
+            <>
+              <div className="section-heading stats-heading">
+                <div>
+                  <span className="eyebrow">Daily BirdIQ Challenge · local record</span>
+                  <h1>Challenge statistics.</h1>
+                  <p>Lightweight results stay in this browser and never change adaptive practice.</p>
+                </div>
+                <div className="stats-summary">
+                  <span>{challengeStats.plays}<small>played</small></span>
+                  <span>{Math.round(challengeStats.accuracy * 100)}%<small>accuracy</small></span>
+                  <span>{challengeStats.currentStreak}<small>day streak</small></span>
+                </div>
+              </div>
+              <div className="challenge-stats-grid">
+                <article><strong>{challengeStats.averageScore.toFixed(1)}</strong><span>average score</span><small>out of 10</small></article>
+                <article><strong>{challengeStats.bestStreak}</strong><span>best streak</span><small>consecutive days</small></article>
+                <article><strong>{challengeStats.perfectScores}</strong><span>perfect scores</span><small>10 out of 10</small></article>
+                <article><strong>{challengeStats.correct}</strong><span>correct answers</span><small>of {challengeStats.questions}</small></article>
+              </div>
+              {challengeStats.plays ? (
+                <section className="score-distribution">
+                  <h2>Score distribution</h2>
+                  {challengeStats.scoreDistribution.map((count, score) => (
+                    <div key={score}>
+                      <span>{score}</span>
+                      <i style={{ width: `${count ? Math.max(8, (count / challengeStats.plays) * 100) : 0}%` }} />
+                      <b>{count}</b>
+                    </div>
+                  ))}
+                </section>
+              ) : (
+                <div className="empty-state"><BarChart3 /><h2>No completed challenges yet.</h2><p>Finish today’s ten birds to begin your challenge record.</p><button className="primary-button" onClick={() => setView("home")}>Open today’s challenge</button></div>
+              )}
+              <div className="stats-toolbar challenge-stats-toolbar">
+                <button className="danger-button" onClick={handleClearChallengeHistory}><Trash2 size={17} />Clear challenge history</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="section-heading stats-heading"><div><span className="eyebrow">Practice record · {statsScope === "current" ? activeRegion.name : "Complete history"}</span><h1>Species statistics.</h1><p>Lowest accuracy appears first so problem birds stay visible.</p></div><div className="stats-summary"><span>{displayedAttempts.length}<small>reviews</small></span><span>{percent(totalCorrect, displayedAttempts.length)}%<small>accuracy</small></span><span>{reviewedSpecies}<small>species</small></span></div></div>
+              <div className="stats-scope" role="group" aria-label="Practice statistics scope"><button className={statsScope === "current" ? "active" : ""} onClick={() => setStatsScope("current")}>{activeRegion.name} pack</button><button className={statsScope === "all" ? "active" : ""} onClick={() => setStatsScope("all")}>Complete history</button></div>
+              <div className="stats-toolbar"><button className="danger-button" onClick={() => handleClearHistory(statsScope)}><Trash2 size={17} />Clear {statsScope === "current" ? `${activeRegion.shortName} pack` : "practice history"}</button><label>Find a species<input value={statsSearch} onChange={(event) => setStatsSearch(event.target.value)} placeholder="Search common names" /></label></div>
+              {statsRows.length ? <div className="stats-table" role="table" aria-label="Species statistics"><div className="stats-row header" role="row"><span>Species</span><span>Reviews</span><span>Accuracy</span></div>{statsRows.map((record) => <div className="stats-row" role="row" key={record.speciesId}><span><strong>{record.bird?.commonName}</strong><em>{record.bird?.scientificName}</em></span><span>{record.reviews}</span><span><i style={{ width: `${record.accuracy * 100}%` }} /><b>{record.correct}/{record.reviews} · {Math.round(record.accuracy * 100)}%</b></span></div>)}</div> : <div className="empty-state"><BarChart3 /><h2>No practice reviews yet.</h2><p>Complete a custom practice question and its species statistics will appear here.</p><button className="primary-button" onClick={() => setView("configure")}>Build custom practice</button></div>}
+            </>
+          )}
         </main>
       )}
 
       {view === "settings" && (
         <main className="page-width settings-page">
-          <div className="section-heading"><span className="eyebrow">Preferences & data</span><h1>Your field notebook.</h1><p>Everything is stored only in this browser. No account or local database service is required.</p></div>
+          <div className="section-heading"><span className="eyebrow">Preferences & data</span><h1>Your field notebook.</h1><p>Your practice and challenge history stay in this browser. Shared daily challenge content contains no personal data.</p></div>
           <div className="settings-grid">
             <section><h2>Appearance</h2><p>Choose a theme or follow this device.</p><div className="theme-options">{(["system", "light", "dark"] as Theme[]).map((option) => <button key={option} className={theme === option ? "selected" : ""} onClick={() => setTheme(option)}>{option === "light" ? <Sun /> : option === "dark" ? <Moon /> : <RefreshCw />}<span>{option}</span></button>)}</div></section>
-            <section><h2>Progress data</h2><p>Export every region, restore a backup, or clear statistics by scope.</p><div className="settings-actions"><button className="secondary-button" onClick={handleExport}><Download size={17} />Export JSON</button><label className="secondary-button file-button"><Upload size={17} />Import JSON<input type="file" accept="application/json" onChange={(event) => handleImport(event.target.files?.[0])} /></label><button className="danger-button" onClick={() => handleClearHistory("current")}><Trash2 size={17} />Clear {activeRegion.shortName} pack</button><button className="danger-button" onClick={() => handleClearHistory("all")}><Trash2 size={17} />Clear complete history</button></div>{settingsMessage && <p className="settings-message" role="status">{settingsMessage}</p>}</section>
+            <section><h2>Progress data</h2><p>Export or restore both records, or clear challenge and practice history independently.</p><div className="settings-actions"><button className="secondary-button" onClick={handleExport}><Download size={17} />Export JSON</button><label className="secondary-button file-button"><Upload size={17} />Import JSON<input type="file" accept="application/json" onChange={(event) => handleImport(event.target.files?.[0])} /></label><button className="danger-button" onClick={handleClearChallengeHistory}><Trash2 size={17} />Clear challenges</button><button className="danger-button" onClick={() => handleClearHistory("current")}><Trash2 size={17} />Clear {activeRegion.shortName} practice</button><button className="danger-button" onClick={() => handleClearHistory("all")}><Trash2 size={17} />Clear all practice</button></div>{settingsMessage && <p className="settings-message" role="status">{settingsMessage}</p>}</section>
             <section className="catalog-info"><h2>{activeRegion.name} catalog</h2><p><strong>{catalog.species.length} species</strong> across {catalog.geographicUnits.length} geographic {catalog.geographicUnits.length === 1 ? "unit" : "units"}. The default core pool contains {catalog.species.filter((bird) => bird.tier === "core").length} species.</p><dl><div><dt>Catalog generated</dt><dd>{new Date(catalog.generatedAt).toLocaleDateString()}</dd></div><div><dt>Occurrence source</dt><dd>iNaturalist research-grade observations</dd></div><div><dt>Media source</dt><dd>Regional licensed media, then fallback</dd></div></dl></section>
             <section className="credits-info"><h2>Media & licensing</h2><p>Each asset keeps its creator credit, source link, and Creative Commons license. Noncommercial assets are flagged by their displayed license and should be audited before any commercial release.</p><a href="https://www.inaturalist.org" target="_blank" rel="noreferrer">Visit iNaturalist <ChevronRight size={16} /></a></section>
           </div>
