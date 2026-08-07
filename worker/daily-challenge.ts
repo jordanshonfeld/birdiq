@@ -22,7 +22,12 @@ const QUESTION_COUNT = 10;
 const NORTH_AMERICA_QUESTION_COUNT = 7;
 const MEDIA_BACKUP_COUNT = 2;
 const MAX_CANDIDATE_ATTEMPTS = 24;
+const MILLISECONDS_PER_DAY = 86_400_000;
 const catalog = challengeCatalogJson as ChallengeCatalog;
+const inFlightChallenges = new WeakMap<
+  D1Database,
+  Map<string, Promise<DailyChallengeManifest>>
+>();
 
 const ALLOWED_LICENSES = new Set([
   "cc0",
@@ -414,27 +419,91 @@ export async function getOrCreateDailyChallenge(
   challengeDate: string,
   fetcher: typeof fetch = fetch,
 ) {
-  const existing = await readDailyChallenge(database, challengeDate);
-  if (existing) return existing;
-
-  const manifest = await generateDailyChallenge(challengeDate, fetcher);
-  const manifestJson = JSON.stringify(manifest);
-  await insertDailyChallenge(database, {
-    challengeDate,
-    challengeNumber: manifest.challengeNumber,
-    generatorVersion: manifest.generatorVersion,
-    catalogRevision: manifest.catalogRevision,
-    gradingVersion: manifest.gradingVersion,
-    manifestJson,
-    manifestHash: await sha256(manifestJson),
-    createdAt: new Date().toISOString(),
-  });
-
-  const authoritative = await readDailyChallenge(database, challengeDate);
-  if (!authoritative) {
-    throw new Error("Daily challenge insert did not produce a stored manifest");
+  let databaseOperations = inFlightChallenges.get(database);
+  if (!databaseOperations) {
+    databaseOperations = new Map();
+    inFlightChallenges.set(database, databaseOperations);
   }
-  return authoritative;
+
+  const pending = databaseOperations.get(challengeDate);
+  if (pending) return pending;
+
+  const operation = (async () => {
+    const existing = await readDailyChallenge(database, challengeDate);
+    if (existing) return existing;
+
+    const manifest = await generateDailyChallenge(challengeDate, fetcher);
+    const manifestJson = JSON.stringify(manifest);
+    await insertDailyChallenge(database, {
+      challengeDate,
+      challengeNumber: manifest.challengeNumber,
+      generatorVersion: manifest.generatorVersion,
+      catalogRevision: manifest.catalogRevision,
+      gradingVersion: manifest.gradingVersion,
+      manifestJson,
+      manifestHash: await sha256(manifestJson),
+      createdAt: new Date().toISOString(),
+    });
+
+    const authoritative = await readDailyChallenge(database, challengeDate);
+    if (!authoritative) {
+      throw new Error("Daily challenge insert did not produce a stored manifest");
+    }
+    return authoritative;
+  })();
+
+  databaseOperations.set(challengeDate, operation);
+  try {
+    return await operation;
+  } finally {
+    if (databaseOperations.get(challengeDate) === operation) {
+      databaseOperations.delete(challengeDate);
+    }
+  }
+}
+
+function utcDateKey(date: Date) {
+  return date.toISOString().slice(0, 10);
+}
+
+export function challengeDatesToWarm(now: Date) {
+  const timestamp = Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate(),
+  );
+  return [
+    utcDateKey(new Date(timestamp)),
+    utcDateKey(new Date(timestamp + MILLISECONDS_PER_DAY)),
+    utcDateKey(new Date(timestamp - MILLISECONDS_PER_DAY)),
+  ];
+}
+
+export async function warmDailyChallenges(
+  database: D1Database,
+  now = new Date(),
+  fetcher: typeof fetch = fetch,
+) {
+  const failures: { challengeDate: string; error: unknown }[] = [];
+
+  for (const challengeDate of challengeDatesToWarm(now)) {
+    try {
+      await getOrCreateDailyChallenge(database, challengeDate, fetcher);
+    } catch (error) {
+      failures.push({ challengeDate, error });
+      console.error("Daily challenge pre-generation failed", {
+        challengeDate,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  if (failures.length) {
+    throw new AggregateError(
+      failures.map(({ error }) => error),
+      `Could not pre-generate ${failures.length} daily challenge date${failures.length === 1 ? "" : "s"}`,
+    );
+  }
 }
 
 export async function handleDailyChallengeRequest(

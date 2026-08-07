@@ -24,6 +24,11 @@
 	"observability": {
 		"enabled": true
 	},
+	"triggers": {
+		"crons": [
+			"*/15 * * * *"
+		]
+	},
 	"env": {
 		"preview": {
 			"name": "birdiq-preview",

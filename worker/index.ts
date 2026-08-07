@@ -1,7 +1,10 @@
 /** Cloudflare Worker entry point for BirdIQ. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
-import { handleDailyChallengeRequest } from "./daily-challenge";
+import {
+  handleDailyChallengeRequest,
+  warmDailyChallenges,
+} from "./daily-challenge";
 
 const CANONICAL_HOSTNAME = "bird-iq.com";
 const WWW_HOSTNAME = `www.${CANONICAL_HOSTNAME}`;
@@ -60,6 +63,15 @@ const worker = {
     }
 
     return handler.fetch(request, env, ctx);
+  },
+  scheduled(
+    controller: ScheduledController,
+    env: CloudflareBindings,
+    ctx: ExecutionContext,
+  ) {
+    ctx.waitUntil(
+      warmDailyChallenges(env.DB, new Date(controller.scheduledTime)),
+    );
   },
 };
 
