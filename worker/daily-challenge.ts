@@ -9,12 +9,19 @@ import type {
 } from "../app/domain/challenge-types";
 import type { MediaAsset } from "../app/domain/types";
 import {
+  rankObservationPhotos,
+  rankObservationSounds,
+  type INatObservation,
+  type INatResponse,
+} from "../app/domain/inaturalist-media";
+import {
   insertDailyChallenge,
   readDailyChallenge,
+  readRecentDailyChallenges,
 } from "../db/daily-challenges";
 
 const API_ROOT = "https://api.inaturalist.org/v1";
-const GENERATOR_VERSION = 1;
+const GENERATOR_VERSION = 2;
 const GRADING_VERSION = 1;
 const CLIP_DURATION_SECONDS = 10;
 const CHALLENGE_EPOCH = "2026-07-27";
@@ -22,6 +29,8 @@ const QUESTION_COUNT = 10;
 const NORTH_AMERICA_QUESTION_COUNT = 7;
 const MEDIA_BACKUP_COUNT = 2;
 const MAX_CANDIDATE_ATTEMPTS = 24;
+const DAILY_MEDIA_HISTORY_LIMIT = 90;
+const RECENT_BACKUP_COOLDOWN = 30;
 const MILLISECONDS_PER_DAY = 86_400_000;
 const catalog = challengeCatalogJson as ChallengeCatalog;
 const inFlightChallenges = new WeakMap<
@@ -45,30 +54,10 @@ const LICENSE_URLS: Record<string, string> = {
   "cc-by-nc-sa": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };
 
-interface INatPhoto {
-  id: number;
-  url: string;
-  attribution?: string;
-  license_code?: string | null;
-}
-
-interface INatSound {
-  id: number;
-  file_url: string;
-  attribution?: string;
-  license_code?: string | null;
-  subtype?: string | null;
-}
-
-interface INatObservation {
-  id: number;
-  uri?: string;
-  observation_photos?: { photo: INatPhoto }[];
-  sounds?: INatSound[];
-}
-
-interface INatResponse {
-  results: INatObservation[];
+interface ChallengeMediaHistory {
+  primaryIds: Set<string>;
+  recentIds: Set<string>;
+  exposureCounts: Map<string, number>;
 }
 
 function xmur3(value: string) {
@@ -119,76 +108,182 @@ function allowedLicense(code?: string | null): code is string {
   return Boolean(code && ALLOWED_LICENSES.has(code));
 }
 
-function mediaSets(
+function photoAssets(
   species: ChallengeSpecies,
   payload: INatResponse,
-  random: () => number,
 ) {
-  const images: MediaAsset[] = [];
-  const audio: MediaAsset[] = [];
-
-  for (const observation of payload.results) {
-    for (const { photo } of observation.observation_photos ?? []) {
-      if (!allowedLicense(photo.license_code)) continue;
-      images.push({
-        id: `inat-photo-${photo.id}`,
-        speciesId: species.id,
-        kind: "image",
-        url: largePhotoUrl(photo.url),
-        sourceUrl: sourceUrl(observation),
-        attribution: photo.attribution ?? "iNaturalist contributor",
-        licenseCode: photo.license_code.toUpperCase(),
-        licenseUrl: LICENSE_URLS[photo.license_code],
-        scope: "challenge",
-      });
-    }
-    for (const sound of observation.sounds ?? []) {
-      if (!allowedLicense(sound.license_code)) continue;
-      audio.push({
-        id: `inat-sound-${sound.id}`,
-        speciesId: species.id,
-        kind: "audio",
-        url: sound.file_url,
-        sourceUrl: sourceUrl(observation),
-        attribution: sound.attribution ?? "iNaturalist contributor",
-        licenseCode: sound.license_code.toUpperCase(),
-        licenseUrl: LICENSE_URLS[sound.license_code],
-        vocalizationType: sound.subtype ?? "song or call",
-        scope: "challenge",
-      });
-    }
-  }
-
-  const dedupe = (assets: MediaAsset[]) =>
-    [...new Map(assets.map((asset) => [asset.id, asset])).values()];
-  const imagePool = shuffle(dedupe(images), random);
-  const audioPool = shuffle(dedupe(audio), random);
-  if (!imagePool.length || !audioPool.length) return undefined;
-
-  const toSet = (assets: MediaAsset[]): ChallengeMediaSet => ({
-    primary: assets[0],
-    backups: assets.slice(1, MEDIA_BACKUP_COUNT + 1),
-  });
-  return { image: toSet(imagePool), audio: toSet(audioPool) };
+  return rankObservationPhotos(payload, (photo) =>
+    allowedLicense(photo.license_code),
+  ).map(({ observation, photo }) => ({
+    id: `inat-photo-${photo.id}`,
+    speciesId: species.id,
+    kind: "image" as const,
+    url: largePhotoUrl(photo.url),
+    sourceUrl: sourceUrl(observation),
+    attribution: photo.attribution ?? "iNaturalist contributor",
+    licenseCode: photo.license_code!.toUpperCase(),
+    licenseUrl: LICENSE_URLS[photo.license_code!],
+    scope: "challenge" as const,
+  }));
 }
 
-async function fetchPairedMedia(
-  species: ChallengeSpecies,
+function soundAssets(species: ChallengeSpecies, payload: INatResponse) {
+  return rankObservationSounds(payload, (sound) =>
+    allowedLicense(sound.license_code),
+  ).map(({ observation, sound }) => ({
+    id: `inat-sound-${sound.id}`,
+    speciesId: species.id,
+    kind: "audio" as const,
+    url: sound.file_url,
+    sourceUrl: sourceUrl(observation),
+    attribution: sound.attribution ?? "iNaturalist contributor",
+    licenseCode: sound.license_code!.toUpperCase(),
+    licenseUrl: LICENSE_URLS[sound.license_code!],
+    vocalizationType: sound.subtype ?? "song or call",
+    scope: "challenge" as const,
+  }));
+}
+
+function buildMediaHistory(manifests: DailyChallengeManifest[]) {
+  const ordered = [...manifests].sort((left, right) =>
+    right.challengeDate.localeCompare(left.challengeDate),
+  );
+  const history: ChallengeMediaHistory = {
+    primaryIds: new Set(),
+    recentIds: new Set(),
+    exposureCounts: new Map(),
+  };
+  ordered.forEach((manifest, manifestIndex) => {
+    for (const question of manifest.questions) {
+      for (const set of [question.image, question.audio]) {
+        history.primaryIds.add(set.primary.id);
+        const assets = [set.primary, ...set.backups];
+        for (const asset of assets) {
+          history.exposureCounts.set(
+            asset.id,
+            (history.exposureCounts.get(asset.id) ?? 0) + 1,
+          );
+          if (manifestIndex < RECENT_BACKUP_COOLDOWN) {
+            history.recentIds.add(asset.id);
+          }
+        }
+      }
+    }
+  });
+  return history;
+}
+
+function qualityWeightedPick(
+  assets: MediaAsset[],
+  fullPool: MediaAsset[],
+  history: ChallengeMediaHistory,
   random: () => number,
+) {
+  if (!assets.length) return undefined;
+  const minimumExposure = Math.min(
+    ...assets.map((asset) => history.exposureCounts.get(asset.id) ?? 0),
+  );
+  const balanced = assets.filter(
+    (asset) => (history.exposureCounts.get(asset.id) ?? 0) === minimumExposure,
+  );
+  const ranks = new Map(fullPool.map((asset, index) => [asset.id, index]));
+  const weighted = balanced.map((asset) => {
+    const rank = ranks.get(asset.id) ?? fullPool.length - 1;
+    return {
+      asset,
+      weight: 1 + 2 * (1 - rank / Math.max(fullPool.length, 1)),
+    };
+  });
+  let cursor = random() * weighted.reduce((sum, item) => sum + item.weight, 0);
+  for (const item of weighted) {
+    cursor -= item.weight;
+    if (cursor <= 0) return item.asset;
+  }
+  return weighted.at(-1)?.asset;
+}
+
+function selectMediaSet(
+  assets: MediaAsset[],
+  history: ChallengeMediaHistory,
+  random: () => number,
+) {
+  const deduped = [
+    ...new Map(assets.map((asset) => [asset.id, asset])).values(),
+  ];
+  if (!deduped.length) return undefined;
+
+  const unusedPrimary = deduped.filter(
+    (asset) =>
+      !history.primaryIds.has(asset.id) && !history.recentIds.has(asset.id),
+  );
+  const cooledPrimary = deduped.filter(
+    (asset) => !history.primaryIds.has(asset.id),
+  );
+  const primary = qualityWeightedPick(
+    unusedPrimary.length
+      ? unusedPrimary
+      : cooledPrimary.length
+        ? cooledPrimary
+        : deduped,
+    deduped,
+    history,
+    random,
+  );
+  if (!primary) return undefined;
+
+  const backups: MediaAsset[] = [];
+  while (backups.length < MEDIA_BACKUP_COUNT) {
+    const selectedIds = new Set([primary.id, ...backups.map((asset) => asset.id)]);
+    const remaining = deduped.filter((asset) => !selectedIds.has(asset.id));
+    if (!remaining.length) break;
+    const cooled = remaining.filter((asset) => !history.recentIds.has(asset.id));
+    const backup = qualityWeightedPick(
+      cooled.length ? cooled : remaining,
+      deduped,
+      history,
+      random,
+    );
+    if (!backup) break;
+    backups.push(backup);
+  }
+  return { primary, backups } satisfies ChallengeMediaSet;
+}
+
+function mediaSets(
+  species: ChallengeSpecies,
+  photoPayload: INatResponse,
+  audioPayload: INatResponse,
+  history: ChallengeMediaHistory,
+  random: () => number,
+) {
+  const imagePool = photoAssets(species, photoPayload);
+  const audioPool = soundAssets(species, audioPayload);
+  const image = selectMediaSet(imagePool, history, random);
+  const audio = selectMediaSet(audioPool, history, random);
+  if (!image || !audio) return undefined;
+  return { image, audio };
+}
+
+async function fetchMediaPayload(
+  species: ChallengeSpecies,
+  kind: "image" | "audio",
   fetcher: typeof fetch,
 ) {
   const query = new URLSearchParams({
     taxon_id: String(species.sourceTaxonId),
     place_id: String(species.scopePlaceId),
     quality_grade: "research",
-    photos: "true",
-    sounds: "true",
-    photo_license: [...ALLOWED_LICENSES].join(","),
-    sound_license: [...ALLOWED_LICENSES].join(","),
     order_by: "votes",
     order: "desc",
-    per_page: "12",
+    per_page: kind === "image" ? "60" : "30",
   });
+  if (kind === "image") {
+    query.set("photos", "true");
+    query.set("photo_license", [...ALLOWED_LICENSES].join(","));
+  } else {
+    query.set("sounds", "true");
+    query.set("sound_license", [...ALLOWED_LICENSES].join(","));
+  }
   const response = await fetcher(`${API_ROOT}/observations?${query}`, {
     headers: {
       Accept: "application/json",
@@ -199,9 +294,24 @@ async function fetchPairedMedia(
   if (!response.ok) {
     throw new Error(`iNaturalist media request returned ${response.status}`);
   }
+  return (await response.json()) as INatResponse;
+}
+
+async function fetchPairedMedia(
+  species: ChallengeSpecies,
+  history: ChallengeMediaHistory,
+  random: () => number,
+  fetcher: typeof fetch,
+) {
+  const [photoPayload, audioPayload] = await Promise.all([
+    fetchMediaPayload(species, "image", fetcher),
+    fetchMediaPayload(species, "audio", fetcher),
+  ]);
   return mediaSets(
     species,
-    (await response.json()) as INatResponse,
+    photoPayload,
+    audioPayload,
+    history,
     random,
   );
 }
@@ -217,6 +327,7 @@ async function collectQuestions(
   candidates: ChallengeSpecies[],
   count: number,
   selected: DailyChallengeQuestion[],
+  history: ChallengeMediaHistory,
   random: () => number,
   fetcher: typeof fetch,
 ) {
@@ -239,7 +350,7 @@ async function collectQuestions(
     }
     attempts += 1;
     try {
-      const media = await fetchPairedMedia(species, random, fetcher);
+      const media = await fetchPairedMedia(species, history, random, fetcher);
       if (!media) continue;
       selected.push({
         id: `${species.id}-${selected.length + 1}`,
@@ -270,15 +381,18 @@ async function collectQuestions(
 export async function generateDailyChallenge(
   challengeDate: string,
   fetcher: typeof fetch = fetch,
+  recentManifests: DailyChallengeManifest[] = [],
 ) {
   const random = seededRandom(
     `${challengeDate}:${GENERATOR_VERSION}:${catalog.revision}`,
   );
+  const mediaHistory = buildMediaHistory(recentManifests);
   const northAmerican: DailyChallengeQuestion[] = [];
   await collectQuestions(
     shuffle(catalog.pools.northAmerica, random),
     NORTH_AMERICA_QUESTION_COUNT,
     northAmerican,
+    mediaHistory,
     random,
     fetcher,
   );
@@ -301,6 +415,7 @@ export async function generateDailyChallenge(
     variedCandidates,
     QUESTION_COUNT - NORTH_AMERICA_QUESTION_COUNT,
     outside,
+    mediaHistory,
     random,
     fetcher,
   );
@@ -432,7 +547,16 @@ export async function getOrCreateDailyChallenge(
     const existing = await readDailyChallenge(database, challengeDate);
     if (existing) return existing;
 
-    const manifest = await generateDailyChallenge(challengeDate, fetcher);
+    const recentManifests = await readRecentDailyChallenges(
+      database,
+      challengeDate,
+      DAILY_MEDIA_HISTORY_LIMIT,
+    );
+    const manifest = await generateDailyChallenge(
+      challengeDate,
+      fetcher,
+      recentManifests,
+    );
     const manifestJson = JSON.stringify(manifest);
     await insertDailyChallenge(database, {
       challengeDate,

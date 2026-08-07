@@ -1,5 +1,9 @@
 import { getMedia } from "./media";
-import { chooseDistractors, pickUnusedAsset } from "./quiz-engine";
+import {
+  chooseDistractors,
+  pickRotatingAsset,
+  type MediaExposure,
+} from "./quiz-engine";
 import type {
   Attempt,
   BirdCatalog,
@@ -45,6 +49,7 @@ export async function createQuestion({
   catalog,
   region,
   attempts,
+  mediaHistory = attempts,
   usedMediaIds,
   random = Math.random,
 }: {
@@ -53,6 +58,7 @@ export async function createQuestion({
   catalog: BirdSpecies[];
   region: Pick<BirdCatalog, "id" | "geographicUnits">;
   attempts: Attempt[];
+  mediaHistory?: MediaExposure[];
   usedMediaIds: Set<string>;
   random?: () => number;
 }): Promise<QuizQuestion> {
@@ -60,7 +66,12 @@ export async function createQuestion({
   const kind = stimulusKind(mode);
 
   if (kind) {
-    const media = pickUnusedAsset(await getMedia(answer, kind, region), usedMediaIds, random);
+    const media = pickRotatingAsset(
+      await getMedia(answer, kind, region),
+      usedMediaIds,
+      mediaHistory,
+      random,
+    );
     if (!media) throw new MediaUnavailableError(`No licensed ${kind} found`);
     const options: QuestionOption[] = mode.endsWith("choice")
       ? shuffled(
@@ -86,9 +97,10 @@ export async function createQuestion({
   const birds = [answer, ...distractors];
   const assets = await Promise.all(
     birds.map(async (bird) => {
-      const media = pickUnusedAsset(
+      const media = pickRotatingAsset(
         await getMedia(bird, mediaKind, region),
         usedMediaIds,
+        mediaHistory,
         random,
       );
       if (!media) throw new MediaUnavailableError(`No licensed ${mediaKind} found`);

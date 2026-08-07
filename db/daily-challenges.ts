@@ -30,6 +30,26 @@ export async function readDailyChallenge(
     : undefined;
 }
 
+export async function readRecentDailyChallenges(
+  database: D1Database,
+  beforeDate: string,
+  limit: number,
+) {
+  const rows = await database
+    .prepare(
+      `SELECT manifest_json
+       FROM daily_challenges
+       WHERE challenge_date < ?1
+       ORDER BY challenge_date DESC
+       LIMIT ?2`,
+    )
+    .bind(beforeDate, limit)
+    .all<DailyChallengeRow>();
+  return rows.results.map(
+    (row) => JSON.parse(row.manifest_json) as DailyChallengeManifest,
+  );
+}
+
 export async function insertDailyChallenge(
   database: D1Database,
   challenge: DailyChallengeInsert,

@@ -62,6 +62,7 @@ describe("regional media lookup", () => {
     const assets = await getMedia(bird, "image", region);
 
     expect(String(fetchMock.mock.calls[0][0])).toContain("place_id=35%2C20");
+    expect(String(fetchMock.mock.calls[0][0])).toContain("per_page=60");
     expect(assets[0]).toMatchObject({ scope: "regional", speciesId: "inat-1" });
   });
 
@@ -83,5 +84,40 @@ describe("regional media lookup", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(String(fetchMock.mock.calls[1][0])).not.toContain("place_id");
     expect(assets[0].scope).toBe("fallback");
+  });
+
+  it("uses the next licensed photo when an observation lead is ineligible", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: vi.fn().mockResolvedValue({
+        results: [
+          {
+            id: 10,
+            observation_photos: [
+              {
+                position: 0,
+                photo: {
+                  id: 20,
+                  url: "https://static.inaturalist.org/photos/20/square.jpg",
+                  license_code: null,
+                },
+              },
+              {
+                position: 1,
+                photo: {
+                  id: 21,
+                  url: "https://static.inaturalist.org/photos/21/square.jpg",
+                  license_code: "cc-by",
+                },
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const assets = await getMedia(bird, "image", region);
+    expect(assets.map((asset) => asset.id)).toEqual(["inat-photo-21"]);
   });
 });

@@ -20,9 +20,19 @@ function mediaResponse(input: string | URL | Request) {
           uri: `https://www.inaturalist.org/observations/${taxonId}`,
           observation_photos: [
             {
+              position: 0,
               photo: {
                 id: taxonId * 10,
                 url: `https://static.inaturalist.org/photos/${taxonId}/square.jpg`,
+                attribution: "Test photographer",
+                license_code: "cc-by",
+              },
+            },
+            {
+              position: 1,
+              photo: {
+                id: taxonId * 10 + 1,
+                url: `https://static.inaturalist.org/photos/${taxonId + 1}/square.jpg`,
                 attribution: "Test photographer",
                 license_code: "cc-by",
               },
@@ -35,6 +45,13 @@ function mediaResponse(input: string | URL | Request) {
               attribution: "Test recordist",
               license_code: "cc-by",
               subtype: "song",
+            },
+            {
+              id: taxonId * 20 + 1,
+              file_url: `https://static.inaturalist.org/sounds/${taxonId + 1}.mp3`,
+              attribution: "Test recordist",
+              license_code: "cc-by",
+              subtype: "call",
             },
           ],
         },
@@ -64,6 +81,16 @@ class FakeD1 {
           }
           return { success: true };
         },
+        all: async () => {
+          const beforeDate = String(values[0]);
+          const limit = Number(values[1]);
+          const results = [...this.manifests.entries()]
+            .filter(([challengeDate]) => challengeDate < beforeDate)
+            .sort(([left], [right]) => right.localeCompare(left))
+            .slice(0, limit)
+            .map(([, manifest_json]) => ({ manifest_json }));
+          return { success: true, results };
+        },
       }),
     };
   }
@@ -71,12 +98,23 @@ class FakeD1 {
 
 describe("daily challenge generation", () => {
   it("creates a stable 7/3 challenge with paired frozen media", async () => {
-    const fetcher = vi.fn(mediaResponse) as unknown as typeof fetch;
+    const fetchMock = vi.fn(mediaResponse);
+    const fetcher = fetchMock as unknown as typeof fetch;
     const first = await generateDailyChallenge("2026-07-28", fetcher);
     const second = await generateDailyChallenge("2026-07-28", fetcher);
 
     expect(second).toEqual(first);
     expect(first.questions).toHaveLength(10);
+    expect(fetchMock).toHaveBeenCalledTimes(40);
+    expect(
+      fetchMock.mock.calls.every(([input]) => {
+        const url = new URL(String(input));
+        return (
+          (url.searchParams.has("photos") && !url.searchParams.has("sounds")) ||
+          (url.searchParams.has("sounds") && !url.searchParams.has("photos"))
+        );
+      }),
+    ).toBe(true);
     expect(first.challengeNumber).toBe(2);
     expect(
       first.questions.filter(
@@ -119,7 +157,7 @@ describe("daily challenge generation", () => {
 
     expect(second).toEqual(first);
     expect(database.manifestJson).toBe(JSON.stringify(first));
-    expect(fetcher).toHaveBeenCalledTimes(10);
+    expect(fetcher).toHaveBeenCalledTimes(20);
   });
 
   it("does not persist a partially generated challenge", async () => {
@@ -155,7 +193,22 @@ describe("daily challenge generation", () => {
       "2026-08-08",
       "2026-08-06",
     ]);
-    expect(fetcher).toHaveBeenCalledTimes(30);
+    expect(fetcher).toHaveBeenCalledTimes(60);
+  });
+
+  it("rotates away from recently used daily primary media", async () => {
+    const fetcher = vi.fn(mediaResponse) as unknown as typeof fetch;
+    const first = await generateDailyChallenge("2026-07-28", fetcher);
+    const next = await generateDailyChallenge("2026-07-28", fetcher, [first]);
+    const firstBySpecies = new Map(
+      first.questions.map((question) => [question.speciesId, question]),
+    );
+
+    next.questions.forEach((question) => {
+      const previous = firstBySpecies.get(question.speciesId);
+      expect(question.image.primary.id).not.toBe(previous?.image.primary.id);
+      expect(question.audio.primary.id).not.toBe(previous?.audio.primary.id);
+    });
   });
 });
 

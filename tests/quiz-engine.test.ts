@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildStats,
   chooseDistractors,
+  pickRotatingAsset,
   planModes,
   typedAnswerIsCorrect,
 } from "../app/domain/quiz-engine";
@@ -69,5 +70,41 @@ describe("statistics and distractors", () => {
     );
     expect(result[0].id).toBe("inat-2");
     expect(new Set(result.map((bird) => bird.id)).size).toBe(3);
+  });
+});
+
+describe("media rotation", () => {
+  const assets = [{ id: "photo-a" }, { id: "photo-b" }, { id: "photo-c" }];
+
+  it("shows every approved photo before repeating a more exposed photo", () => {
+    const result = pickRotatingAsset(
+      assets,
+      new Set(),
+      [
+        {
+          mediaIds: ["photo-a"],
+          timestamp: "2026-08-01T00:00:00.000Z",
+        },
+      ],
+      () => 0,
+    );
+
+    expect(result?.id).toBe("photo-b");
+  });
+
+  it("never repeats a photo within a session while fresh media remains", () => {
+    const result = pickRotatingAsset(
+      assets,
+      new Set(["photo-a", "photo-b"]),
+      [],
+      () => 0,
+    );
+
+    expect(result?.id).toBe("photo-c");
+  });
+
+  it("uses quality order to weight equally novel photos", () => {
+    const result = pickRotatingAsset(assets, new Set(), [], () => 0);
+    expect(result?.id).toBe("photo-a");
   });
 });
