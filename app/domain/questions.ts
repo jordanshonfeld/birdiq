@@ -43,6 +43,18 @@ function promptFor(mode: QuizMode, answer: BirdSpecies) {
   return prompts[mode];
 }
 
+function selectMediaAsset<T extends { id: string }>(
+  assets: T[],
+  kind: MediaKind,
+  usedMediaIds: Set<string>,
+  mediaHistory: MediaExposure[],
+  random: () => number,
+) {
+  return kind === "audio"
+    ? assets[0]
+    : pickRotatingAsset(assets, usedMediaIds, mediaHistory, random);
+}
+
 export async function createQuestion({
   mode,
   answer,
@@ -66,8 +78,9 @@ export async function createQuestion({
   const kind = stimulusKind(mode);
 
   if (kind) {
-    const media = pickRotatingAsset(
+    const media = selectMediaAsset(
       await getMedia(answer, kind, region),
+      kind,
       usedMediaIds,
       mediaHistory,
       random,
@@ -97,8 +110,9 @@ export async function createQuestion({
   const birds = [answer, ...distractors];
   const assets = await Promise.all(
     birds.map(async (bird) => {
-      const media = pickRotatingAsset(
+      const media = selectMediaAsset(
         await getMedia(bird, mediaKind, region),
+        mediaKind,
         usedMediaIds,
         mediaHistory,
         random,

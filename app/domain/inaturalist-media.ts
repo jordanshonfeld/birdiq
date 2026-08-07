@@ -68,6 +68,7 @@ export interface RankedINatSound {
   observation: INatObservation;
   sound: INatSound;
   score: number;
+  providerRank: number;
 }
 
 export function observationHasRejectedEvidence(
@@ -181,17 +182,36 @@ export function rankObservationSounds(
   soundIsEligible: (sound: INatSound) => boolean = () => true,
 ) {
   const sounds: RankedINatSound[] = [];
-  for (const observation of payload.results) {
-    for (const sound of observation.sounds ?? []) {
-      if (!sound.file_url || sound.hidden || !soundIsEligible(sound)) continue;
+  payload.results.forEach((observation, observationIndex) => {
+    const candidates = (observation.sounds ?? []).flatMap(
+      (sound, soundIndex) =>
+        sound.file_url && !sound.hidden && soundIsEligible(sound)
+          ? [
+              {
+                observation,
+                sound,
+                score:
+                  observationQuality(observation) + (sound.subtype ? 2 : 0),
+                providerRank: observationIndex * 1000 + soundIndex,
+              },
+            ]
+          : [],
+    );
+    const best = candidates.sort(
+      (left, right) =>
+        right.score - left.score || left.providerRank - right.providerRank,
+    )[0];
+    if (best) {
       sounds.push({
         observation,
-        sound,
-        score: observationQuality(observation),
+        sound: best.sound,
+        score: best.score,
+        providerRank: best.providerRank,
       });
     }
-  }
+  });
   return sounds.sort(
-    (left, right) => right.score - left.score || left.sound.id - right.sound.id,
+    (left, right) =>
+      right.score - left.score || left.providerRank - right.providerRank,
   );
 }
