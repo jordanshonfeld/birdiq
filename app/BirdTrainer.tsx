@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
   Keyboard,
   MapPin,
+  Menu,
   Moon,
   RefreshCw,
   Settings,
@@ -138,22 +139,52 @@ function BirdIQHeader({
   theme: Theme;
   onThemeToggle: () => void;
 }) {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileNavOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileNavOpen]);
+
+  const navigateFromHeader = (nextView: View) => {
+    setMobileNavOpen(false);
+    onNavigate(nextView);
+  };
+
   return (
     <header className="site-header">
-      <button className="brand" onClick={() => onNavigate("home")} aria-label="BirdIQ home">
+      <button className="brand" onClick={() => navigateFromHeader("home")} aria-label="BirdIQ home">
         <span className="brand-mark"><Feather size={20} /></span>
         <span>BirdIQ</span>
       </button>
       {view !== "quiz" && (
-        <nav className="main-nav" aria-label="Primary navigation">
-          <button className={view === "home" ? "active" : ""} onClick={() => onNavigate("home")}>Daily challenge</button>
-          <button className={view === "configure" || view === "regions" ? "active" : ""} onClick={() => onNavigate("configure")}>Custom practice</button>
-          <button className={view === "stats" ? "active" : ""} onClick={() => onNavigate("stats")}>Statistics</button>
-          <button className={view === "settings" ? "active" : ""} onClick={() => onNavigate("settings")} aria-label="Settings"><Settings size={18} /></button>
+        <div className="header-actions">
+          <nav className={`main-nav ${mobileNavOpen ? "open" : ""}`} id="primary-navigation" aria-label="Primary navigation">
+            <button className={view === "home" ? "active" : ""} onClick={() => navigateFromHeader("home")} aria-current={view === "home" ? "page" : undefined}>Daily challenge</button>
+            <button className={view === "configure" || view === "regions" ? "active" : ""} onClick={() => navigateFromHeader("configure")} aria-current={view === "configure" || view === "regions" ? "page" : undefined}>Custom practice</button>
+            <button className={view === "stats" ? "active" : ""} onClick={() => navigateFromHeader("stats")} aria-current={view === "stats" ? "page" : undefined}>Statistics</button>
+            <button className={view === "settings" ? "active" : ""} onClick={() => navigateFromHeader("settings")} aria-current={view === "settings" ? "page" : undefined} aria-label="Settings"><Settings size={18} /><span className="settings-nav-label">Settings</span></button>
+          </nav>
           <button className="theme-toggle" onClick={onThemeToggle} aria-label="Toggle light and dark mode">
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
-        </nav>
+          <button
+            className="mobile-nav-toggle"
+            onClick={() => setMobileNavOpen((open) => !open)}
+            aria-expanded={mobileNavOpen}
+            aria-controls="primary-navigation"
+            aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
+            <span>{mobileNavOpen ? "Close" : "Menu"}</span>
+          </button>
+        </div>
       )}
     </header>
   );
