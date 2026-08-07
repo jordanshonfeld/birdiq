@@ -89,15 +89,11 @@ function ChallengeImage({
   );
 }
 
-function ChallengeSoundbite({
+function ChallengeRecording({
   media,
-  startSeconds,
-  durationSeconds,
   compact = false,
 }: {
   media: ChallengeMediaSet;
-  startSeconds: number;
-  durationSeconds: number;
   compact?: boolean;
 }) {
   const assets = [media.primary, ...media.backups];
@@ -120,21 +116,12 @@ function ChallengeSoundbite({
     document.querySelectorAll("audio").forEach((other) => {
       if (other !== player) other.pause();
     });
-    player.currentTime = startSeconds;
+    player.currentTime = 0;
     try {
       await player.play();
       setPlaying(true);
       setPlayed(true);
     } catch {
-      setPlaying(false);
-    }
-  };
-
-  const stopAtBoundary = () => {
-    const player = audioRef.current;
-    if (!player) return;
-    if (player.currentTime >= startSeconds + durationSeconds) {
-      player.pause();
       setPlaying(false);
     }
   };
@@ -145,7 +132,6 @@ function ChallengeSoundbite({
         ref={audioRef}
         preload="metadata"
         src={asset.url}
-        onTimeUpdate={stopAtBoundary}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
         onError={() => {
@@ -159,14 +145,14 @@ function ChallengeSoundbite({
         type="button"
         className="soundbite-button"
         onClick={play}
-        aria-label={`${played ? "Replay" : "Play"} ${durationSeconds}-second bird soundbite`}
+        aria-label={`${played ? "Replay" : "Play"} full bird recording`}
       >
         <span className={playing ? "soundbite-icon playing" : "soundbite-icon"}>
           {playing ? <Volume2 /> : played ? <RefreshCw /> : <Play fill="currentColor" />}
         </span>
         <span>
-          <strong>{playing ? "Playing soundbite…" : played ? "Replay soundbite" : "Play soundbite"}</strong>
-          <small>{durationSeconds} seconds · unlimited replays</small>
+          <strong>{playing ? "Playing recording…" : played ? "Replay recording" : "Play recording"}</strong>
+          <small>Full recording · unlimited replays</small>
         </span>
       </button>
       <MediaCredit asset={asset} />
@@ -241,7 +227,7 @@ function ChallengeLanding({
             <em>Challenge.</em>
           </h1>
           <p>
-            Ten birds. One photograph and one soundbite each. Write the common
+            Ten birds. One photograph and one recording each. Write the common
             name, then compare your spoiler-free result with everyone playing
             today.
           </p>
@@ -352,11 +338,9 @@ function ChallengePlayer({
             media={question.image}
             alt={feedback ? question.commonName : "Daily bird identification challenge photograph"}
           />
-          <ChallengeSoundbite
+          <ChallengeRecording
             key={question.audio.primary.id}
             media={question.audio}
-            startSeconds={question.clipStartSeconds}
-            durationSeconds={question.clipDurationSeconds}
           />
         </div>
 
@@ -509,10 +493,8 @@ function ChallengeResults({
                   <em>{question.scientificName}</em>
                   <p>{question.continent}</p>
                   {!answer?.correct && <small>Your answer: {answer?.response}</small>}
-                  <ChallengeSoundbite
+                  <ChallengeRecording
                     media={question.audio}
-                    startSeconds={question.clipStartSeconds}
-                    durationSeconds={question.clipDurationSeconds}
                     compact
                   />
                 </div>

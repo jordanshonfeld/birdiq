@@ -21,9 +21,8 @@ import {
 } from "../db/daily-challenges";
 
 const API_ROOT = "https://api.inaturalist.org/v1";
-const GENERATOR_VERSION = 2;
+const GENERATOR_VERSION = 3;
 const GRADING_VERSION = 1;
-const CLIP_DURATION_SECONDS = 10;
 const CHALLENGE_EPOCH = "2026-07-27";
 const QUESTION_COUNT = 10;
 const NORTH_AMERICA_QUESTION_COUNT = 7;
@@ -249,6 +248,18 @@ function selectMediaSet(
   return { primary, backups } satisfies ChallengeMediaSet;
 }
 
+function selectBestMediaSet(assets: MediaAsset[]) {
+  const deduped = [
+    ...new Map(assets.map((asset) => [asset.id, asset])).values(),
+  ];
+  const [primary, ...remaining] = deduped;
+  if (!primary) return undefined;
+  return {
+    primary,
+    backups: remaining.slice(0, MEDIA_BACKUP_COUNT),
+  } satisfies ChallengeMediaSet;
+}
+
 function mediaSets(
   species: ChallengeSpecies,
   photoPayload: INatResponse,
@@ -259,7 +270,7 @@ function mediaSets(
   const imagePool = photoAssets(species, photoPayload);
   const audioPool = soundAssets(species, audioPayload);
   const image = selectMediaSet(imagePool, history, random);
-  const audio = selectMediaSet(audioPool, history, random);
+  const audio = selectBestMediaSet(audioPool);
   if (!image || !audio) return undefined;
   return { image, audio };
 }
@@ -361,8 +372,6 @@ async function collectQuestions(
         continent: species.continent,
         image: media.image,
         audio: media.audio,
-        clipStartSeconds: 0,
-        clipDurationSeconds: CLIP_DURATION_SECONDS,
       });
       usedSpecies.add(species.id);
       familyCounts.set(
