@@ -152,7 +152,7 @@ describe("BirdTrainer", () => {
     );
   });
 
-  it("opens custom practice from the compact navigation menu", async () => {
+  it("opens custom practice from the compact navigation menu and labels the return destination", async () => {
     render(<BirdTrainer />);
     const menu = await screen.findByRole("button", {
       name: "Open navigation menu",
@@ -172,6 +172,13 @@ describe("BirdTrainer", () => {
     expect(
       screen.getByRole("button", { name: "Open navigation menu" }),
     ).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Back to daily challenge" }),
+    );
+    expect(
+      await screen.findByRole("button", { name: /Play today’s challenge/i }),
+    ).toBeInTheDocument();
   });
 
   it("switches broad regions without clearing existing progress", async () => {
