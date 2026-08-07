@@ -104,8 +104,8 @@ a { color: inherit; }
   color: var(--paper);
 }
 
-.main-nav { display: flex; align-items: center; gap: 8px; }
-.main-nav button {
+.header-actions, .main-nav { display: flex; align-items: center; gap: 8px; }
+.main-nav button, .theme-toggle, .mobile-nav-toggle {
   border: 0;
   background: transparent;
   padding: 10px 13px;
@@ -114,9 +114,11 @@ a { color: inherit; }
   font-size: 14px;
   cursor: pointer;
 }
-.main-nav button:hover, .main-nav button.active { color: var(--ink); background: color-mix(in srgb, var(--moss) 9%, transparent); }
+.main-nav button:hover, .main-nav button.active, .theme-toggle:hover, .mobile-nav-toggle:hover { color: var(--ink); background: color-mix(in srgb, var(--moss) 9%, transparent); }
 .main-nav .region-nav { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); color: var(--ink); }
-.main-nav .theme-toggle { border: 1px solid var(--line); margin-left: 4px; display: inline-flex; }
+.theme-toggle { border: 1px solid var(--line); margin-left: 4px; display: inline-flex; align-items: center; justify-content: center; }
+.mobile-nav-toggle { display: none; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); color: var(--ink); font-weight: 750; }
+.settings-nav-label { display: none; }
 
 .eyebrow {
   color: var(--rust);
@@ -471,11 +473,29 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 }
 
 @media (max-width: 600px) {
-  .site-header { height: 70px; }
+  .site-header { height: 70px; position: relative; z-index: 30; }
   .brand { font-size: 19px; }
   .brand-mark { width: 34px; height: 34px; }
-  .main-nav button:not(.active):not(.theme-toggle):not(:has(svg)) { display: none; }
-  .main-nav button { padding: 9px; }
+  .mobile-nav-toggle { display: inline-flex; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .main-nav.open { display: flex; }
+  .main-nav button { display: flex; align-items: center; justify-content: flex-start; gap: 9px; width: 100%; min-height: 44px; padding: 11px 14px; }
+  .settings-nav-label { display: inline; }
   .main-nav .region-nav span { display: none; }
   .hero { padding-top: 42px; }
   .hero-copy h1 { font-size: 54px; }

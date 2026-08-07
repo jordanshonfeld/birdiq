@@ -152,6 +152,28 @@ describe("BirdTrainer", () => {
     );
   });
 
+  it("opens custom practice from the compact navigation menu", async () => {
+    render(<BirdTrainer />);
+    const menu = await screen.findByRole("button", {
+      name: "Open navigation menu",
+    });
+
+    fireEvent.click(menu);
+    expect(menu).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(
+      within(screen.getByRole("navigation", { name: "Primary navigation" })).getByRole(
+        "button",
+        { name: "Custom practice" },
+      ),
+    );
+
+    expect(await screen.findByText(/Custom quiz · Midwest/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Open navigation menu" }),
+    ).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("switches broad regions without clearing existing progress", async () => {
     render(<BirdTrainer />);
     fireEvent.click(await screen.findByRole("button", { name: /Custom practice/i }));
