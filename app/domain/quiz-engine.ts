@@ -150,14 +150,59 @@ export function chooseDistractors(
   return selected;
 }
 
-export function pickUnusedAsset<T extends { id: string }>(
+export interface MediaExposure {
+  mediaIds: string[];
+  timestamp: string;
+}
+
+function orderedMediaHistory(history: MediaExposure[]) {
+  return [...history]
+    .sort((left, right) => left.timestamp.localeCompare(right.timestamp))
+    .flatMap((entry) => entry.mediaIds);
+}
+
+export function pickRotatingAsset<T extends { id: string }>(
   assets: T[],
   usedIds: Set<string>,
+  history: MediaExposure[],
   random: () => number = Math.random,
 ) {
+  if (!assets.length) return undefined;
   const fresh = assets.filter((asset) => !usedIds.has(asset.id));
-  const pool = fresh.length ? fresh : assets;
-  return pool[Math.floor(random() * pool.length)];
+  const sessionPool = fresh.length ? fresh : assets;
+  const mediaHistory = orderedMediaHistory(history);
+  const exposureCounts = new Map<string, number>();
+  mediaHistory.forEach((id) =>
+    exposureCounts.set(id, (exposureCounts.get(id) ?? 0) + 1),
+  );
+
+  let cooldownPool = sessionPool;
+  for (const cooldownSize of [50, 20]) {
+    const recent = new Set(mediaHistory.slice(-cooldownSize));
+    const cooled = sessionPool.filter((asset) => !recent.has(asset.id));
+    if (cooled.length) {
+      cooldownPool = cooled;
+      break;
+    }
+  }
+
+  const minimumExposure = Math.min(
+    ...cooldownPool.map((asset) => exposureCounts.get(asset.id) ?? 0),
+  );
+  const balancedPool = cooldownPool.filter(
+    (asset) => (exposureCounts.get(asset.id) ?? 0) === minimumExposure,
+  );
+  const qualityRank = new Map(
+    assets.map((asset, index) => [asset.id, index]),
+  );
+  return weightedPick(
+    balancedPool.map((asset) => {
+      const rank = qualityRank.get(asset.id) ?? assets.length - 1;
+      const quality = 1 + 2 * (1 - rank / Math.max(assets.length, 1));
+      return { item: asset, weight: quality };
+    }),
+    random,
+  );
 }
 
 export function quizModeLabel(mode: QuizMode | QuizModeSelection) {

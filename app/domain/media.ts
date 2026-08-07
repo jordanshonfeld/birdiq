@@ -1,4 +1,10 @@
 import type { BirdCatalog, BirdSpecies, MediaAsset, MediaKind } from "./types";
+import {
+  rankObservationPhotos,
+  rankObservationSounds,
+  type INatObservation,
+  type INatResponse,
+} from "./inaturalist-media";
 
 const API_ROOT = "https://api.inaturalist.org/v1";
 const ALLOWED_LICENSES = new Set([
@@ -16,32 +22,6 @@ const LICENSE_URLS: Record<string, string> = {
   "cc-by-nc": "https://creativecommons.org/licenses/by-nc/4.0/",
   "cc-by-nc-sa": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };
-
-interface INatPhoto {
-  id: number;
-  url: string;
-  attribution?: string;
-  license_code?: string | null;
-}
-
-interface INatSound {
-  id: number;
-  file_url: string;
-  attribution?: string;
-  license_code?: string | null;
-  subtype?: string | null;
-}
-
-interface INatObservation {
-  id: number;
-  uri?: string;
-  observation_photos?: { photo: INatPhoto }[];
-  sounds?: INatSound[];
-}
-
-interface INatResponse {
-  results: INatObservation[];
-}
 
 const cache = new Map<string, Promise<MediaAsset[]>>();
 
@@ -62,25 +42,19 @@ function photoAssets(
   payload: INatResponse,
   scope: MediaAsset["scope"],
 ): MediaAsset[] {
-  const assets: MediaAsset[] = [];
-  for (const observation of payload.results) {
-    for (const { photo } of observation.observation_photos ?? []) {
-      if (licenseIsAllowed(photo.license_code)) {
-        assets.push({
-          id: `inat-photo-${photo.id}`,
-          speciesId: species.id,
-          kind: "image",
-          url: largePhotoUrl(photo.url),
-          sourceUrl: sourceUrl(observation),
-          attribution: photo.attribution ?? "iNaturalist contributor",
-          licenseCode: photo.license_code.toUpperCase(),
-          licenseUrl: LICENSE_URLS[photo.license_code],
-          scope,
-        });
-      }
-    }
-  }
-  return assets;
+  return rankObservationPhotos(payload, (photo) =>
+    licenseIsAllowed(photo.license_code),
+  ).map(({ observation, photo }) => ({
+    id: `inat-photo-${photo.id}`,
+    speciesId: species.id,
+    kind: "image" as const,
+    url: largePhotoUrl(photo.url),
+    sourceUrl: sourceUrl(observation),
+    attribution: photo.attribution ?? "iNaturalist contributor",
+    licenseCode: photo.license_code!.toUpperCase(),
+    licenseUrl: LICENSE_URLS[photo.license_code!],
+    scope,
+  }));
 }
 
 function soundAssets(
@@ -88,26 +62,20 @@ function soundAssets(
   payload: INatResponse,
   scope: MediaAsset["scope"],
 ): MediaAsset[] {
-  const assets: MediaAsset[] = [];
-  for (const observation of payload.results) {
-    for (const sound of observation.sounds ?? []) {
-      if (licenseIsAllowed(sound.license_code)) {
-        assets.push({
-          id: `inat-sound-${sound.id}`,
-          speciesId: species.id,
-          kind: "audio",
-          url: sound.file_url,
-          sourceUrl: sourceUrl(observation),
-          attribution: sound.attribution ?? "iNaturalist contributor",
-          licenseCode: sound.license_code.toUpperCase(),
-          licenseUrl: LICENSE_URLS[sound.license_code],
-          vocalizationType: sound.subtype ?? "song or call",
-          scope,
-        });
-      }
-    }
-  }
-  return assets;
+  return rankObservationSounds(payload, (sound) =>
+    licenseIsAllowed(sound.license_code),
+  ).map(({ observation, sound }) => ({
+    id: `inat-sound-${sound.id}`,
+    speciesId: species.id,
+    kind: "audio" as const,
+    url: sound.file_url,
+    sourceUrl: sourceUrl(observation),
+    attribution: sound.attribution ?? "iNaturalist contributor",
+    licenseCode: sound.license_code!.toUpperCase(),
+    licenseUrl: LICENSE_URLS[sound.license_code!],
+    vocalizationType: sound.subtype ?? "song or call",
+    scope,
+  }));
 }
 
 async function fetchFromINaturalist(
@@ -120,7 +88,7 @@ async function fetchFromINaturalist(
     quality_grade: "research",
     order_by: "votes",
     order: "desc",
-    per_page: "30",
+    per_page: kind === "image" ? "60" : "30",
   });
 
   if (kind === "image") {

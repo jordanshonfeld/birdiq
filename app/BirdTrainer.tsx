@@ -44,6 +44,7 @@ import {
   planModes,
   quizModeLabel,
   typedAnswerIsCorrect,
+  type MediaExposure,
 } from "./domain/quiz-engine";
 import {
   clearChallengeHistory,
@@ -121,6 +122,16 @@ function mediaIds(question: QuizQuestion) {
   return [question.media?.id, ...question.options.map((option) => option.media?.id)].filter(
     (id): id is string => Boolean(id),
   );
+}
+
+function challengeMediaHistory(runs: ChallengeRun[]): MediaExposure[] {
+  return runs.map((run) => ({
+    timestamp: run.completedAt ?? run.startedAt,
+    mediaIds: run.manifest.questions.flatMap((question) => [
+      question.image.primary.id,
+      question.audio.primary.id,
+    ]),
+  }));
 }
 
 function percent(correct: number, total: number) {
@@ -393,6 +404,7 @@ export function BirdTrainer() {
   );
 
   const attemptsRef = useRef<Attempt[]>([]);
+  const challengeRunsRef = useRef<ChallengeRun[]>([]);
   const sessionCatalogRef = useRef<BirdCatalog | undefined>(undefined);
   const sessionBirdsRef = useRef<BirdSpecies[]>([]);
   const recentSpeciesRef = useRef<string[]>([]);
@@ -406,9 +418,14 @@ export function BirdTrainer() {
         setSessions(data.sessions);
         setSpeciesSnapshots(data.speciesSnapshots);
         setChallengeRuns(data.challengeRuns);
+        challengeRunsRef.current = data.challengeRuns;
       })
       .finally(() => setDataReady(true));
   }, []);
+
+  useEffect(() => {
+    challengeRunsRef.current = challengeRuns;
+  }, [challengeRuns]);
 
   useEffect(() => {
     let active = true;
@@ -522,6 +539,10 @@ export function BirdTrainer() {
           attempts: attemptsRef.current.filter(
             (attempt) => attempt.regionId === activeSessionCatalog.id,
           ),
+          mediaHistory: [
+            ...attemptsRef.current,
+            ...challengeMediaHistory(challengeRunsRef.current),
+          ],
           usedMediaIds: usedMediaRef.current,
         });
         recentSpeciesRef.current = [...recentSpeciesRef.current, answer.id].slice(-8);
