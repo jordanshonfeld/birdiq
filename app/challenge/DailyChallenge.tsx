@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { EbirdSpeciesLink } from "../EbirdSpeciesLink";
 import type {
   ChallengeMediaSet,
   ChallengeResponse,
@@ -388,7 +389,12 @@ function ChallengePlayer({
               <span className="feedback-kicker">
                 {feedback.correct ? "Correct" : "Not quite"}
               </span>
-              <strong>{question.commonName}</strong>
+              <strong>
+                <EbirdSpeciesLink
+                  commonName={question.commonName}
+                  scientificName={question.scientificName}
+                />
+              </strong>
               <em>{question.scientificName} · {question.continent}</em>
             </div>
             <button className="primary-button" onClick={onNext}>
@@ -489,7 +495,12 @@ function ChallengeResults({
                   <span className={answer?.correct ? "review-correct" : "review-incorrect"}>
                     {String(index + 1).padStart(2, "0")} · {answer?.correct ? "Correct" : "Review"}
                   </span>
-                  <h3>{question.commonName}</h3>
+                  <h3>
+                    <EbirdSpeciesLink
+                      commonName={question.commonName}
+                      scientificName={question.scientificName}
+                    />
+                  </h3>
                   <em>{question.scientificName}</em>
                   <p>{question.continent}</p>
                   {!answer?.correct && <small>Your answer: {answer?.response}</small>}

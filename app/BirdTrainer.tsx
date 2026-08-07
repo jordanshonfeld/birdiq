@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DailyChallenge } from "./challenge/DailyChallenge";
+import { EbirdSpeciesLink } from "./EbirdSpeciesLink";
 import {
   birdsForTier,
   DEFAULT_REGION_ID,
@@ -383,7 +384,14 @@ function QuizQuestionView({
         <div className={`feedback-panel ${feedback.correct ? "correct" : "incorrect"}`} role="status">
           <div>
             <span className="feedback-kicker">{feedback.correct ? "Correct" : "Not quite"}</span>
-            <strong>{answer?.commonName}</strong>
+            {answer && (
+              <strong>
+                <EbirdSpeciesLink
+                  commonName={answer.commonName}
+                  scientificName={answer.scientificName}
+                />
+              </strong>
+            )}
             {answer?.scientificName && <em>{answer.scientificName}</em>}
           </div>
           <button className="primary-button" onClick={onNext}>{isLast ? "See results" : "Next question"}<ChevronRight size={18} /></button>
@@ -914,7 +922,30 @@ export function BirdTrainer() {
           <div className="result-actions"><button className="primary-button large" onClick={() => setView("configure")}>Build another practice quiz</button><button className="secondary-button large" onClick={() => { setStatsCategory("practice"); setView("stats"); }}>Review practice statistics</button></div>
           <section className="session-list">
             <h2>Birds from this session</h2>
-            {runOutcomes.map((outcome, index) => <div key={outcome.id}><span>{String(index + 1).padStart(2, "0")}</span><strong>{getBird(sessionCatalog, outcome.speciesId)?.commonName}</strong><em>{quizModeLabel(outcome.mode)}</em><b className={outcome.status}>{outcome.status === "correct" ? "Correct" : outcome.status === "incorrect" ? "Review" : "Skipped"}</b></div>)}
+            {runOutcomes.map((outcome, index) => {
+              const bird = getBird(sessionCatalog, outcome.speciesId);
+              return (
+                <div key={outcome.id}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>
+                    {bird && (
+                      <EbirdSpeciesLink
+                        commonName={bird.commonName}
+                        scientificName={bird.scientificName}
+                      />
+                    )}
+                  </strong>
+                  <em>{quizModeLabel(outcome.mode)}</em>
+                  <b className={outcome.status}>
+                    {outcome.status === "correct"
+                      ? "Correct"
+                      : outcome.status === "incorrect"
+                        ? "Review"
+                        : "Skipped"}
+                  </b>
+                </div>
+              );
+            })}
           </section>
         </main>
       )}

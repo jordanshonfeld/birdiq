@@ -230,6 +230,42 @@ describe("BirdTrainer", () => {
     expect(screen.getByRole("textbox", { name: /Common name/i })).toBeInTheDocument();
   });
 
+  it("links the revealed daily answer to eBird", async () => {
+    render(<BirdTrainer />);
+    fireEvent.click(await screen.findByRole("button", { name: /Play today’s challenge/i }));
+    fireEvent.change(
+      await screen.findByRole("textbox", { name: /Common name/i }),
+      { target: { value: "American Robin" } },
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Check answer/i }));
+
+    expect(
+      await screen.findByRole("link", {
+        name: "American Robin on eBird (opens in a new tab)",
+      }),
+    ).toHaveAttribute(
+      "href",
+      "https://ebird.org/species/amerob?continue",
+    );
+  });
+
+  it("links the revealed custom-practice answer to eBird", async () => {
+    render(<BirdTrainer />);
+    fireEvent.click(await screen.findByRole("button", { name: /Custom practice/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Start 20-question quiz/i }));
+    fireEvent.click(await screen.findByRole("radio", { name: /Canada Goose/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Check answer/i }));
+
+    expect(
+      await screen.findByRole("link", {
+        name: "Canada Goose on eBird (opens in a new tab)",
+      }),
+    ).toHaveAttribute(
+      "href",
+      "https://ebird.org/species/cangoo?continue",
+    );
+  });
+
   it("resumes the browser’s single in-progress run", async () => {
     vi.mocked(loadStudyData).mockResolvedValueOnce({
       attempts: [],
@@ -262,6 +298,11 @@ describe("BirdTrainer", () => {
     expect(
       screen.queryByRole("button", { name: /Play today’s challenge/i }),
     ).not.toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link", {
+        name: "American Robin on eBird (opens in a new tab)",
+      }),
+    ).toHaveLength(10);
   });
 
   it("clears statistics history after confirmation", async () => {

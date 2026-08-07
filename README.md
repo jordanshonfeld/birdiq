@@ -39,6 +39,7 @@ npm run build
 npm run d1:migrate:local
 npm run catalog:generate
 npm run catalog:challenge
+npm run catalog:ebird
 ```
 
 `catalog:generate` rebuilds the catalogs in `data/regions/` from public, research-grade iNaturalist species counts. The region manifest includes Northeast, Midwest, South, Contiguous West, Alaska, Hawaii, and a generated All Regions pack that deduplicates species across every available region. Catalog generation is cached, paginated, and rate-limited; pass `-- --refresh` to ignore cached provider responses.
@@ -50,6 +51,11 @@ research-grade iNaturalist continental species counts. Its North America scope
 uses Canada, the United States, Mexico, Central America, and the Caribbean. The
 generated file supplies a broad, versioned candidate pool; it does not decide a
 player-specific challenge.
+
+`catalog:ebird` rebuilds the checked-in scientific-name-to-species-code map from
+the public eBird taxonomy API. Run it after changing either regional or challenge
+catalogs. Generation fails instead of emitting partial data when any BirdIQ
+species does not have an exact scientific-name match in eBird.
 
 ## Data and media
 
