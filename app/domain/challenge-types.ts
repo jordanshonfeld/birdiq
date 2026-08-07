@@ -47,8 +47,8 @@ export interface DailyChallengeQuestion {
   continent: ChallengeContinent;
   image: ChallengeMediaSet;
   audio: ChallengeMediaSet;
-  clipStartSeconds: number;
-  clipDurationSeconds: number;
+  clipStartSeconds?: number;
+  clipDurationSeconds?: number;
 }
 
 export interface DailyChallengeManifest {

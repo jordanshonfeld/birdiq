@@ -145,8 +145,8 @@ const challengeQuestionSchema = z.object({
   ]),
   image: challengeMediaSetSchema,
   audio: challengeMediaSetSchema,
-  clipStartSeconds: z.number().nonnegative(),
-  clipDurationSeconds: z.number().positive(),
+  clipStartSeconds: z.number().nonnegative().optional(),
+  clipDurationSeconds: z.number().positive().optional(),
 });
 
 const challengeManifestSchema = z.object({
