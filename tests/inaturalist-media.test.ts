@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   observationHasRejectedEvidence,
   rankObservationPhotos,
+  rankObservationSounds,
   type INatObservation,
   type INatResponse,
 } from "../app/domain/inaturalist-media";
@@ -136,5 +137,36 @@ describe("iNaturalist photo quality", () => {
     const ranked = rankObservationPhotos(payload);
     expect(ranked).toHaveLength(8);
     expect(ranked.every(({ position }) => position === 0)).toBe(true);
+  });
+
+  it("keeps one best-labeled sound per observation and preserves provider rank", () => {
+    const payload: INatResponse = {
+      results: [
+        observation(1, {
+          sounds: [
+            { id: 10, file_url: "https://example.com/10.mp3" },
+            {
+              id: 11,
+              file_url: "https://example.com/11.mp3",
+              subtype: "song",
+            },
+          ],
+        }),
+        observation(2, {
+          sounds: [
+            {
+              id: 20,
+              file_url: "https://example.com/20.mp3",
+              subtype: "call",
+            },
+          ],
+        }),
+      ],
+    };
+
+    expect(rankObservationSounds(payload).map(({ sound }) => sound.id)).toEqual([
+      20,
+      11,
+    ]);
   });
 });

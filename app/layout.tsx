@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s · BirdIQ",
   },
   description:
-    "Identify ten daily birds from a photograph and soundbite, share your spoiler-free score, then keep learning with adaptive regional practice.",
+    "Identify ten daily birds from a photograph and recording, share your spoiler-free score, then keep learning with adaptive regional practice.",
   alternates: {
     canonical: "/",
   },

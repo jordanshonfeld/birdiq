@@ -134,7 +134,8 @@ describe("daily challenge generation", () => {
         (question) =>
           question.image.primary.kind === "image" &&
           question.audio.primary.kind === "audio" &&
-          question.clipDurationSeconds === 10,
+          question.clipStartSeconds === undefined &&
+          question.clipDurationSeconds === undefined,
       ),
     ).toBe(true);
   });
@@ -196,7 +197,7 @@ describe("daily challenge generation", () => {
     expect(fetcher).toHaveBeenCalledTimes(60);
   });
 
-  it("rotates away from recently used daily primary media", async () => {
+  it("rotates recent photos while keeping the best-ranked audio", async () => {
     const fetcher = vi.fn(mediaResponse) as unknown as typeof fetch;
     const first = await generateDailyChallenge("2026-07-28", fetcher);
     const next = await generateDailyChallenge("2026-07-28", fetcher, [first]);
@@ -207,7 +208,7 @@ describe("daily challenge generation", () => {
     next.questions.forEach((question) => {
       const previous = firstBySpecies.get(question.speciesId);
       expect(question.image.primary.id).not.toBe(previous?.image.primary.id);
-      expect(question.audio.primary.id).not.toBe(previous?.audio.primary.id);
+      expect(question.audio.primary.id).toBe(previous?.audio.primary.id);
     });
   });
 });
