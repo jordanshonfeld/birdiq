@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  challengeDatesToWarm,
   dateKeyForTimeZone,
   generateDailyChallenge,
   getOrCreateDailyChallenge,
   nextMidnightForTimeZone,
   validTimeZone,
+  warmDailyChallenges,
 } from "../worker/daily-challenge";
 
 function mediaResponse(input: string | URL | Request) {
@@ -42,16 +44,23 @@ function mediaResponse(input: string | URL | Request) {
 }
 
 class FakeD1 {
-  manifestJson?: string;
+  manifests = new Map<string, string>();
+
+  get manifestJson() {
+    return this.manifests.values().next().value as string | undefined;
+  }
 
   prepare(sql: string) {
     return {
       bind: (...values: unknown[]) => ({
-        first: async () =>
-          this.manifestJson ? { manifest_json: this.manifestJson } : null,
+        first: async () => {
+          const manifestJson = this.manifests.get(String(values[0]));
+          return manifestJson ? { manifest_json: manifestJson } : null;
+        },
         run: async () => {
-          if (sql.startsWith("INSERT") && !this.manifestJson) {
-            this.manifestJson = String(values[5]);
+          const challengeDate = String(values[0]);
+          if (sql.startsWith("INSERT") && !this.manifests.has(challengeDate)) {
+            this.manifests.set(challengeDate, String(values[5]));
           }
           return { success: true };
         },
@@ -110,6 +119,7 @@ describe("daily challenge generation", () => {
 
     expect(second).toEqual(first);
     expect(database.manifestJson).toBe(JSON.stringify(first));
+    expect(fetcher).toHaveBeenCalledTimes(10);
   });
 
   it("does not persist a partially generated challenge", async () => {
@@ -129,9 +139,33 @@ describe("daily challenge generation", () => {
     expect(database.manifestJson).toBeUndefined();
     expect(warn).toHaveBeenCalled();
   });
+
+  it("pre-generates every date that can be active worldwide", async () => {
+    const database = new FakeD1();
+    const fetcher = vi.fn(mediaResponse) as unknown as typeof fetch;
+
+    await warmDailyChallenges(
+      database as unknown as D1Database,
+      new Date("2026-08-07T19:00:00.000Z"),
+      fetcher,
+    );
+
+    expect([...database.manifests.keys()]).toEqual([
+      "2026-08-07",
+      "2026-08-08",
+      "2026-08-06",
+    ]);
+    expect(fetcher).toHaveBeenCalledTimes(30);
+  });
 });
 
 describe("daily challenge timezone boundaries", () => {
+  it("warms yesterday, today, and tomorrow in priority order", () => {
+    expect(
+      challengeDatesToWarm(new Date("2026-08-07T23:59:59.999Z")),
+    ).toEqual(["2026-08-07", "2026-08-08", "2026-08-06"]);
+  });
+
   it("uses the browser timezone calendar date and next local midnight", () => {
     const now = new Date("2026-07-28T04:30:00.000Z");
     expect(dateKeyForTimeZone(now, "America/Chicago")).toBe("2026-07-27");

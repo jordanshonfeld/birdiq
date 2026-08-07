@@ -81,12 +81,20 @@ BirdIQ deploys directly to Cloudflare Workers. Static assets and the Vinext/Next
 
 `GET /api/daily?timeZone=<IANA zone>` resolves the calendar date and next local
 midnight without asking for a location. Invalid or unavailable browser timezone
-data falls back to UTC. The first request for a date generates a complete
-manifest from licensed iNaturalist media, hashes it, and inserts it with
-`INSERT OR IGNORE`; every request then reads the authoritative D1 row. Concurrent
-first requests therefore converge on one immutable challenge. Incomplete
-generation is never saved, and the client offers retry plus uninterrupted custom
-practice when generation or the provider is unavailable.
+data falls back to UTC. A Cron Trigger runs every 15 minutes and pre-generates
+the previous, current, and next UTC calendar dates, which covers every local date
+currently active worldwide. This keeps the multi-request iNaturalist media search
+off the player-facing cold path under normal operation and retries it before each
+date reaches its earliest local midnight.
+
+Generation creates a complete manifest from licensed iNaturalist media, hashes
+it, and inserts it with `INSERT OR IGNORE`; every request then reads the
+authoritative D1 row. Concurrent generation inside one Worker isolate shares a
+single in-flight operation, and database uniqueness makes separate isolates
+converge on one immutable challenge. Incomplete generation is never saved. The
+request endpoint retains on-demand generation as a recovery path, and the client
+offers retry plus uninterrupted custom practice when neither scheduled nor
+on-demand generation can reach the provider.
 
 `wrangler.jsonc` is the source of truth. It defines isolated local, preview, and production databases. The first checked-in migration creates `daily_challenges`; future schema changes should be added as new numbered SQL files in `drizzle/`, never by editing an already-applied migration.
 
