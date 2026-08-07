@@ -858,7 +858,7 @@ export function BirdTrainer() {
 
       {view === "configure" && (
         <main className="page-width narrow-page">
-          <button className="back-button" onClick={() => setView("home")}><ArrowLeft size={17} />Back to practice</button>
+          <button className="back-button" onClick={() => setView("home")}><ArrowLeft size={17} />Back to daily challenge</button>
           <div className="section-heading configure-heading"><span className="eyebrow">Custom quiz · {activeRegion.name}</span><h1>Set your practice.</h1><p>Questions draw from the selected {activeRegion.name} study pack. Region changes never erase saved history.</p></div>
           <section className="config-section region-config">
             <div><span className="eyebrow">Study region</span><h2>{activeRegion.name}</h2><p>{activeRegion.description}</p></div>
